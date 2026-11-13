@@ -53,13 +53,17 @@ def resolve_material(spec, bands, library) -> dict:
     for key in ("absorption", "scattering"):
         if len(mat[key]) != len(mat["bands"]):
             sys.exit(f"Material '{mat['name']}': '{key}' braucht {len(mat['bands'])} Werte.")
+        if not all(0.0 <= float(v) <= 1.0 for v in mat[key]):
+            sys.exit(f"Material '{mat['name']}': '{key}' muss zwischen 0 und 1 liegen.")
     return mat
 
 
 def to_spectrum(bands, values) -> list[tuple[float, float]]:
     """Stützstellen für misuka; Spektren sind außerhalb ihres Bereichs 0, daher
     werden die Randwerte bis 10 Hz / 24 kHz fortgesetzt."""
-    pts = [(float(f), float(v)) for f, v in zip(bands, values)]
+    # misuka bricht ab, wenn ein Spektrum überall 0 ist ("no probability mass found"),
+    # z. B. Streugrad 0 für rein spiegelnde Flächen. 1e-6 ist akustisch dasselbe.
+    pts = [(float(f), max(float(v), 1e-6)) for f, v in zip(bands, values)]
     if pts[0][0] > 10:
         pts.insert(0, (10.0, pts[0][1]))
     if pts[-1][0] < 24000:

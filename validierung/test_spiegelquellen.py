@@ -61,7 +61,7 @@ def main():
     cfg = {
         "name": "spiegelquellen_test",
         "room": {"dimensions": list(DIM), "surfaces": {
-            k: {"name": k, "bands": FREQS, "absorption": v, "scattering": [1e-4, 1e-4]} for k, v in ALPHA.items()}},
+            k: {"name": k, "bands": FREQS, "absorption": v, "scattering": [0.0, 0.0]} for k, v in ALPHA.items()}},
         "source": {"position": list(SRC)}, "receiver": {"position": list(RCV)},
         "simulation": {"frequencies": FREQS, "spp": args.spp, "max_time": TMAX, "sampling_rate": FS,
                        "speed_of_sound": C, "air_absorption": True},

@@ -107,12 +107,15 @@ bedingt gültig (Schroeder-Frequenz ca. 230 Hz).
   Direktschalls; die Laufzeit ging als flaches Stück in die EDT-Regression ein
   (+14 % bei T = 0,3 s und 4,7 m Abstand, +2 % bei T = 1,2 s).
 
-Beides ist in `simulate.py` (`metrics`) korrigiert. T20 und T30 waren nicht betroffen.
+- **Absturz bei Streugrad 0.** Ein Material mit Streugrad 0 (oder Absorptionsgrad 0) in
+  allen Bändern ließ misuka mit `no probability mass found` abbrechen. Solche Werte werden
+  jetzt intern auf 10⁻⁶ angehoben; Werte außerhalb 0 … 1 werden mit Fehlermeldung abgelehnt.
+
+Die ersten beiden Punkte sind in `metrics` korrigiert, der dritte in `to_spectrum` /
+`resolve_material`. T20 und T30 waren nicht betroffen.
 
 ## Offene Hinweise
 
-- Ein Material mit Streugrad 0 in allen Bändern bringt misuka zum Absturz
-  (`no probability mass found`); kleinster sinnvoller Wert z. B. 0,0001.
 - Die Luftabsorption ist fest auf 20 °C / 50 % eingestellt. Bei 4 kHz macht ein anderes
   Raumklima schnell 5 % Nachhallzeit aus.
 - Bei spiegelnden Wänden streut der Direktschallpegel mit 2²⁰ Strahlen um etwa ±0,4 dB
