@@ -215,6 +215,7 @@ Der `name` wird in Szenarien zum Überschreiben des Materials verwendet (Kapitel
 | `name` | Bezeichnung |
 | `footprint` | Grundfläche des Blocks, Eckpunkte wie oben |
 | `height` | Höhe der Oberkante über dem Boden in m |
+| `z0` | optional: Höhe der Unterkante in m (Standard 0). Für schwebende Teile wie Deckensegel oder Unterzüge; mit `height` = Raumhöhe schließt das Teil an die Decke an. |
 | `material` | Material aller Seiten und der Oberseite |
 | `group` | optional: Gruppenname. Mehrere Teile mit derselben Gruppe lassen sich in Szenarien gemeinsam ändern. Ohne Angabe gilt `name`. |
 
@@ -239,6 +240,10 @@ Hinweise:
 - **Quelle:** kugelförmiger, in alle Richtungen gleich abstrahlender Lautsprecher.
   `radius` (Standard 0,1 m) ist die Größe der Kugel. Kleiner ist genauer, größer verringert
   das Rauschen.
+- **Schalldruckpegel:** Mit `"power_level_db"` in der Quelle (Schallleistungspegel in dB,
+  eine Zahl für alle Frequenzen oder eine Liste mit einem Wert je Frequenz, unbewertet) gibt
+  das Programm je Empfänger den Schalldruckpegel je Frequenz und den A-bewerteten
+  Summenpegel aus.
 - **Empfänger:** ungerichtete Mikrofone (Kugelcharakteristik). Beliebig viele, jeder mit
   eigenem `name`. Jeder Empfänger kostet eine eigene Rechnung.
 - Statt `receivers` darf auch ein einzelner `"receiver": {"position": [...]}` stehen.
@@ -363,12 +368,14 @@ eigenes Material.
 | Parameter | Bedeutung | Standard |
 |---|---|---|
 | `frequencies` | berechnete Frequenzen in Hz | die Oktavbänder aus `materials.json` |
-| `spp` | Strahlen je Frequenz und Empfänger. Mehr = genauer und langsamer. | 1 048 576 |
+| `spp` | Strahlen je Frequenz und Empfänger. Mehr = genauer und langsamer. Bei kaum streuenden Flächen und großem Abstand r zur Quelle mindestens 10⁶ · (r / 1 m)² wählen, sonst rauscht der Direktschall. | 1 048 576 |
 | `max_time` | simulierte Dauer in s. `"auto"` = 2,5 × Sabine-Nachhallzeit (0,5–10 s) | `"auto"` |
 | `sampling_rate` | Zeitauflösung der Energie-Zeit-Kurve (Abschnitte pro Sekunde) | 10 000 |
 | `speed_of_sound` | Schallgeschwindigkeit in m/s (343 bei 20 °C) | 343 |
 | `max_energy_loss` | Strahlen, die mehr als so viele dB verloren haben, werden beendet | 80 |
-| `air_absorption` | Luftdämpfung (ISO 9613-1, 20 °C, 50 % rel. Feuchte). Wichtig in großen Räumen und bei hohen Frequenzen. | `true` |
+| `air_absorption` | Luftdämpfung nach ISO 9613-1. Wichtig in großen Räumen und bei hohen Frequenzen. | `true` |
+| `temperature_c` | Lufttemperatur in °C für die Luftdämpfung | 20 |
+| `relative_humidity_pct` | relative Luftfeuchte in % für die Luftdämpfung | 50 |
 | `specular_lobe_width` | Breite der spiegelnden Reflexion. Klein = ideal spiegelnd. | 0,001 |
 | `max_depth` | maximale Anzahl Reflexionen (−1 = unbegrenzt, 1 = nur Direktschall) | −1 |
 

@@ -26,10 +26,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent
 
-# Luftabsorption nach ISO 9613-1 bei 20 °C / 50 % rel. Feuchte, in dB/km.
-AIR_ABSORPTION_DB_PER_KM = {
-    63: 0.1, 125: 0.4, 250: 1.3, 500: 2.7, 1000: 4.7, 2000: 9.9, 4000: 29.7, 8000: 105.0,
-}
+# A-Bewertung (IEC 61672-1) für Oktavband-Mittenfrequenzen, in dB.
+A_WEIGHTING_DB = {63: -26.2, 125: -16.1, 250: -8.6, 500: -3.2, 1000: 0.0, 2000: 1.2, 4000: 1.0, 8000: -1.1}
+MAX_SPP_PER_PASS = 2 ** 22
 
 
 # --------------------------------------------------------------------------- #
@@ -75,10 +74,22 @@ def interp_logf(bands, values, freqs) -> np.ndarray:
     return np.interp(np.log(freqs), np.log(np.asarray(bands, float)), np.asarray(values, float))
 
 
-def air_absorption_m(freqs) -> np.ndarray:
+def air_absorption_db_per_km(f, temperature_c=20.0, humidity_pct=50.0, pressure_kpa=101.325) -> float:
+    """Luftabsorption für reine Töne nach ISO 9613-1:1993, Gl. (3)-(5) und Anhang B."""
+    T, T0, T01, pr = temperature_c + 273.15, 293.15, 273.16, 101.325
+    psat = pr * 10 ** (-6.8346 * (T01 / T) ** 1.261 + 4.6151)
+    h = humidity_pct * (psat / pr) / (pressure_kpa / pr)
+    fr_o = (pressure_kpa / pr) * (24 + 4.04e4 * h * (0.02 + h) / (0.391 + h))
+    fr_n = (pressure_kpa / pr) * (T / T0) ** -0.5 * (9 + 280 * h * math.exp(-4.170 * ((T / T0) ** (-1 / 3) - 1)))
+    a = 8.686 * f ** 2 * (1.84e-11 * (pr / pressure_kpa) * (T / T0) ** 0.5 + (T / T0) ** -2.5 * (
+        0.01275 * math.exp(-2239.1 / T) / (fr_o + f ** 2 / fr_o)
+        + 0.1068 * math.exp(-3352.0 / T) / (fr_n + f ** 2 / fr_n)))
+    return a * 1000.0
+
+
+def air_absorption_m(freqs, temperature_c=20.0, humidity_pct=50.0) -> np.ndarray:
     """Energie-Dämpfungskonstante m in 1/m (E ~ exp(-m * x))."""
-    f = sorted(AIR_ABSORPTION_DB_PER_KM)
-    db_km = interp_logf(f, [AIR_ABSORPTION_DB_PER_KM[k] for k in f], freqs)
+    db_km = np.array([air_absorption_db_per_km(float(f), temperature_c, humidity_pct) for f in freqs])
     return db_km / 1000.0 / (10.0 * math.log10(math.e))
 
 
@@ -103,6 +114,8 @@ class Surface:
 def _triangulate(poly, z: float, up: bool) -> np.ndarray:
     import shapely
     tris = []
+    if poly.is_empty:
+        return np.zeros((0, 3, 3))
     for t in shapely.constrained_delaunay_triangles(poly).geoms:
         (x0, y0), (x1, y1), (x2, y2) = list(t.exterior.coords)[:3]
         ccw = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0) > 0
@@ -144,8 +157,14 @@ def build_grundriss(room) -> tuple[list[Surface], dict]:
     if not fp.is_valid:
         sys.exit("Grundriss-Polygon ist ungültig (Selbstüberschneidung?).")
     mats = room["materials"]
-    surfs = [Surface("boden", mats["boden"], _triangulate(fp, 0.0, up=True)),
-             Surface("decke", mats["decke"], _triangulate(fp, H, up=False))]
+    # Boden und Decke ohne die Flächen, auf denen Einbauten stehen bzw. an die sie anschließen:
+    # verdeckte Flächen würden sonst in Sabine/Eyring als Oberfläche mitzählen.
+    from shapely.ops import unary_union
+    obs = [(Polygon(ob["footprint"]), float(ob.get("z0", 0.0)), float(ob["height"])) for ob in room.get("obstacles", [])]
+    on_floor = unary_union([p for p, z0, h in obs if z0 <= 0.0])
+    at_ceiling = unary_union([p for p, z0, h in obs if h >= H])
+    surfs = [Surface("boden", mats["boden"], _triangulate(fp.difference(on_floor), 0.0, up=True)),
+             Surface("decke", mats["decke"], _triangulate(fp.difference(at_ceiling), H, up=False))]
 
     walls: dict[str, list] = {}
     keys = {"waende": mats["waende"]}
@@ -161,13 +180,18 @@ def build_grundriss(room) -> tuple[list[Surface], dict]:
 
     obstacles = []
     for ob in room.get("obstacles", []):
-        poly, h = Polygon(ob["footprint"]), float(ob["height"])
-        tris = list(_triangulate(poly, h, up=True))
+        # "height" = Oberkante, optional "z0" = Unterkante (z. B. Deckensegel, Wandöffnungen)
+        poly, h, z0 = Polygon(ob["footprint"]), float(ob["height"]), float(ob.get("z0", 0.0))
+        if not 0.0 <= z0 < h <= H:
+            sys.exit(f"Einbau '{ob['name']}': es muss 0 <= z0 < height <= Raumhöhe gelten.")
+        tris = list(_triangulate(poly, h, up=True)) if h < H else []
+        if z0 > 0.0:
+            tris += list(_triangulate(poly, z0, up=False))
         for p, q in _ring_edges(poly):
-            tris += _wall_quad(p, q, 0.0, h, into_left=False)
+            tris += _wall_quad(p, q, z0, h, into_left=False)
         # Material über den Gruppennamen überschreibbar (Szenarien)
         surfs.append(Surface(ob.get("group", ob["name"]), ob["material"], tris))
-        obstacles.append((poly, h))
+        obstacles.append((poly, z0, h))
     return surfs, {"footprint": fp, "height": H, "obstacles": obstacles}
 
 
@@ -198,9 +222,9 @@ def check_position(label, pos, geo):
     pt = Point(x, y)
     if not geo["footprint"].contains(pt) or not 0 < z < geo["height"]:
         sys.exit(f"{label} {list(pos)} liegt nicht im Raum.")
-    for poly, h in geo["obstacles"]:
-        if poly.contains(pt) and z <= h:
-            sys.exit(f"{label} {list(pos)} liegt in einem Einbau (Höhe {h} m).")
+    for poly, z0, h in geo["obstacles"]:
+        if poly.contains(pt) and z0 <= z <= h:
+            sys.exit(f"{label} {list(pos)} liegt in einem Einbau ({z0} bis {h} m).")
 
 
 def write_obj(path: Path, tris: np.ndarray):
@@ -241,16 +265,17 @@ def build_scene(mi, surfaces, materials, src_pos, src_radius, lobe_width, mesh_d
 # --------------------------------------------------------------------------- #
 # Auswertung
 # --------------------------------------------------------------------------- #
-def statistical_rt(surfaces, materials, freqs, m_air):
+def statistical_rt(surfaces, materials, freqs, m_air, c=343.0):
     """Nachhallzeit nach Sabine und Eyring (inkl. Luftabsorption)."""
+    k = 24.0 * math.log(10.0) / c
     V = -sum(s.signed_volume for s in surfaces)  # alle Normalen zeigen in die Luft
     S = sum(s.area for s in surfaces)
     A = sum(s.area * interp_logf(materials[s.material_key]["bands"],
                                  materials[s.material_key]["absorption"], freqs) for s in surfaces)
     alpha_mean = A / S
     air = 4.0 * m_air * V
-    sabine = 0.161 * V / (A + air)
-    eyring = 0.161 * V / (-S * np.log(1.0 - np.clip(alpha_mean, 0, 0.999)) + air)
+    sabine = k * V / (A + air)
+    eyring = k * V / (-S * np.log(1.0 - np.clip(alpha_mean, 0, 0.999)) + air)
     return V, S, alpha_mean, sabine, eyring
 
 
@@ -401,7 +426,13 @@ def main():
     fs = float(sim.get("sampling_rate", 10000))
     spp = int(args.spp or sim.get("spp", 2**20))
     use_air = bool(sim.get("air_absorption", True))
-    m_air = air_absorption_m(freqs) if use_air else np.zeros(len(freqs))
+    m_air = (air_absorption_m(freqs, float(sim.get("temperature_c", 20.0)), float(sim.get("relative_humidity_pct", 50.0)))
+             if use_air else np.zeros(len(freqs)))
+    # Schallleistungspegel der Quelle je Frequenzband (Zahl oder Liste) -> Schalldruckpegel als Ergebnis
+    lw = cfg["source"].get("power_level_db")
+    if lw is not None:
+        lw = np.broadcast_to(np.asarray(lw, float), (len(freqs),)).copy()
+    a_weight = interp_logf(sorted(A_WEIGHTING_DB), [A_WEIGHTING_DB[k] for k in sorted(A_WEIGHTING_DB)], freqs)
     scenarios = cfg.get("scenarios", {"standard": {}})
     if args.scenario:
         scenarios = {k: v for k, v in scenarios.items() if k in args.scenario}
@@ -441,7 +472,7 @@ def main():
         for s in surfaces:
             s.material_key = keys[s.name]
         materials = {k: resolve_material(k, bands, library) for k in set(keys.values())}
-        V, S, alpha_mean, rt_sabine, rt_eyring = statistical_rt(surfaces, materials, freqs, m_air)
+        V, S, alpha_mean, rt_sabine, rt_eyring = statistical_rt(surfaces, materials, freqs, m_air, c)
         max_time = sim.get("max_time", "auto")
         if max_time == "auto":
             max_time = float(np.clip(2.5 * np.nanmax(rt_sabine), 0.5, 10.0))
@@ -461,7 +492,7 @@ def main():
             "max_time": max_time, "max_energy_loss": float(sim.get("max_energy_loss", 80)),
         })
 
-        scen_res = {}
+        scen_res, levels = {}, {}
         for r in receivers:
             rcv = np.array(r["position"], float)
             mic = mi.load_dict({
@@ -470,8 +501,13 @@ def main():
                          "time_bins": time_bins},
             })
             t0 = time.time()
-            etc = np.array(mi.render(scene, sensor=mic, integrator=integrator, spp=spp),
-                           dtype=np.float64).reshape(time_bins, len(freqs))
+            # Große Strahlenzahlen in mehreren Durchgängen mit eigenem Startwert rechnen und mitteln
+            n_pass = max(1, math.ceil(spp / MAX_SPP_PER_PASS))
+            etc = np.zeros((time_bins, len(freqs)))
+            for seed in range(n_pass):
+                etc += np.array(mi.render(scene, sensor=mic, integrator=integrator, spp=max(spp // n_pass, 1),
+                                          seed=seed), dtype=np.float64).reshape(time_bins, len(freqs))
+            etc /= n_pass
             dt = 1.0 / fs
             t = (np.arange(time_bins) + 0.5) * dt
             if use_air:
@@ -482,6 +518,16 @@ def main():
             for k, rr in enumerate(res):
                 rr.update(T_sabine_s=float(rt_sabine[k]), T_eyring_s=float(rt_eyring[k]),
                           alpha_mean=float(alpha_mean[k]))
+            lp_a = None
+            if lw is not None:
+                # Die Quellkugel (Radius R, Strahldichte 1) liefert im Freifeld die Energie 4 R² / (4 pi r²);
+                # damit ist L_p = L_W + 10 lg(Summe ETC / (4 R²)), im Freifeld also L_W - 10 lg(4 pi r²).
+                with np.errstate(divide="ignore"):
+                    lp = lw + 10.0 * np.log10(etc.sum(axis=0) / (4.0 * src_radius ** 2))
+                for k, rr in enumerate(res):
+                    rr["Lp_dB"] = float(lp[k])
+                lp_a = float(10.0 * np.log10(np.sum(10.0 ** (0.1 * (lp + a_weight)))))
+            levels[r["name"]] = lp_a
             scen_res[r["name"]] = res
 
             print(f"\n  Empfänger '{r['name']}' {rcv.tolist()}  "
@@ -491,6 +537,9 @@ def main():
             for x in res:
                 print(f"  {x['frequency_hz']:7g} {x['EDT_s']:6.2f} {x['T20_s']:6.2f} {x['T30_s']:6.2f} "
                       f"{x['T_sabine_s']:7.2f} {x['T_eyring_s']:7.2f} {x['C80_dB']:6.1f} {x['D50_pct']:4.0f}%")
+            if lp_a is not None:
+                print("  Schalldruckpegel: " + "  ".join(f"{x['frequency_hz']:g} Hz: {x['Lp_dB']:.1f}" for x in res)
+                      + f"  ->  {lp_a:.1f} dB(A)")
             bad = [f"{x['frequency_hz']:g} Hz" for x in res if not (x["t_minus35_fraction"] < 0.7)]
             if bad:
                 print(f"  WARNUNG: Abklingkurve bei {', '.join(bad)} nicht vollständig erfasst – "
@@ -507,7 +556,7 @@ def main():
                          "T_eyring": rt_eyring.tolist()}
         all_results[scen] = {"volume_m3": V, "surface_m2": S, "max_time_s": max_time,
                              "materials": {s.name: s.material_key for s in surfaces},
-                             "receivers": scen_res, "summary": summary[scen]}
+                             "receivers": scen_res, "LpA_dB": levels, "summary": summary[scen]}
         print(f"\n  Mittel T30 über alle Empfänger: " +
               "  ".join(f"{f:g} Hz: {v:.2f} s" for f, v in zip(freqs, summary[scen]["T30_mean"])))
 

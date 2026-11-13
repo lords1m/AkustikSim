@@ -1,6 +1,6 @@
 """Prüfung der Auswertung (ohne Path-Tracer) gegen Normwerte und geschlossene Lösungen.
 
-1. Luftabsorption gegen ISO 9613-1 (Gl. 3-5, exakte Berechnung für reine Töne)
+1. Luftabsorption (ISO 9613-1) gegen die Tabellenwerte in DIN 38457, Tabelle 2
 2. EDT/T20/T30/C80/D50 gegen die geschlossene Lösung eines ideal exponentiellen
    Abklingens (ISO 3382-1, Anhang A: Definitionen)
 3. Sabine/Eyring gegen Handrechnung
@@ -15,30 +15,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import simulate as S
 
 
-def iso9613_alpha_db_per_km(f, T_c=20.0, rh=50.0, p_kpa=101.325):
-    """ISO 9613-1:1993, Gl. (3)-(5) und Anhang B (Sättigungsdampfdruck)."""
-    T, T0, T01, pr = T_c + 273.15, 293.15, 273.16, 101.325
-    psat = pr * 10 ** (-6.8346 * (T01 / T) ** 1.261 + 4.6151)
-    h = rh * (psat / pr) / (p_kpa / pr)
-    frO = (p_kpa / pr) * (24 + 4.04e4 * h * (0.02 + h) / (0.391 + h))
-    frN = (p_kpa / pr) * (T / T0) ** -0.5 * (9 + 280 * h * math.exp(-4.170 * ((T / T0) ** (-1 / 3) - 1)))
-    a = 8.686 * f ** 2 * (1.84e-11 * (pr / p_kpa) * (T / T0) ** 0.5 + (T / T0) ** -2.5 * (
-        0.01275 * math.exp(-2239.1 / T) / (frO + f ** 2 / frO)
-        + 0.1068 * math.exp(-3352.0 / T) / (frN + f ** 2 / frN)))
-    return a * 1000.0
+# DIN 38457:2025-05, Tabelle 2: Luftschalldämpfung bei 20 °C / 60 % r. F. in dB/km
+DIN38457_TAB2 = {125: 0.386, 250: 1.226, 500: 2.790, 1000: 4.803, 2000: 9.255, 4000: 25.433, 8000: 87.773}
 
 
 def test_air():
-    print("1) Luftabsorption 20 °C / 50 % r. F. [dB/km]")
-    print(f"   {'f':>6} {'Code':>7} {'ISO 9613-1':>11} {'Abw.':>7}")
+    print("1) Luftabsorption 20 °C / 60 % r. F. [dB/km] gegen DIN 38457 Tab. 2 (ISO 9613-1)")
+    print(f"   {'f':>6} {'Code':>8} {'Norm':>8} {'Abw.':>7}")
     worst = 0.0
-    for f, v in sorted(S.AIR_ABSORPTION_DB_PER_KM.items()):
-        ref = iso9613_alpha_db_per_km(f)
+    for f, ref in DIN38457_TAB2.items():
+        v = S.air_absorption_db_per_km(f, 20.0, 60.0)
         worst = max(worst, abs(v - ref) / ref)
-        print(f"   {f:6d} {v:7.2f} {ref:11.3f} {100 * (v - ref) / ref:+6.1f}%")
-    # m = alpha[dB/m] / (10 lg e)
-    m = S.air_absorption_m([1000.0])[0]
-    assert abs(m - 4.7e-3 / 4.342945) < 1e-9
+        print(f"   {f:6d} {v:8.3f} {ref:8.3f} {100 * (v - ref) / ref:+6.2f}%")
+    m = S.air_absorption_m([1000.0], 20.0, 60.0)[0]
+    print(f"   m(1 kHz) = {m * 1e3:.3f}e-3 1/m (Norm: 1.106e-3)")
     return worst
 
 
@@ -70,7 +60,7 @@ def test_statistical():
     surfs, _ = S.build_shoebox({"dimensions": [6, 8, 3], "surfaces": {k: "m" for k in
                                 ("floor", "ceiling", "x0", "x1", "y0", "y1")}})
     mats = {"m": {"bands": [125, 4000], "absorption": [0.2, 0.2]}}
-    V, A_tot, am, sab, eyr = S.statistical_rt(surfs, mats, [1000.0], np.zeros(1))
+    V, A_tot, am, sab, eyr = S.statistical_rt(surfs, mats, [1000.0], np.zeros(1), 343.0)
     V0, S0 = 144.0, 2 * (48 + 18 + 24)
     k = 24 * math.log(10) / 343.0
     print(f"   V = {V:.3f} (soll {V0}), S = {A_tot:.3f} (soll {S0})")

@@ -1,7 +1,11 @@
 # Validierung der Berechnung
 
-Vier Prüfungen, von der Norm-Formel bis zum offiziellen Benchmark-Raum. Alle Skripte
-laufen eigenständig:
+Fünf Prüfungen: die Testaufgaben nach DIN 38457, drei Einzelprüfungen gegen Normformeln
+und exakte Lösungen sowie ein gemessener Benchmark-Raum. Alle Skripte laufen eigenständig:
+
+```bash
+.venv/bin/python validierung/din38457.py
+```
 
 ```bash
 .venv/bin/python validierung/test_auswertung.py
@@ -21,13 +25,82 @@ laufen eigenständig:
 
 Stand der Zahlen unten: misuka 0.1.0, `llvm_ad_acoustic`, Lauf vom 13.11.2026.
 
+## 0. Testaufgaben nach DIN 38457:2025-05 (`din38457.py`)
+
+DIN 38457 („Software für die Berechnung von Schall in Arbeitsräumen – Qualitätssicherung
+der implementierten Verfahren") gibt 15 Testaufgaben mit Sollwerten und Toleranzen vor.
+Das Skript erzeugt jede Aufgabe als normale Raum-Konfiguration und rechnet sie mit
+`simulate.py`. Vollständige Zahlen: `din38457_bericht.txt`. Geprüft: AkustikSim
+(Stand dieses Commits) mit misuka 0.1.0, `llvm_ad_acoustic`, Lauf vom 13.11.2026.
+
+### Bearbeitung der Testaufgaben (Tabelle 32 der Norm)
+
+| Aufgabe | Inhalt | Toleranz | Ergebnis | Status |
+|---|---|---|---|---|
+| T01 | Freifeld, 15 Abstände 1–20 m | ±0,2 dB(A) | −0,13 … 0,00 dB | erfüllt |
+| T02 | Freifeld, 19 Punkte auf Kugel (Isotropie) | ±0,2 dB(A) | −0,09 … −0,08 dB | erfüllt |
+| T03 | Freifeld über reflektierendem Boden | ±0,2 dB(A) | −0,13 … −0,03 dB | erfüllt |
+| T04 | Pegel im Hallraum | ±0,5 dB | −0,40 … −0,28 dB | erfüllt |
+| T05 | Nachhallzeit Hallraum leer | ±0,1 s | −0,05 … −0,03 s | erfüllt |
+| T06 | Nachhallzeit mit Prüffläche | ±0,1 s | −0,08 … −0,05 s | erfüllt |
+| T07 | Absorptionsgrad Kulissenanordnung | 0,84 ± 0,1 | 0,85 … 0,86 | erfüllt |
+| T08 | Gekoppelte Räume | 1,0 / 5,6 dB ± 0,3 | 1,02 / 5,57 dB | erfüllt |
+| T09 | Abschirmung im Freifeld | – | – | nicht bearbeitbar (Beugung) |
+| T10 | Flachraum mit 63 Streukörpern | 4,2 / 8,0 dB ± 0,5 | 4,13 / 7,81 dB | erfüllt |
+| T11 | Abschirmung im Raum | – | – | nicht bearbeitbar (Beugung) |
+| T12 | STI im diffusen Schallfeld | 0,38–0,44 / 0,44–0,50 / 0,46–0,52 | 0,41 / 0,47 / 0,50 | erfüllt, STI im Prüfskript |
+| T13 | STI im nicht diffusen Schallfeld | 55–57 dB(A), 0,65–0,75 / 57–59 dB(A), 0,40–0,50 | 55,6 dB(A), 0,67 / 58,3 dB(A), 0,43 | erfüllt, STI im Prüfskript |
+| T14 | STI mit Abschirmung | – | – | nicht bearbeitbar (Beugung) |
+| T15 | STI mit Abschirmung und Fremdgeräusch | – | – | nicht bearbeitbar (Beugung) |
+
+### Anwendungsbereiche (Tabelle 33 der Norm)
+
+| Bereich | verlangt | Nachweis |
+|---|---|---|
+| 1 Schallausbreitung und Nachhallzeit | T01–T09, T11 | **nicht vollständig**: T01–T08 erfüllt, T09 und T11 nicht bearbeitbar |
+| 2 Räume mit sehr vielen Objekten | T10 | **erbracht** |
+| 3 STI pauschal aus Nachhallzeit | T12 | Sollwerte erreicht, aber der STI ist keine Programmfunktion |
+| 4 STI je Sprecher-Hörer-Position | T13–T15 | **nicht erbracht**: T14, T15 nicht bearbeitbar |
+
+### Einschränkungen und Beobachtungen
+
+- **Keine Beugung.** Das Programm rechnet rein geometrisch. Schall erreicht den Bereich
+  hinter einem Schirm nur über Reflexionen, nicht über die Kante. Für Räume mit
+  Stellwänden oder Teiltrennwänden sind Pegel im Schattenbereich deshalb zu niedrig.
+- **STI.** Das Programm liefert die Energie-Zeit-Kurve und Pegel; der STI nach
+  DIN EN IEC 60268-16 (männlicher Sprecher, mit Verdeckung und Hörschwelle) wird im
+  Prüfskript daraus gebildet. Dessen Formel liefert mit den Nachhallzeiten der Normtabellen
+  0,395 / 0,458 / 0,490 gegenüber 0,41 / 0,47 / 0,49 in der Norm.
+- **T13 enthält einen Schirm.** Beide Sprecher-Hörer-Paare haben Sichtverbindung, die
+  fehlende Beugung wirkt sich hier nicht aus.
+- **Strahlenzahl im Freifeld (T01–T03).** Ohne streuende Flächen trifft nur der Bruchteil
+  (0,1 m / 2r)² der Strahlen die Quellkugel. Die Toleranz von ±0,2 dB wird mit
+  10⁶ · (r / 1 m)² Strahlen je Frequenz eingehalten (T02: 60 % davon); mit der
+  Standard-Strahlenzahl streut der Pegel bei 20 m um mehrere dB. Die Regel steht in der
+  Bedienungsanleitung.
+- **Systematisch −0,08 dB im Freifeld.** Die Pegelkalibrierung der Quellkugel liegt
+  gleichmäßig 0,08 dB unter dem Sollwert, unabhängig von Abstand, Richtung und Kugelradius.
+  Ursache ungeklärt (vermutlich im Renderer), innerhalb der Toleranz.
+- **T04 systematisch −0,3 dB.** Der Sollwert ist die Formel für das ideale Diffusfeld.
+  Die Simulation berücksichtigt, dass das Raumschallfeld am Empfänger erst nach der
+  Laufzeit des Direktschalls einsetzt; das ergibt bei 5–7 m Abstand rund −0,3 dB.
+- **T05/T06 systematisch −0,03 … −0,08 s.** Die Norm rechnet mit der Konstanten 0,163
+  (Schallgeschwindigkeit 339 m/s), das Programm mit 343 m/s (20 °C).
+- **Programmerweiterungen für diese Prüfung.** Schalldruckpegel aus dem
+  Schallleistungspegel der Quelle (`power_level_db`), Luftabsorption für beliebiges
+  Raumklima (`temperature_c`, `relative_humidity_pct`), Einbauten mit Unterkante (`z0`,
+  für die Wandöffnung in T08) und das Aufteilen großer Strahlenzahlen auf mehrere
+  Durchgänge sind neu in `simulate.py`.
+- **Tabelle 22 der Norm** nennt A-bewertete Bandpegel (Summe 70 dB(A)); als Eingabe für
+  das Programm wurden sie in lineare Pegel umgerechnet.
+
 ## 1. Auswertung gegen Normen (`test_auswertung.py`)
 
 | Prüfung | Referenz | Ergebnis |
 |---|---|---|
-| Luftabsorption 20 °C / 50 % | ISO 9613-1, Gl. (3)–(5) | 250 Hz – 8 kHz: ≤ 1 % Abweichung. 125 Hz: 0,40 statt 0,44 dB/km (−9 %), 63 Hz: 0,10 statt 0,12 dB/km (−18 %) – Rundung der Tabelle, Einfluss auf die Nachhallzeit < 0,1 % |
+| Luftabsorption 20 °C / 60 % | DIN 38457 Tab. 2 (nach ISO 9613-1) | 125 Hz – 8 kHz: ≤ 1,3 % Abweichung. Früher feste, gerundete Tabelle für 20 °C / 50 %; jetzt Formel der ISO 9613-1 für beliebiges Raumklima |
 | EDT, T20, T30, C80, D50 | ISO 3382-1, ideal exponentielles Abklingen (geschlossene Lösung) | T20/T30 exakt; C80 ≤ 0,02 dB, D50 ≤ 0,1 %-Punkte. EDT nach Korrektur exakt (vorher bis +14 %, siehe unten) |
-| Sabine / Eyring | Handrechnung Quader 6 × 8 × 3 m | Volumen und Fläche exakt, Nachhallzeit −0,07 % (Konstante 0,161 statt 0,1611) |
+| Sabine / Eyring | Handrechnung Quader 6 × 8 × 3 m | Volumen, Fläche und Nachhallzeit exakt |
 
 ## 2. Path-Tracer gegen Spiegelquellen (`test_spiegelquellen.py`)
 
@@ -111,13 +184,15 @@ bedingt gültig (Schroeder-Frequenz ca. 230 Hz).
   allen Bändern ließ misuka mit `no probability mass found` abbrechen. Solche Werte werden
   jetzt intern auf 10⁻⁶ angehoben; Werte außerhalb 0 … 1 werden mit Fehlermeldung abgelehnt.
 
+- **Sabine/Eyring bei Einbauten.** Die Bodenfläche unter Einbauten zählte als Oberfläche
+  mit. Boden und Decke werden jetzt ohne die verdeckten Flächen aufgebaut. Betrifft nur
+  die Vergleichswerte Sabine und Eyring, nicht die Simulation.
+
 Die ersten beiden Punkte sind in `metrics` korrigiert, der dritte in `to_spectrum` /
 `resolve_material`. T20 und T30 waren nicht betroffen.
 
 ## Offene Hinweise
 
-- Die Luftabsorption ist fest auf 20 °C / 50 % eingestellt. Bei 4 kHz macht ein anderes
-  Raumklima schnell 5 % Nachhallzeit aus.
 - Bei spiegelnden Wänden streut der Direktschallpegel mit 2²⁰ Strahlen um etwa ±0,4 dB
   (nur ca. 100 Strahlen treffen die Quellkugel direkt). Für belastbare C80/D50-Werte nicht
   unter die Standard-Strahlenzahl gehen.

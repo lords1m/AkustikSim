@@ -128,7 +128,8 @@ Quaderraum: `rooms/beispiel_buero.json` kopieren und anpassen:
     "sampling_rate": 10000,  // Zeitauflösung der ETC (Bins/s)
     "speed_of_sound": 343.0,
     "max_energy_loss": 80,   // Pfade mit mehr Dämpfung (dB) werden verworfen
-    "air_absorption": true   // Luftdämpfung nach ISO 9613-1 (20 °C, 50 % r. F.)
+    "air_absorption": true,  // Luftdämpfung nach ISO 9613-1
+    "temperature_c": 20, "relative_humidity_pct": 50
   }
 }
 ```

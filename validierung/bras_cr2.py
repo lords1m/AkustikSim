@@ -21,7 +21,6 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import simulate as S
-from test_auswertung import iso9613_alpha_db_per_km
 
 D = json.loads((HERE / "bras_cr2_daten.json").read_text(encoding="utf-8"))
 FREQS = [100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000]
@@ -65,7 +64,9 @@ def config(src_name, spp):
         "source": {"position": D["sources"][src_name]},
         "receivers": [{"name": k, "position": v} for k, v in D["receivers"].items()],
         "simulation": {"frequencies": FREQS, "spp": spp, "max_time": 5.0, "sampling_rate": 10000,
-                       "speed_of_sound": 343.2, "air_absorption": True},
+                       "speed_of_sound": 343.2, "air_absorption": True,
+                       # Raumklima der Messung
+                       "temperature_c": 19.5, "relative_humidity_pct": 41.7},
     }
 
 
@@ -79,8 +80,6 @@ def main():
     mats = {"_bands": D["material_bands_hz"]}
     mats.update(D["materials_fitted"])
     (HERE / "_bras_cr2_materials.json").write_text(json.dumps(mats), encoding="utf-8")
-    # Luftabsorption für das Raumklima der Messung (19.5 °C, 41.7 % r. F.) nach ISO 9613-1
-    S.AIR_ABSORPTION_DB_PER_KM = {f: iso9613_alpha_db_per_km(f, 19.5, 41.7) for f in [50] + FREQS + [8000]}
 
     res = {}
     for src in D["sources"]:
@@ -116,7 +115,7 @@ def main():
     # Unterzug) und hat deshalb weniger Fläche -> sein Eyring-Wert liegt entsprechend höher.
     area = D["bras_surface_areas_m2"]
     mb, mf = D["material_bands_hz"], D["materials_fitted"]
-    m_air = S.air_absorption_m(FREQS)
+    m_air = S.air_absorption_m(FREQS, 19.5, 41.7)
     print(f"\n{'f':>5} | {'T20 mess':>8} {'Eyring BRAS-Flächen':>20} | {'T20 sim':>7} {'Eyring Modell':>14} {'Sim/Eyring':>11}")
     out["sim_over_eyring_pct"] = []
     for k, f in enumerate(FREQS):
