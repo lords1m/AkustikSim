@@ -12,5 +12,9 @@
   "vorhang_schwer":     {"absorption": [0.14, 0.35, 0.55, 0.72, 0.70, 0.65], "scattering": [0.10, 0.20, 0.30, 0.40, 0.50, 0.60]},
   "holzpaneel":         {"absorption": [0.28, 0.22, 0.17, 0.09, 0.10, 0.11], "scattering": [0.05, 0.10, 0.10, 0.15, 0.15, 0.20]},
   "polsterbestuhlung":  {"absorption": [0.44, 0.60, 0.77, 0.89, 0.82, 0.70], "scattering": [0.30, 0.40, 0.50, 0.60, 0.70, 0.70]},
-  "absorber_5cm":       {"absorption": [0.20, 0.65, 0.90, 0.95, 0.95, 0.90], "scattering": [0.10, 0.15, 0.20, 0.25, 0.30, 0.35]}
+  "absorber_5cm":       {"absorption": [0.20, 0.65, 0.90, 0.95, 0.95, 0.90], "scattering": [0.10, 0.15, 0.20, 0.25, 0.30, 0.35]},
+  "holz_lackiert":      {"absorption": [0.05, 0.04, 0.04, 0.04, 0.04, 0.05], "scattering": [0.10, 0.10, 0.15, 0.20, 0.25, 0.30]},
+  "sitzbank_gepolstert":{"absorption": [0.10, 0.20, 0.30, 0.40, 0.45, 0.45], "scattering": [0.20, 0.30, 0.40, 0.50, 0.60, 0.60]},
+  "publikum_stehend":   {"_info": "Grobe Näherung: stehende Gäste (~1 Person/m²) als absorbierende Bodenfläche",
+                         "absorption": [0.20, 0.35, 0.55, 0.70, 0.75, 0.75], "scattering": [0.60, 0.70, 0.80, 0.80, 0.80, 0.80]}
 }

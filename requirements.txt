@@ -1,3 +1,5 @@
 misuka==0.1.0
 numpy
 matplotlib
+shapely>=2.1
+pymupdf

@@ -45,9 +45,11 @@ Beispielausgabe (6 × 8 × 3 m Büro mit Akustikdecke, ca. 30 s auf der CPU):
 
 Die Ergebnisse landen in `results/<name>/`:
 
-- `abklingkurven.png` – ETC und Schroeder-Abklingkurven aller Bänder
+- `grundriss.png` – Draufsicht des Modells mit Quelle und Empfängern (zur Kontrolle)
+- `nachhallzeit.png` – T30 je Frequenz (Mittel über die Empfänger) und Eyring, je Szenario
+- `<szenario>/abklingkurven_<empfänger>.png` – ETC und Schroeder-Abklingkurven
+- `<szenario>/etc_<empfänger>.csv` – Energie-Zeit-Kurve (Spalten: Zeit, je Frequenz eine Spalte)
 - `ergebnisse.json` – alle Kennwerte
-- `etc.csv` – Energie-Zeit-Kurve (Spalten: Zeit, je Frequenz eine Spalte)
 
 Optionen:
 
@@ -55,9 +57,52 @@ Optionen:
 - `--variant cuda_ad_acoustic` – auf NVIDIA-GPU rechnen; ohne Angabe wird automatisch
   CUDA → LLVM (CPU) → scalar probiert
 
+## Räume mit beliebigem Grundriss
+
+Neben Quaderräumen versteht `simulate.py` den Raumtyp `"grundriss"`: ein beliebiges
+Polygon (in m), senkrecht auf `height` extrudiert, plus Einbauten (Theke, Bänke, Podest …)
+als extrudierte Blöcke mit eigener Höhe und eigenem Material. Mehrere Empfänger und
+Szenarien (z. B. leer/besetzt) werden in einem Lauf gerechnet.
+
+```jsonc
+"room": {
+  "type": "grundriss",
+  "height": 3.5,
+  "footprint": [[0, 0], [10, 0], [10, 6], [0, 6]],
+  "materials": {"boden": "holz_parkett", "decke": "putz", "waende": "putz"},
+  "wall_rules": [   // Wandkanten nahe einer Linie bekommen ein eigenes Material
+    {"name": "fassade", "material": "fenster_glas", "near_line": [[0, 0], [10, 0]], "tolerance": 0.1}
+  ],
+  "obstacles": [
+    {"name": "theke", "height": 1.1, "material": "holz_lackiert",
+     "footprint": [[3, 2], [6, 2], [6, 2.8], [3, 2.8]]}
+  ]
+},
+"receivers": [{"name": "platz_1", "position": [2, 2, 1.2]}, ...],
+"scenarios": {"leer": {}, "besetzt": {"boden": "publikum_stehend"}}
+```
+
+Szenarien überschreiben Materialien über die Flächennamen (`boden`, `decke`, `waende`,
+Namen der `wall_rules`, Gruppennamen der Einbauten).
+
+### Beispiel: Gastraum „Pärchen“ (aus Vektor-PDF importiert)
+
+`rooms/paerchen_gastraum.json` wurde mit `tools/grundriss_aus_pdf.py` aus dem Grundriss
+251115_PAR_03_GR_BA_001 (1:50) erzeugt: Die Linien des PDFs werden polygonisiert, die
+Raumkontur und die Möblierung daraus abgeleitet (Maßstab über die Bemaßung geprüft).
+Das Skript ist auf genau diesen Plan zugeschnitten (Zuordnung der Flächen per Index).
+
+```bash
+.venv/bin/python tools/grundriss_aus_pdf.py Gastraum.pdf rooms/paerchen_gastraum.json
+```
+
+**Nicht im Plan enthalten und daher angenommen:** Raumhöhe 3,5 m, Materialien
+(Dielenboden, Putz an Wänden und Decke, Glasfassade, lackierte Holztheke, gepolsterte Bänke),
+Möbelhöhen. Diese Werte direkt in der JSON-Datei anpassen.
+
 ## Eigenen Raum anlegen
 
-Eine der Dateien in `rooms/` kopieren und anpassen:
+Quaderraum: `rooms/beispiel_buero.json` kopieren und anpassen:
 
 ```jsonc
 {
@@ -89,7 +134,8 @@ Eine der Dateien in `rooms/` kopieren und anpassen:
 
 `materials.json` enthält Richtwerte für Absorptionsgrad α und Streugrad s je Oktavband
 (125 Hz – 4 kHz): Beton, Putz, Gipskarton, Glas, Parkett, Teppich, Akustikdecke, Vorhang,
-Holzpaneel, Polsterbestuhlung, Absorber. Eigene Materialien dort ergänzen oder direkt inline
+Holzpaneel, Polsterbestuhlung, Absorber, lackiertes Holz, Polsterbank sowie
+`publikum_stehend` (grobe Näherung für stehende Gäste als absorbierende Bodenfläche). Eigene Materialien dort ergänzen oder direkt inline
 in der Raumdatei angeben:
 
 ```json
