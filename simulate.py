@@ -355,6 +355,7 @@ def plot_summary(path, title, freqs, summary):
         ax.plot(freqs, d["T_eyring"], "--", color=c, lw=1, label=f"{scen}: Eyring")
     ax.set_xscale("log")
     ax.set_xticks(freqs, [f"{f:g}" for f in freqs])
+    ax.xaxis.set_minor_formatter(plt.NullFormatter())
     ax.set(xlabel="Frequenz [Hz]", ylabel="Nachhallzeit [s]", title=title, ylim=(0, None))
     ax.grid(alpha=0.3, which="both")
     ax.legend(fontsize=8)
