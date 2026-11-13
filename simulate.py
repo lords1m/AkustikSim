@@ -266,14 +266,19 @@ def decay_time(t, edc_db, start, stop):
 
 
 def metrics(etc, freqs, dt, t_direct):
-    t = (np.arange(etc.shape[0]) + 0.5) * dt
+    """Kennwerte nach ISO 3382-1; Zeitnullpunkt ist das Eintreffen des Direktschalls.
+
+    t_direct: frühestes Eintreffen des Direktschalls (Quellen*oberfläche* -> Empfänger).
+    """
     i0 = max(int(t_direct / dt) - 1, 0)
+    etc = etc[i0:]
+    t = (np.arange(etc.shape[0]) + 0.5) * dt
     n50, n80 = int(round(0.050 / dt)), int(round(0.080 / dt))
     out = []
     for k, f in enumerate(freqs):
         e = etc[:, k]
         edc = schroeder_edc_db(e)
-        ea = e[i0:]
+        ea = e
         early80, late80 = ea[:n80].sum(), ea[n80:].sum()
         out.append({
             "frequency_hz": f,
@@ -467,7 +472,9 @@ def main():
             t = (np.arange(time_bins) + 0.5) * dt
             if use_air:
                 etc *= np.exp(-np.outer(c * t, m_air))
-            t, res = metrics(etc, freqs, dt, float(np.linalg.norm(src - rcv)) / c)
+            # Die Quelle ist eine Kugel: der Direktschall trifft ab (Abstand - Radius) / c ein.
+            src_radius = float(cfg["source"].get("radius", 0.1))
+            _, res = metrics(etc, freqs, dt, max(float(np.linalg.norm(src - rcv)) - src_radius, 0.0) / c)
             for k, rr in enumerate(res):
                 rr.update(T_sabine_s=float(rt_sabine[k]), T_eyring_s=float(rt_eyring[k]),
                           alpha_mean=float(alpha_mean[k]))
