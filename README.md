@@ -1,7 +1,10 @@
 # AkustikSim
 
-Raumakustik-Simulation quaderförmiger Räume mit [misuka](https://pypi.org/project/misuka/)
-(differenzierbarer akustischer Path-Tracer der TU Berlin, basiert auf Mitsuba 3).
+Raumakustik-Simulation mit [misuka](https://pypi.org/project/misuka/)
+(differenzierbarer akustischer Path-Tracer der TU Berlin, basiert auf Mitsuba 3):
+Quaderräume und Räume mit beliebigem Grundriss samt Möblierung.
+
+**Ausführliche Anleitung: [docs/BEDIENUNGSANLEITUNG.md](docs/BEDIENUNGSANLEITUNG.md)**
 
 Pro Frequenzband werden berechnet:
 
@@ -153,8 +156,8 @@ Zwischen den Oktavbändern wird linear interpoliert; außerhalb gelten die Randw
   liefert die Simulation zu Recht längere Nachhallzeiten (horizontale Flatterechos).
   In einem gleichmäßig absorbierenden, stark streuenden Raum stimmen Simulation und Eyring
   überein (geprüft: T30 = 0,60 s vs. Eyring 0,58 s).
-- **Möbel/Personen** sind nicht modelliert. Ihr Effekt lässt sich näherungsweise über höhere
-  Streugrade und Absorptionsgrade der Boden-/Wandmaterialien abbilden.
+- **Möbel** lassen sich im Raumtyp `grundriss` als Einbauten modellieren. **Personen** nur
+  grob über das Bodenmaterial `publikum_stehend`.
 - Erscheint eine **WARNUNG**, dass die Abklingkurve nicht vollständig erfasst wurde,
   `max_time` erhöhen.
 - Geometrische Akustik ist unterhalb der Schroeder-Frequenz (bei kleinen Räumen ca. 100–200 Hz)
