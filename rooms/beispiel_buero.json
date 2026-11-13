@@ -1,0 +1,29 @@
+{
+  "name": "beispiel_buero",
+  "_info": "Quaderförmiger Raum. Koordinaten in Metern: x = Länge, y = Breite, z = Höhe; Ursprung in einer Bodenecke.",
+
+  "room": {
+    "dimensions": [6.0, 8.0, 3.0],
+    "surfaces": {
+      "floor":   "holz_parkett",
+      "ceiling": "akustikdecke",
+      "x0":      "putz",
+      "x1":      "fenster_glas",
+      "y0":      "putz",
+      "y1":      "gipskarton"
+    }
+  },
+
+  "source":   {"position": [3.0, 6.0, 1.5]},
+  "receiver": {"position": [2.0, 1.5, 1.2]},
+
+  "simulation": {
+    "frequencies": [125, 250, 500, 1000, 2000, 4000],
+    "spp": 1048576,
+    "max_time": "auto",
+    "sampling_rate": 10000,
+    "speed_of_sound": 343.0,
+    "max_energy_loss": 80,
+    "air_absorption": true
+  }
+}

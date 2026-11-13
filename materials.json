@@ -1,0 +1,16 @@
+{
+  "_info": "Typische Schall-Absorptionsgrade (alpha) und Streugrade (s) je Oktavband 125-4000 Hz. Richtwerte aus gängigen Tabellen – für genaue Ergebnisse durch Herstellerdaten ersetzen.",
+  "_bands": [125, 250, 500, 1000, 2000, 4000],
+
+  "beton":              {"absorption": [0.01, 0.01, 0.02, 0.02, 0.02, 0.03], "scattering": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05]},
+  "putz":               {"absorption": [0.02, 0.02, 0.03, 0.04, 0.05, 0.05], "scattering": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05]},
+  "gipskarton":         {"absorption": [0.15, 0.10, 0.06, 0.04, 0.04, 0.05], "scattering": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05]},
+  "fenster_glas":       {"absorption": [0.35, 0.25, 0.18, 0.12, 0.07, 0.04], "scattering": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05]},
+  "holz_parkett":       {"absorption": [0.04, 0.04, 0.07, 0.06, 0.06, 0.07], "scattering": [0.05, 0.05, 0.10, 0.10, 0.15, 0.20]},
+  "teppich":            {"absorption": [0.02, 0.06, 0.14, 0.37, 0.60, 0.65], "scattering": [0.10, 0.10, 0.15, 0.20, 0.25, 0.30]},
+  "akustikdecke":       {"absorption": [0.50, 0.70, 0.60, 0.70, 0.70, 0.50], "scattering": [0.10, 0.15, 0.20, 0.25, 0.30, 0.35]},
+  "vorhang_schwer":     {"absorption": [0.14, 0.35, 0.55, 0.72, 0.70, 0.65], "scattering": [0.10, 0.20, 0.30, 0.40, 0.50, 0.60]},
+  "holzpaneel":         {"absorption": [0.28, 0.22, 0.17, 0.09, 0.10, 0.11], "scattering": [0.05, 0.10, 0.10, 0.15, 0.15, 0.20]},
+  "polsterbestuhlung":  {"absorption": [0.44, 0.60, 0.77, 0.89, 0.82, 0.70], "scattering": [0.30, 0.40, 0.50, 0.60, 0.70, 0.70]},
+  "absorber_5cm":       {"absorption": [0.20, 0.65, 0.90, 0.95, 0.95, 0.90], "scattering": [0.10, 0.15, 0.20, 0.25, 0.30, 0.35]}
+}

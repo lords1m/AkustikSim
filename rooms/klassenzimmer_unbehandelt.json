@@ -1,0 +1,49 @@
+{
+  "name": "klassenzimmer_unbehandelt",
+  "_info": "Klassenzimmer ohne Akustikmaßnahmen (harte Oberflächen) – zum Vergleich mit beispiel_buero.",
+  "room": {
+    "dimensions": [
+      9.0,
+      7.0,
+      3.2
+    ],
+    "surfaces": {
+      "floor": "holz_parkett",
+      "ceiling": "putz",
+      "x0": "putz",
+      "x1": "putz",
+      "y0": "fenster_glas",
+      "y1": "gipskarton"
+    }
+  },
+  "source": {
+    "position": [
+      8.0,
+      3.5,
+      1.6
+    ]
+  },
+  "receiver": {
+    "position": [
+      2.5,
+      2.0,
+      1.2
+    ]
+  },
+  "simulation": {
+    "frequencies": [
+      125,
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "spp": 1048576,
+    "max_time": "auto",
+    "sampling_rate": 10000,
+    "speed_of_sound": 343.0,
+    "max_energy_loss": 80,
+    "air_absorption": true
+  }
+}
