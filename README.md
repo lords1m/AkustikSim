@@ -103,6 +103,45 @@ Das Skript ist auf genau diesen Plan zugeschnitten (Zuordnung der Flächen per I
 (Dielenboden, Putz an Wänden und Decke, Glasfassade, lackierte Holztheke, gepolsterte Bänke),
 Möbelhöhen. Diese Werte direkt in der JSON-Datei anpassen.
 
+## 3D-Modell für CadnaR & Co. (aus der DWG)
+
+`modelle/paerchen_gastraum/` enthält den Gastraum „Pärchen“ als bereinigtes Flächenmodell für
+Raumakustik-Software (CadnaR, ODEON, CATT, EASE …), erzeugt aus dem 3D-Modell `251116_PAR.dwg`:
+
+```bash
+.venv/bin/python tools/modell_aus_dwg.py 251116_PAR.dwg modelle/paerchen_gastraum
+```
+
+| Datei | Inhalt |
+|---|---|
+| `paerchen_gastraum_3dface.dxf` | geschlossenes 3DFACE-Netz (Meter, Z oben), **ein Layer je Oberfläche** |
+| `paerchen_gastraum_extrusion.dxf` | dasselbe als geschlossene 2D-Polylinien mit Erhebung + Objekthöhe (Raumkontur, Einbauten als Prismen) |
+| `paerchen_gastraum.obj` / `.mtl` | zur Sichtkontrolle in jedem 3D-Viewer |
+| `paerchen_gastraum_flaechen.csv` | Fläche je Layer, Volumen |
+| `*_draufsicht.png`, `*_ansicht_*.png` | Kontrollbilder |
+
+Die DWG speichert Wände, Podest und Tresen als ACIS-Volumenkörper (3DSOLID), die Akustikprogramme
+nicht importieren. Das Skript liest sie aus und reduziert sie auf ein Höhenmodell über dem
+Grundriss: Der Boden-Körper liefert die Raumkontur, alles Raumhohe wird Wand, Einbauten werden
+Blöcke. Kennwerte: 62,7 m² Grundfläche, 3,20 m Raumhöhe, 186,8 m³, 1039 Flächen. Das Netz ist
+geschlossen und alle Normalen zeigen in den Raum (das Skript prüft das über das Volumen).
+
+Layer: `BODEN`, `DECKE`, `WAND`, `FASSADE_GLAS`, `OEFFNUNG` (geschlossene Durchgänge nach hinten),
+`WAND_BUEHNE` (Wandverkleidung am Podest), `WINDFANG`, `LAMELLEN`, `PODEST_BUEHNE`, `BANK`,
+`HOCHBANK`, `FENSTERBANK`, `TRESEN_KORPUS`, `TRESEN_PLATTE`, `RUECKBUFFET`, `ABLAGE`, `REGAL`.
+Ursprung: linke Raumecke an der Straßenfassade, x entlang der Fassade, y in den Raum.
+
+**Vereinfachungen** (für geometrische Akustik üblich):
+
+- Lose Möblierung (Stühle, Hocker, Tische, Fliesen) fehlt – in der Software als Streukörper bzw.
+  über Absorption/Streugrad berücksichtigen.
+- Einbauten reichen bis zum Boden (z. B. Hochbank, Tresenkorpus bis Unterkante Platte); geneigte
+  Sitz- und Lehnenflächen sind waagerecht gestuft.
+- Lamellenwände (34 mm Latten, 11 mm Fugen) sind geschlossene Scheiben.
+- Fenster und Türen sind in der DWG nicht modelliert: Die Fassade ist oberhalb der Fensterbank
+  durchgehend `FASSADE_GLAS`, der Windfang ein geschlossener Körper.
+- Materialien sind nicht zugewiesen – das geschieht in der Akustiksoftware je Layer.
+
 ## Eigenen Raum anlegen
 
 Quaderraum: `rooms/beispiel_buero.json` kopieren und anpassen:
