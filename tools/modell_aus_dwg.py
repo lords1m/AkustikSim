@@ -14,6 +14,8 @@ CATT oder EASE nicht importieren. Dieses Skript
        <name>_3dface.dxf     3DFACE-Netz (Dreiecke/Vierecke), Einheit Meter
        <name>_extrusion.dxf  dieselbe Geometrie als geschlossene 2D-Polylinien mit
                              Erhebung + Objekthöhe (Raum + Einbauten als Prismen)
+       <name>_ease5.dwg      für EASE 5: geschlossene, ebene 3D-Polylinien (keine Dreiecke),
+                             Eckpunkte von der Raumseite aus im Uhrzeigersinn
        <name>.obj / .mtl     zur Sichtkontrolle in beliebigen 3D-Viewern
        <name>_flaechen.csv   Flächen je Layer, Volumen
        <name>_*.png          Kontrollbilder
@@ -41,7 +43,7 @@ import shapely
 from ezdxf.acis import api as acis
 from ezdxf.math import OCS
 from shapely.geometry import LineString, MultiLineString, Point, Polygon
-from shapely.ops import polygonize, unary_union
+from shapely.ops import polygonize, split, unary_union
 from shapely.strtree import STRtree
 
 NAME = "paerchen_gastraum"
@@ -424,6 +426,57 @@ def mesh_faces(model):
     return out
 
 
+def split_holes(poly):
+    """Polygon mit Löchern -> lochfreie Teilpolygone (Schnitt quer durch jedes Loch)."""
+    if not poly.interiors:
+        return [poly]
+    c = poly.interiors[0].centroid
+    x0, y0, x1, y1 = poly.bounds
+    cut = LineString([(c.x, y0 - 1), (c.x, y1 + 1)])
+    return [q for part in polys_of(split(poly, cut)) for q in split_holes(part)]
+
+
+def ease_faces(model):
+    """Flächen für EASE 5: ebene, lochfreie Polygone statt Dreiecke; von der Raumseite
+    (akustisch wirksame Seite) aus gesehen laufen die Eckpunkte im Uhrzeigersinn. -> [(Layer, Nx3)]"""
+    out = []
+    for layer, outer, holes in model["faces"]:
+        if np.ptp(outer[:, 2]) > 1e-9:                       # senkrechtes Viereck
+            out.append((layer, outer[::-1] - model["origin"]))
+            continue
+        z = outer[0, 2]
+        poly = Polygon(outer[:, :2], [h[:, :2] for h in holes])
+        up = poly.exterior.is_ccw                            # Normale nach oben = Boden/Oberseite
+        for part in split_holes(poly):
+            part = shapely.geometry.polygon.orient(part.simplify(1e-6), -1.0 if up else 1.0)
+            if part.area > 1e-7:
+                ring = np.array([(x, y, z) for x, y in part.exterior.coords[:-1]])
+                out.append((layer, ring - model["origin"]))
+    return out
+
+
+def polygon_volume(faces):
+    """Volumen aus ebenen Polygonen mit nach außen zeigender Normale (Newell)."""
+    v = 0.0
+    for _, f in faces:
+        n = sum(np.cross(f[i], f[(i + 1) % len(f)]) for i in range(len(f))) / 2
+        v += np.dot(f[0], n) / 3
+    return v
+
+
+def write_ease_dwg(faces, path):
+    """DWG (AutoCAD 2000) mit geschlossenen 3D-Polylinien, ein Layer je Oberfläche, Einheit Meter."""
+    doc = ezdwg.new("AC1015")
+    doc.header["insunits"] = 6
+    for layer in sorted({l for l, _ in faces}):
+        doc.layers[layer] = {"color_index": COLORS[layer][0]}
+    msp = doc.modelspace()
+    for layer, f in faces:
+        msp.add_polyline3d([tuple(map(float, p)) for p in f], layer=layer, closed=True)
+    res = doc.save(str(path))
+    assert res.written_entities == len(faces) and not res.skipped_entities, res
+
+
 def mesh_volume(mesh):
     v = 0.0
     for _, f in mesh:
@@ -576,6 +629,8 @@ def main():
     write_3dface(model, mesh, out / f"{NAME}_3dface.dxf")
     write_extrusion(model, out / f"{NAME}_extrusion.dxf")
     write_obj(mesh, out / f"{NAME}.obj")
+    ease = ease_faces(model)
+    write_ease_dwg(ease, out / f"{NAME}_ease5.dwg")
     write_csv(model, mesh, out / f"{NAME}_flaechen.csv")
     write_previews(mesh, out)
 
@@ -587,6 +642,9 @@ def main():
         print(f"  {l:15s} {a:7.2f} m²")
     small = sum(1 for _, f in mesh if np.linalg.norm(np.cross(f[1] - f[0], f[2] - f[0])) < 2e-4)
     print(f"  ({small} Flächen kleiner als ca. 1 cm²)")
+    print(f"EASE 5: {len(ease)} ebene Polygone, Volumen daraus {polygon_volume(ease):.1f} m³")
+    if abs(polygon_volume(ease) - model["volume"]) > 0.001 * model["volume"]:
+        sys.exit("FEHLER: EASE-Modell ist nicht geschlossen oder falsch orientiert")
     if abs(vol - model["volume"]) > 0.001 * model["volume"]:
         sys.exit("FEHLER: Netz ist nicht geschlossen oder falsch orientiert")
 

@@ -115,6 +115,7 @@ Raumakustik-Software (CadnaR, ODEON, CATT, EASE …), erzeugt aus dem 3D-Modell 
 | Datei | Inhalt |
 |---|---|
 | `paerchen_gastraum_3dface.dxf` | geschlossenes 3DFACE-Netz (Meter, Z oben), **ein Layer je Oberfläche** |
+| `paerchen_gastraum_ease5.dwg` | **für EASE 5**: DWG (AutoCAD 2000) mit 596 geschlossenen, ebenen 3D-Polylinien statt Dreiecken |
 | `paerchen_gastraum_extrusion.dxf` | dasselbe als geschlossene 2D-Polylinien mit Erhebung + Objekthöhe (Raumkontur, Einbauten als Prismen) |
 | `paerchen_gastraum.obj` / `.mtl` | zur Sichtkontrolle in jedem 3D-Viewer |
 | `paerchen_gastraum_flaechen.csv` | Fläche je Layer, Volumen |
@@ -130,6 +131,14 @@ Layer: `BODEN`, `DECKE`, `WAND`, `FASSADE_GLAS`, `OEFFNUNG` (geschlossene Durchg
 `WAND_BUEHNE` (Wandverkleidung am Podest), `WINDFANG`, `LAMELLEN`, `PODEST_BUEHNE`, `BANK`,
 `HOCHBANK`, `FENSTERBANK`, `TRESEN_KORPUS`, `TRESEN_PLATTE`, `RUECKBUFFET`, `ABLAGE`, `REGAL`.
 Ursprung: linke Raumecke an der Straßenfassade, x entlang der Fassade, y in den Raum.
+
+**EASE 5** importiert nur DWG und daraus u. a. 3D-Polylinien und 3D-Flächen, die eben und
+überschneidungsfrei sein müssen; Layer werden zu Selection Sets
+([AFMG: DWG-Import](https://www.afmg.eu/en/what-do-i-have-consider-when-importing-dwg-models)).
+`paerchen_gastraum_ease5.dwg` ist darauf zugeschnitten: jede ebene Fläche ist *ein* lochfreies
+Polygon, und die Eckpunkte laufen von der Raumseite aus gesehen im Uhrzeigersinn – so liegt die
+akustisch wirksame Seite innen. In EASE: *File > Open*, danach mit der Hole Detection prüfen und
+die Materialien je Selection Set zuweisen.
 
 **Vereinfachungen** (für geometrische Akustik üblich):
 
