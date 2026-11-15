@@ -123,7 +123,7 @@ Raumakustik-Software (CadnaR, ODEON, CATT, EASE …), erzeugt aus dem 3D-Modell 
 Die DWG speichert Wände, Podest und Tresen als ACIS-Volumenkörper (3DSOLID), die Akustikprogramme
 nicht importieren. Das Skript liest sie aus und reduziert sie auf ein Höhenmodell über dem
 Grundriss: Der Boden-Körper liefert die Raumkontur, alles Raumhohe wird Wand, Einbauten werden
-Blöcke. Kennwerte: 62,7 m² Grundfläche, 3,20 m Raumhöhe, 186,8 m³, 1039 Flächen. Das Netz ist
+Blöcke. Kennwerte: 62,8 m² Grundfläche, 3,20 m Raumhöhe, 187,1 m³, 1465 Flächen. Das Netz ist
 geschlossen und alle Normalen zeigen in den Raum (das Skript prüft das über das Volumen).
 
 Layer: `BODEN`, `DECKE`, `WAND`, `FASSADE_GLAS`, `OEFFNUNG` (geschlossene Durchgänge nach hinten),
@@ -137,7 +137,8 @@ Ursprung: linke Raumecke an der Straßenfassade, x entlang der Fassade, y in den
   über Absorption/Streugrad berücksichtigen.
 - Einbauten reichen bis zum Boden (z. B. Hochbank, Tresenkorpus bis Unterkante Platte); geneigte
   Sitz- und Lehnenflächen sind waagerecht gestuft.
-- Lamellenwände (34 mm Latten, 11 mm Fugen) sind geschlossene Scheiben.
+- Lamellenwände bestehen aus einzelnen Latten (34 Stück, ca. 30 mm breit, 15 mm Fugen); die Fugen
+  sind offen. Die Latten über der Bank am Eingang beginnen auf der Rückenlehne (1,12 m).
 - Fenster und Türen sind in der DWG nicht modelliert: Die Fassade ist oberhalb der Fensterbank
   durchgehend `FASSADE_GLAS`, der Windfang ein geschlossener Körper.
 - Materialien sind nicht zugewiesen – das geschieht in der Akustiksoftware je Layer.

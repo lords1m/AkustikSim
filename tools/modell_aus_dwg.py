@@ -205,14 +205,6 @@ def collect_items(dwg: str):
             tops[round(z, 3)].append(p.buffer(0.001))
     items += [(unary_union(ps).buffer(-0.001), z, "BANK") for z, ps in tops.items()]
 
-    # Lamellen (34 mm Latten, 11 mm Fugen) zu geschlossenen Scheiben zusammenfassen
-    lam = defaultdict(list)
-    for p, z, l in items:
-        if l == "LAMELLEN":
-            lam[round(z, 2)].append(p)
-    items = [it for it in items if it[2] != "LAMELLEN"]
-    items += [(unary_union(ps).buffer(0.008, join_style="mitre").buffer(-0.008, join_style="mitre"),
-               z, "LAMELLEN") for z, ps in lam.items()]
     return items, plates, floor
 
 
@@ -305,7 +297,9 @@ def build(dwg: str):
     # schmale Luftspalte (< 3 cm, z. B. zwischen Bodenkante und Wandkörper) schließen
     air = unary_union([p for p, st in partition(floor, items, height) if top_of(st)[0] < height])
     opened = air.buffer(-0.015, join_style="mitre").buffer(0.015, join_style="mitre")
-    items += [(p, height, "WAND") for p in polys_of(air.difference(opened)) if p.area > 1e-5]
+    lamellen = unary_union([p for p, _, l in items if l == "LAMELLEN"]).buffer(0.02)
+    items += [(p, height, "WAND") for p in polys_of(air.difference(opened))
+              if p.area > 1e-5 and not p.intersects(lamellen)]   # Fugen der Lamellen bleiben offen
     regions = partition(floor, items, height)
 
     # Gastraum = größte zusammenhängende Fläche unterhalb der Decke
@@ -357,7 +351,7 @@ def build(dwg: str):
             d = b - a
             if np.hypot(*d) < 1e-9:
                 continue
-            n = np.array([-d[1], d[0]]) / np.hypot(*d) * 0.004
+            n = np.array([-d[1], d[0]]) / np.hypot(*d) * 2e-5
             mid = (a + b) / 2
             il, ir = lookup(Point(mid + n)), lookup(Point(mid - n))
             (hl, sl), (hr, sr) = side(il), side(ir)
@@ -593,7 +587,7 @@ def main():
         print(f"  {l:15s} {a:7.2f} m²")
     small = sum(1 for _, f in mesh if np.linalg.norm(np.cross(f[1] - f[0], f[2] - f[0])) < 2e-4)
     print(f"  ({small} Flächen kleiner als ca. 1 cm²)")
-    if abs(vol - model["volume"]) > 0.01 * model["volume"]:
+    if abs(vol - model["volume"]) > 0.001 * model["volume"]:
         sys.exit("FEHLER: Netz ist nicht geschlossen oder falsch orientiert")
 
 
