@@ -16,6 +16,8 @@ CATT oder EASE nicht importieren. Dieses Skript
                              Erhebung + Objekthöhe (Raum + Einbauten als Prismen)
        <name>_ease5.dwg      für EASE 5: geschlossene, ebene 3D-Polylinien (keine Dreiecke),
                              Eckpunkte von der Raumseite aus im Uhrzeigersinn
+       <name>_cadnar.ifc     für CadnaR: IFC4, ein Bauteil je Layer, ohne Boden/Decke
+                             (die stellt der CadnaR-Grundraum), dazu _cadnar_einstellungen.txt
        <name>.obj / .mtl     zur Sichtkontrolle in beliebigen 3D-Viewern
        <name>_flaechen.csv   Flächen je Layer, Volumen
        <name>_*.png          Kontrollbilder
@@ -477,6 +479,119 @@ def write_ease_dwg(faces, path):
     assert res.written_entities == len(faces) and not res.skipped_entities, res
 
 
+# --- CadnaR (IFC4) ----------------------------------------------------------------------
+CADNAR_RAND = 0.5   # Abstand des Modells zu den Wänden des CadnaR-Grundraums [m]
+# Layer -> (IFC-Klasse, PredefinedType). Nur Klassen aus dem Standard-Preset "M" des
+# CadnaR-IFC-Imports (Wall, Window, Slab, Roof, Plate, Covering, CurtainWall, ...).
+CADNAR_IFC = {
+    "WAND": ("IfcWall", "SOLIDWALL"), "WAND_BUEHNE": ("IfcWall", "SOLIDWALL"),
+    "WINDFANG": ("IfcWall", "PARTITIONING"), "OEFFNUNG": ("IfcWall", "NOTDEFINED"),
+    "FASSADE_GLAS": ("IfcCurtainWall", "NOTDEFINED"),
+    "LAMELLEN": ("IfcCovering", "CLADDING"), "FENSTERBANK": ("IfcCovering", "NOTDEFINED"),
+    "PODEST_BUEHNE": ("IfcSlab", "FLOOR"),
+    "TRESEN_PLATTE": ("IfcSlab", "NOTDEFINED"), "ABLAGE": ("IfcSlab", "NOTDEFINED"),
+    "REGAL": ("IfcSlab", "NOTDEFINED"),
+    "BANK": ("IfcCovering", "NOTDEFINED"), "HOCHBANK": ("IfcCovering", "NOTDEFINED"),
+    "TRESEN_KORPUS": ("IfcCovering", "NOTDEFINED"), "RUECKBUFFET": ("IfcCovering", "NOTDEFINED"),
+}
+
+
+def cadnar_faces(model):
+    """Flächen für CadnaR: wie für EASE (ebene, lochfreie Polygone), aber ohne Boden und
+    Decke – die liefert der Quader des CadnaR-Grundraums – und um CADNAR_RAND verschoben.
+    Normalen zeigen in den Raum. -> ([(Layer, Nx3)], (Länge, Breite, Höhe) des Grundraums)"""
+    shift = np.array([CADNAR_RAND, CADNAR_RAND, 0.0])
+    faces = [(l, f[::-1] + shift) for l, f in ease_faces(model) if l not in ("BODEN", "DECKE")]
+    pts = np.concatenate([f for _, f in faces])
+    size = (round(pts[:, 0].max() + CADNAR_RAND, 2), round(pts[:, 1].max() + CADNAR_RAND, 2),
+            model["height"])
+    return faces, size
+
+
+def write_cadnar_ifc(faces, path):
+    """IFC4 mit einem Bauteil je Layer (Name = Layer), Geometrie als IfcShellBasedSurfaceModel."""
+    import ifcopenshell
+    import ifcopenshell.api
+    import ifcopenshell.guid
+
+    f = ifcopenshell.api.run("project.create_file", version="IFC4")
+    api = lambda cmd, **kw: ifcopenshell.api.run(cmd, f, **kw)
+    project = api("root.create_entity", ifc_class="IfcProject", name="Pärchen Gastraum (CadnaR)")
+    api("unit.assign_unit", length={"is_metric": True, "raw": "METERS"})
+    ctx = api("context.add_context", context_type="Model")
+    body = api("context.add_context", context_type="Model", context_identifier="Body",
+               target_view="MODEL_VIEW", parent=ctx)
+    site = api("root.create_entity", ifc_class="IfcSite", name="Zionskirchstraße 40")
+    building = api("root.create_entity", ifc_class="IfcBuilding", name="Pärchen")
+    storey = api("root.create_entity", ifc_class="IfcBuildingStorey", name="EG")
+    api("aggregate.assign_object", products=[site], relating_object=project)
+    api("aggregate.assign_object", products=[building], relating_object=site)
+    api("aggregate.assign_object", products=[storey], relating_object=building)
+    origin = f.createIfcAxis2Placement3D(f.createIfcCartesianPoint((0.0, 0.0, 0.0)))
+    for el in (site, building, storey):
+        el.ObjectPlacement = f.createIfcLocalPlacement(None, origin)
+
+    by_layer = defaultdict(list)
+    for layer, poly in faces:
+        by_layer[layer].append(poly)
+    order = sorted(by_layer, key=lambda l: (CADNAR_IFC[l][0], l))
+    elements = []
+    for layer in order:
+        ifc_class, ptype = CADNAR_IFC[layer]
+        ifc_faces = []
+        for poly in by_layer[layer]:
+            loop = f.createIfcPolyLoop([f.createIfcCartesianPoint(tuple(map(float, p))) for p in poly])
+            ifc_faces.append(f.createIfcFace([f.createIfcFaceOuterBound(loop, True)]))
+        shell = f.createIfcOpenShell(ifc_faces)
+        rep = f.createIfcShapeRepresentation(body, "Body", "SurfaceModel",
+                                             [f.createIfcShellBasedSurfaceModel([shell])])
+        el = api("root.create_entity", ifc_class=ifc_class, name=layer, predefined_type=ptype)
+        el.ObjectType = "Akustikmodell"
+        el.ObjectPlacement = f.createIfcLocalPlacement(storey.ObjectPlacement, origin)
+        el.Representation = f.createIfcProductDefinitionShape(None, None, [rep])
+        elements.append(el)
+    api("spatial.assign_container", products=elements, relating_structure=storey)
+    f.write(str(path))
+    return [(el.is_a(), el.Name) for el in elements]
+
+
+def check_ifc(path):
+    """IFC wie ein fremdes Programm einlesen und triangulieren -> {Layer: [Dreiecke Nx3x3]}."""
+    import ifcopenshell
+    import ifcopenshell.geom
+
+    f = ifcopenshell.open(str(path))
+    settings = ifcopenshell.geom.settings()
+    settings.set("use-world-coords", True)
+    out = {}
+    for el in f.by_type("IfcProduct"):
+        if not el.Representation:
+            continue
+        g = ifcopenshell.geom.create_shape(settings, el).geometry
+        v = np.array(g.verts).reshape(-1, 3)
+        out[el.Name] = v[np.array(g.faces).reshape(-1, 3)]
+    return out
+
+
+def write_cadnar_info(size, elements, model, path):
+    lines = [
+        "Gastraum Pärchen – Einstellungen für CadnaR",
+        "",
+        f"Grundraum (Raum-Dialog): Länge x = {size[0]:.2f} m, Breite y = {size[1]:.2f} m, "
+        f"Höhe z = {size[2]:.2f} m",
+        f"Boden (z = 0) und Decke (z = {size[2]:.2f}) des Grundraums sind Boden und Decke des Gastraums.",
+        f"Gastraum: Grundfläche {model['room'].area:.1f} m², Netto-Volumen {model['volume']:.1f} m³ "
+        "(CadnaR zeigt das Brutto-Volumen des Grundraums an).",
+        "",
+        "Import: Datei > Import > IFC4 STEP (*.ifc), Typ-Preset M (Standard),",
+        "Optionen 'Connect faces' und 'Create boxes if possible' einschalten, Skalierung 1.",
+        "",
+        "Bauteile (IFC-Klasse, Name = Layer; der Name steht nach dem Import im Memo als ifc_name):",
+    ]
+    lines += [f"  {cls:15s} {name:15s} {model['areas'].get(name, 0):7.2f} m²" for cls, name in elements]
+    Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def mesh_volume(mesh):
     v = 0.0
     for _, f in mesh:
@@ -631,6 +746,9 @@ def main():
     write_obj(mesh, out / f"{NAME}.obj")
     ease = ease_faces(model)
     write_ease_dwg(ease, out / f"{NAME}_ease5.dwg")
+    cad_faces, cad_size = cadnar_faces(model)
+    cad_elements = write_cadnar_ifc(cad_faces, out / f"{NAME}_cadnar.ifc")
+    write_cadnar_info(cad_size, cad_elements, model, out / f"{NAME}_cadnar_einstellungen.txt")
     write_csv(model, mesh, out / f"{NAME}_flaechen.csv")
     write_previews(mesh, out)
 
@@ -645,6 +763,16 @@ def main():
     print(f"EASE 5: {len(ease)} ebene Polygone, Volumen daraus {polygon_volume(ease):.1f} m³")
     if abs(polygon_volume(ease) - model["volume"]) > 0.001 * model["volume"]:
         sys.exit("FEHLER: EASE-Modell ist nicht geschlossen oder falsch orientiert")
+    # IFC zurücklesen; mit Boden und Decke des Grundraums muss es den Raum schließen
+    tris = check_ifc(out / f"{NAME}_cadnar.ifc")
+    shift = np.array([CADNAR_RAND, CADNAR_RAND, 0.0])
+    closing = [(l, f[::-1] + shift) for l, f in ease_faces(model) if l in ("BODEN", "DECKE")]
+    # Normalen zeigen in den Raum -> negatives Vorzeichen
+    ifc_vol = -polygon_volume([(l, t) for l, ts in tris.items() for t in ts] + closing)
+    print(f"CadnaR: Grundraum {cad_size[0]} x {cad_size[1]} x {cad_size[2]} m, "
+          f"{len(cad_faces)} Flächen in {len(tris)} IFC-Bauteilen, Volumen aus IFC {ifc_vol:.1f} m³")
+    if abs(ifc_vol - model["volume"]) > 0.001 * model["volume"]:
+        sys.exit("FEHLER: IFC-Modell schließt den Raum nicht")
     if abs(vol - model["volume"]) > 0.001 * model["volume"]:
         sys.exit("FEHLER: Netz ist nicht geschlossen oder falsch orientiert")
 

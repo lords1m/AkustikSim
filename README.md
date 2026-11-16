@@ -115,6 +115,7 @@ Raumakustik-Software (CadnaR, ODEON, CATT, EASE …), erzeugt aus dem 3D-Modell 
 | Datei | Inhalt |
 |---|---|
 | `paerchen_gastraum_3dface.dxf` | geschlossenes 3DFACE-Netz (Meter, Z oben), **ein Layer je Oberfläche** |
+| `paerchen_gastraum_cadnar.ifc` | **für CadnaR**: IFC4, ein Bauteil je Layer, ohne Boden/Decke; dazu `*_cadnar_einstellungen.txt` |
 | `paerchen_gastraum_ease5.dwg` | **für EASE 5**: DWG (AutoCAD 2000) mit 596 geschlossenen, ebenen 3D-Polylinien statt Dreiecken |
 | `paerchen_gastraum_extrusion.dxf` | dasselbe als geschlossene 2D-Polylinien mit Erhebung + Objekthöhe (Raumkontur, Einbauten als Prismen) |
 | `paerchen_gastraum.obj` / `.mtl` | zur Sichtkontrolle in jedem 3D-Viewer |
@@ -131,6 +132,27 @@ Layer: `BODEN`, `DECKE`, `WAND`, `FASSADE_GLAS`, `OEFFNUNG` (geschlossene Durchg
 `WAND_BUEHNE` (Wandverkleidung am Podest), `WINDFANG`, `LAMELLEN`, `PODEST_BUEHNE`, `BANK`,
 `HOCHBANK`, `FENSTERBANK`, `TRESEN_KORPUS`, `TRESEN_PLATTE`, `RUECKBUFFET`, `ABLAGE`, `REGAL`.
 Ursprung: linke Raumecke an der Straßenfassade, x entlang der Fassade, y in den Raum.
+
+**CadnaR** kennt als Raum nur einen Quader (Grundraum); Wände, Einbauten usw. sind Objekte darin
+([Raum](https://doku.datakustik.com/CadnaR/en/Eigenschaften_Raumdaten.html)). Der DWG/DXF-Import
+macht aus 3DFACEs nur Schirme (senkrechte Vierecke) und flache Quader (waagerechte Vierecke)
+([DWG-Import](https://doku.datakustik.com/CadnaR/en/Datei_Import_DWG.html)) – die dreieckigen
+Oberseiten von Bänken, Tresen und Podest gingen dabei verloren. Deshalb gibt es
+`paerchen_gastraum_cadnar.ifc` für den
+[IFC4-Import](https://doku.datakustik.com/CadnaR/en/Datei_Import_IFC4_STEP.html), der beliebige
+ebene Flächen als (vertikale) PolyMeshes übernimmt:
+
+1. Grundraum anlegen: **13,42 × 9,98 × 3,20 m** (Länge x, Breite y, Höhe z). Boden und Decke des
+   Grundraums sind Boden und Decke des Gastraums; das Modell hat 0,5 m Abstand zu seinen Wänden.
+2. *Datei > Import > IFC4 STEP*, Typ-Preset **M** (Standard), *Connect faces* und
+   *Create boxes if possible* einschalten, Skalierung 1.
+3. Absorption je Bauteil zuweisen: Es gibt ein IFC-Bauteil je Layer (Name = Layer, im Memo als
+   `ifc_name`), z. B. `IfcWall` *WAND*, `IfcCurtainWall` *FASSADE_GLAS*, `IfcCovering` *BANK*.
+   Boden- und Deckenmaterial im Raum-Dialog setzen.
+
+Hinweise: CadnaR zeigt das Brutto-Volumen des Grundraums an (133,9 m² Grundfläche, 428,6 m³); der Gastraum hat
+netto **187,1 m³**. PolyMeshes rechnet CadnaR nur mit dem Teilchenmodell. Möbel sind mangels eigener
+IFC-Klasse im Standard-Preset als `IfcCovering` bzw. `IfcSlab` angelegt.
 
 **EASE 5** importiert nur DWG und daraus u. a. 3D-Polylinien und 3D-Flächen, die eben und
 überschneidungsfrei sein müssen; Layer werden zu Selection Sets

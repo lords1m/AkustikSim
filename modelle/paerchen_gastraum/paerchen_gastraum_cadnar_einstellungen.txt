@@ -1,0 +1,25 @@
+Gastraum Pärchen – Einstellungen für CadnaR
+
+Grundraum (Raum-Dialog): Länge x = 13.42 m, Breite y = 9.98 m, Höhe z = 3.20 m
+Boden (z = 0) und Decke (z = 3.20) des Grundraums sind Boden und Decke des Gastraums.
+Gastraum: Grundfläche 62.8 m², Netto-Volumen 187.1 m³ (CadnaR zeigt das Brutto-Volumen des Grundraums an).
+
+Import: Datei > Import > IFC4 STEP (*.ifc), Typ-Preset M (Standard),
+Optionen 'Connect faces' und 'Create boxes if possible' einschalten, Skalierung 1.
+
+Bauteile (IFC-Klasse, Name = Layer; der Name steht nach dem Import im Memo als ifc_name):
+  IfcCovering     BANK              16.87 m²
+  IfcCovering     FENSTERBANK        2.90 m²
+  IfcCovering     HOCHBANK           8.37 m²
+  IfcCovering     LAMELLEN          36.84 m²
+  IfcCovering     RUECKBUFFET        7.25 m²
+  IfcCovering     TRESEN_KORPUS     16.87 m²
+  IfcCurtainWall  FASSADE_GLAS      21.57 m²
+  IfcSlab         ABLAGE             4.40 m²
+  IfcSlab         PODEST_BUEHNE      8.06 m²
+  IfcSlab         REGAL              3.82 m²
+  IfcSlab         TRESEN_PLATTE      4.89 m²
+  IfcWall         OEFFNUNG           4.82 m²
+  IfcWall         WAND              98.43 m²
+  IfcWall         WAND_BUEHNE        8.25 m²
+  IfcWall         WINDFANG           9.88 m²

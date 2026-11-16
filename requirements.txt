@@ -5,3 +5,4 @@ shapely>=2.1
 pymupdf
 ezdwg
 ezdxf
+ifcopenshell
