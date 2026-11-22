@@ -174,6 +174,12 @@ die Materialien je Selection Set zuweisen.
   durchgehend `FASSADE_GLAS`, der Windfang ein geschlossener Körper.
 - Materialien sind nicht zugewiesen – das geschieht in der Akustiksoftware je Layer.
 
+## Bericht Gastraum
+
+[docs/BERICHT_RAUMAKUSTIK_GASTRAUM.md](docs/BERICHT_RAUMAKUSTIK_GASTRAUM.md): Nachhallzeit nach
+Sabine/Eyring aus dem DWG-Modell, Vergleich mit DIN 18041, Maßnahmen. Rechentabellen erzeugt
+`python3 tools/nachhall_rechnung.py > docs/nachhall_rechnung.md`.
+
 ## Eigenen Raum anlegen
 
 Quaderraum: `rooms/beispiel_buero.json` kopieren und anpassen:
