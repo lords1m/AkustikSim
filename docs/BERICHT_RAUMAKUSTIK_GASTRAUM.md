@@ -1,7 +1,7 @@
 # Raumakustische Untersuchung Gastraum „Pärchen“
 
 Objekt: Pärchen, Zionskirchstraße 40, 10119 Berlin, Erdgeschoss, Gastraum
-Stand: 22.11.2026
+Stand: 22.11.2026 (Abschnitte 7 bis 9 in Bearbeitung)
 Bearbeitung: ____________________
 
 ---
@@ -20,6 +20,8 @@ benennen und in ihrer Wirkung zu beziffern.
 | U2 | Grundriss EG, Bank, Plan-Nr. 251115_PAR_03_GR_BA_001, M 1:50, 15.11.2025 | Grundriss mit Bemaßung, laufende Meter Bank |
 | U3 | DIN 18041:2016-03 „Hörsamkeit in Räumen“ | Zielwerte Gruppe A und B |
 | U4 | `materials.json` in diesem Repository | Tabellenwerte für Absorptionsgrade je Oktavband |
+| U5 | Leitfaden „Raumakustische Beratung für Bars und Gastronomie“ | Zielwerte für Belegung und Beschallung (Rindel 2019 u. a.) |
+| U6 | Angabe Bauherr, 22.11.2026 | Filzvorhang 2–3 cm vor der großen Fensterwand, bis ca. 0,8 cm über Boden |
 
 Angaben zu Oberflächenmaterialien enthalten U1 und U2 nicht. Die Materialien in Abschnitt 4 sind
 deshalb Annahmen und müssen mit der Planung abgestimmt werden.
@@ -71,7 +73,8 @@ Die Absorptionsgrade je Oktavband sind Tabellenwerte (U4) und in Anhang Tabelle 
 Personen werden im Zustand „besetzt“ grob als absorbierende Bodenfläche erfasst: Die freie
 Bodenfläche (41,9 m²) erhält die Absorptionsgrade „Publikum stehend“ aus U4. Das entspricht etwa
 einer Person je m², also rund 40 Gästen. Die Bewertung nach DIN 18041 Gruppe B erfolgt ohne
-Personen, also im möblierten, unbesetzten Zustand.
+Personen, also im möblierten, unbesetzten Zustand. Platzzahl und Bewertung der Belegung stehen in
+Abschnitt 7.
 
 ## 5 Rechenverfahren
 
@@ -151,30 +154,203 @@ Problem hinweg: Die Gäste sind zugleich die Schallquellen. In halligen Gasträu
 lauter, um verstanden zu werden, und der Pegel schaukelt sich hoch. Gegen diesen Effekt hilft nur
 fest eingebaute Absorption, deshalb bewertet DIN 18041 Gruppe B den unbesetzten Raum.
 
-Einordnung: Speiseräume und Kantinen gehören nach DIN 18041 zur Gruppe B. Für eine Gaststätte
-mit hoher Belegungsdichte, Barbetrieb und Bühne wird hier B4 als Mindestziel und B5 als
-Planungsziel angesetzt.
+Einordnung: Speiseräume und Kantinen gehören nach DIN 18041 zur Gruppe B3, Gaststätten ordnet die
+BGN ebenfalls B3 zu (U5). B3 ist damit die normative Untergrenze. Weil die Norm die Zahl der Gäste
+nicht berücksichtigt und der Raum sehr dicht belegt ist (Abschnitt 7), wird hier B4 als
+Mindestziel und B5 als Planungsziel angesetzt.
 
-## 7 Maßnahmen und Wirkung
 
-Untersucht wurden drei Varianten. Die Fläche von 35 m² entspricht etwa 55 % der Decke und lässt
+## 7 Besetzung
+
+Bearbeitungsstand: offen. Die Platzzahl ist aus U2 geschätzt und mit dem Betreiber abzustimmen.
+
+### 7.1 Platzzahl
+
+| Platzart | Anzahl | Herleitung |
+|---|---:|---|
+| Barhocker | 17 | Blöcke „Barhocker“ in U1 |
+| Stühle an Bistrotischen | 12 | Blöcke „Bistro_Chair“ in U1 |
+| Bankplätze | 24 | 14,28 lfm Bank laut U2 (4,54 + 5,15 + 4,59 m), 0,6 m je Platz |
+| Summe N | 53 | |
+
+Bei Veranstaltungen auf der Bühne kommen stehende Gäste hinzu. Ihre Zahl ist nicht bekannt.
+
+### 7.2 Bewertung nach Rindel
+
+DIN 18041 berücksichtigt die Zahl der Gäste nicht. Der Leitfaden U5 bewertet deshalb zusätzlich
+nach Rindel (2019). Maßgeblich ist die Nachhallzeit des möblierten, unbesetzten Raums im Mittel
+aus 500 und 1000 Hz:
+
+    Acoustic Capacity    N_max = V / (20 · T)
+    Plätze höchstens     1,25 · N_max
+    Schallklasse         V / (N · T):  A ≥ 40, B ≥ 25, C ≥ 16, D ≥ 10 m³/s
+
+Rechenweg Ist-Zustand: T = (1,24 + 1,12) / 2 = 1,18 s, N_max = 187,1 / (20 · 1,18) = 7,9 Personen,
+höchstens 1,25 · 7,9 = 9,9 Plätze. Mit 53 Plätzen ergibt sich V / (N · T) = 187,1 / (53 · 1,18)
+= 3,0 m³/s.
+
+| Zustand | T 500/1000 Hz [s] | N_max | zulässige Plätze | V/(N·T) [m³/s] | Klasse | A je Platz [m²] |
+|---|---:|---:|---:|---:|:-:|---:|
+| Ist | 1,18 | 7,9 | 9,9 | 3,0 | unter D | 0,47 |
+| G1 Filzvorhang | 0,93 | 10,1 | 12,6 | 3,8 | unter D | 0,61 |
+| M3 | 0,52 | 17,9 | 22,4 | 6,7 | unter D | 1,08 |
+| G1 + M3 | 0,47 | 20,0 | 25,1 | 7,6 | unter D | 1,21 |
+
+Zielwerte nach U5: Absorptionsfläche je Platz mindestens 1,5 m², besser etwa 3 m²; Volumen je
+Platz mindestens 20 · T, bei T = 0,5 s also 10 m³.
+
+### 7.3 Ergebnis
+
+Der Raum hat 3,5 m³ Volumen je Platz. Das ist für 53 Plätze sehr wenig. Auch mit allen
+untersuchten Maßnahmen bleibt er unter Klasse D, die für Pubs und Kantinen im Bestand typisch ist.
+Klasse D bei 53 Plätzen würde T ≤ 187,1 / (10 · 53) = 0,35 s verlangen. Umgekehrt erreicht der Raum
+mit G1 + M3 (T = 0,47 s) Klasse D bis etwa 40 Plätze. Für 1,5 m² Absorptionsfläche je Platz wären
+rund 80 m² nötig, mit G1 + M3 sind es 64 m².
+
+Das heißt: Bei voller Belegung wird es laut, auch nach der Sanierung. Absorption allein reicht
+nicht. Wirksam sind zusätzlich Maßnahmen, die die Verständigung am Tisch unterstützen: Absorber
+auf Kopfhöhe nah an den Gästen, hohe gepolsterte Rückenlehnen, Abschirmungen zwischen
+Sitzgruppen und eine leise Hintergrundmusik bei voller Belegung (Abschnitt 8).
+
+Offene Punkte:
+
+- tatsächliche Platzzahl und Tischplan, Zahl der stehenden Gäste bei Veranstaltungen
+- Stoßzeiten und typische Belegung
+- Pegelmessung L_Aeq und L_A95 im Betrieb mit gleichzeitiger Personenzählung (nach Eröffnung)
+
+## 8 Beschallung und Hintergrundmusik
+
+Bearbeitungsstand: offen. Zu Musikanlage, Lautsprechern und Veranstaltungen liegen keine Angaben vor.
+
+### 8.1 Zielwerte
+
+| Größe | Zielwert | Quelle |
+|---|---|---|
+| Hintergrundmusik | höchstens 60 dB, maximal 60–65 dB | Rindel 2019 (U5) |
+| Hintergrundmusik nur bis | etwa 0,7 · N_max Gäste, mit G1 + M3 also rund 14 Gäste | Rindel 2019 (U5) |
+| Hintergrundpegel im Betrieb | ideal 50–55 dB(A), unter 60 dB(A) | U5 |
+| Personal, Tages-Lärmexposition | Auslösewerte 80 dB(A) und 85 dB(A) | LärmVibrationsArbSchV § 6 |
+| Personal, Kundenbedienung | Beurteilungspegel höchstens 70 dB(A) | ASR A3.7 |
+
+Bei der Belegung aus Abschnitt 7 sollte die Musik ab etwa einem Viertel der Plätze deutlich
+zurückgenommen werden. Sonst steigt der Pegel, weil die Gäste gegen die Musik ansprechen.
+
+### 8.2 Hinweise zur Planung
+
+Viele kleine Lautsprecher mit geringem Pegel, auf die Sitzbereiche gerichtet, sind wenigen lauten
+Lautsprechern vorzuziehen. Lautsprecher nicht auf die Glasfassade oder auf die schallharten
+Wandflächen richten.
+
+Die Anlage erhält einen Pegelbegrenzer (Limiter), getrennt einstellbar für Hintergrundmusik und
+Veranstaltungen. Für Veranstaltungen ist ein Grenzpegel mit dem Betreiber festzulegen und das
+Personal über Pegel und Gehörschutz zu informieren.
+
+Bei verstärkter Musik auf der Bühne sind die tiefen Frequenzen das Hauptproblem. Nach U5 sollte
+der Tiefton im leeren Raum eher kürzer nachhallen als die Mitten. Mit G1 + M3 liegt T bei 125 Hz
+mit 0,77 s noch deutlich über dem Mittel von 0,48 s. Wird regelmäßig verstärkte Musik gespielt,
+sind zusätzlich Tieftonabsorber vorzusehen, z. B. Plattenresonatoren oder Kantenabsorber in den
+Raumecken hinter der Bühne. Die Messung sollte dann ab 63 Hz erfolgen.
+
+Der Gastraum liegt im Erdgeschoss eines Wohngebäudes. Die Schallübertragung in die Wohnungen
+und nach außen ist nicht Gegenstand dieses Berichts, muss bei Musik mit Bühne aber gesondert
+geprüft werden.
+
+Offene Punkte:
+
+- Art der Nutzung: nur Hintergrundmusik, DJ, Live-Musik verstärkt oder unverstärkt, Lesungen
+- Häufigkeit und Uhrzeiten der Veranstaltungen
+- vorhandene oder geplante Anlage, Lautsprecherpositionen, Limiter
+- Schallschutz zu den Wohnungen und nach außen
+
+## 9 Geplante Maßnahme: Filzvorhang vor der Fensterwand
+
+Bearbeitungsstand: Annahmen. Messwerte für den vorgesehenen Filz liegen nicht vor.
+
+### 9.1 Beschreibung und Annahmen
+
+Vor die große Fensterwand kommt ein Vorhang aus dickem Filz (2–3 cm), der bis etwa 0,8 cm über
+den Boden reicht (U6). Angesetzt wird das große Glasfeld rechts vom Windfang:
+
+| Größe | Wert |
+|---|---|
+| Breite | 4,54 m |
+| Höhe | 3,20 m − 0,008 m = 3,19 m |
+| Vorhangfläche | 4,54 × 3,19 = 14,5 m² |
+| verdeckt | 13,6 m² Glas (4,54 × 3,00 m) und 0,9 m² Fensterbankfront (4,54 × 0,20 m) |
+
+Ist „0,8 cm“ als 0,8 m gemeint, verkleinert sich die Fläche auf 4,54 × 2,40 = 10,9 m², und die
+Wirkung sinkt etwa im selben Verhältnis.
+
+Für 2–3 cm Filz sind keine Absorptionsgrade bekannt. Angesetzt werden die Tabellenwerte für einen
+schweren Vorhang aus U4. Hinter dem Vorhang wirkt das Glas weiter als Tieftonabsorber. Je
+Oktave gilt deshalb der größere der beiden Werte:
+
+| | 125 Hz | 250 Hz | 500 Hz | 1 kHz | 2 kHz | 4 kHz |
+|---|---:|---:|---:|---:|---:|---:|
+| Vorhang schwer (U4) | 0,14 | 0,35 | 0,55 | 0,72 | 0,70 | 0,65 |
+| Fensterglas (U4) | 0,35 | 0,25 | 0,18 | 0,12 | 0,07 | 0,04 |
+| angesetzt | 0,35 | 0,35 | 0,55 | 0,72 | 0,70 | 0,65 |
+
+### 9.2 Wirkung
+
+Rechenweg für 1 kHz: Vorher absorbieren Glas und Fensterbankfront 13,63 · 0,12 + 0,91 · 0,04
+= 1,67 m², mit Vorhang 14,54 · 0,72 = 10,47 m². A steigt um 8,80 m² von 26,13 auf 34,93 m², und T
+sinkt von 1,12 s auf 0,161 · 187,1 / (34,93 + 0,81) = 0,84 s.
+
+| Zustand | 125 Hz | 250 Hz | 500 Hz | 1 kHz | 2 kHz | 4 kHz | Mittel 250–2000 | A/V [1/m] |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Ist, leer [s] | 1,48 | 1,51 | 1,24 | 1,12 | 1,02 | 0,89 | 1,22 | 0,121 |
+| G1 Vorhang, leer [s] | 1,46 | 1,40 | 1,01 | 0,84 | 0,78 | 0,70 | 1,01 | 0,152 |
+| G1 Vorhang, besetzt [s] | 1,10 | 0,87 | 0,60 | 0,48 | 0,44 | 0,42 | 0,60 | – |
+
+Der Vorhang senkt die Nachhallzeit im mittleren und hohen Bereich spürbar, im Mittel um 0,2 s.
+Bei 125 und 250 Hz bewirkt er fast nichts. Allein erreicht er weder B3 (A/V = 0,152 statt 0,182)
+noch das Sanierungsziel von unter 1 s im ganzen Spektrum. Er ist eine sinnvolle Ergänzung, ersetzt
+aber die Maßnahmen an Decke und Wänden nicht (Abschnitt 10).
+
+### 9.3 Hinweise zur Ausführung
+
+- Die Wirkung gilt nur bei geschlossenem Vorhang. Ist er tagsüber offen, gilt dort der Ist-Zustand.
+- Ein Abstand von 10–15 cm zum Glas und Faltenwurf erhöhen die Absorption, vor allem bei mittleren
+  Frequenzen.
+- Brandverhalten: mindestens B-s1,d0 bzw. B1 (U5).
+- Vom Hersteller Absorptionsgrade nach DIN EN ISO 354 für den gewählten Filz, die Dicke und den
+  Wandabstand anfordern und die Rechnung damit wiederholen.
+- Feuchte und Kondensat zwischen Vorhang und kalter Scheibe im Winter beachten.
+
+Offene Punkte:
+
+- Welche Fensterfelder bekommt der Vorhang: nur das große Feld oder die ganze Fassade?
+- Bodenabstand 0,8 cm oder 0,8 m?
+- Filzprodukt, Dicke, Abstand zum Glas, Faltenzugabe
+
+## 10 Weitere Maßnahmen und Wirkung
+
+Untersucht wurden drei Varianten an Decke und Wänden, jeweils allein und die stärkste zusätzlich
+zusammen mit dem Filzvorhang. Die Fläche von 35 m² entspricht etwa 55 % der Decke und lässt
 Platz für Leuchten, Lüftung und einen schallharten Bereich über der Bühne.
 
 | Variante | Beschreibung |
 |---|---|
+| G1 | Filzvorhang vor dem großen Fensterfeld, 14,5 m² (Abschnitt 9) |
 | M1 | 35 m² Absorber 5 cm direkt auf der Decke (z. B. Akustikplatten, Akustikputz-System) |
 | M2 | 35 m² abgehängte Akustikdecke mit Hohlraum |
 | M3 | wie M2, zusätzlich 12 m² Wandabsorber 5 cm (Bühnenrückwand 8,3 m², weitere Wandfläche 3,8 m²) |
+| G1 + M3 | Filzvorhang und M3 |
 
 | Zustand | T 125 Hz [s] | T Mittel 250–2000 Hz [s] | A/V [1/m] | B4 | B5 | Pegelminderung ΔL [dB] |
 |---|---:|---:|---:|:-:|:-:|---:|
 | Ist, leer | 1,48 | 1,22 | 0,121 | nein | nein | – |
+| G1, leer | 1,46 | 1,01 | 0,152 | nein | nein | 1,0 |
 | M1, leer | 1,13 | 0,57 | 0,265 | erfüllt | erfüllt | 3,4 |
 | M2, leer | 0,81 | 0,64 | 0,233 | erfüllt | nein | 2,8 |
 | M3, leer | 0,77 | 0,53 | 0,282 | erfüllt | erfüllt | 3,7 |
+| G1 + M3, leer | 0,77 | 0,48 | 0,313 | erfüllt | erfüllt | 4,1 |
+| G1, besetzt | 1,10 | 0,60 | – | – | – | 0,5 |
 | M1, besetzt | 0,90 | 0,41 | – | – | – | 2,1 |
 | M2, besetzt | 0,69 | 0,44 | – | – | – | 1,7 |
 | M3, besetzt | 0,66 | 0,39 | – | – | – | 2,3 |
+| G1 + M3, besetzt | 0,65 | 0,36 | – | – | – | 2,6 |
 
 ΔL = 10 · lg(A_neu / A_Ist) beschreibt, um wie viel der Pegel einer gleich lauten Geräuschquelle
 im Raum sinkt, bezogen auf den Ist-Zustand im jeweils gleichen Besetzungszustand.
@@ -188,10 +364,14 @@ Musik bleibt stehen.
 
 M2 dämpft die tiefen Frequenzen wesentlich besser, erreicht im mittleren Bereich aber nur B4.
 
-M3 kombiniert beides. Die Nachhallzeit ist über alle Bänder ausgeglichen (0,77 s bei 125 Hz,
+M3 kombiniert beides. Die Nachhallzeit ist über alle Bänder ausgeglichener (0,77 s bei 125 Hz,
 0,53 s im Mittel), B5 wird erreicht.
 
-### 7.1 Empfindlichkeit der Annahmen
+Mit dem geplanten Filzvorhang zusätzlich (G1 + M3) sinkt das Mittel auf 0,48 s. Bei 125 Hz ändert
+sich nichts, das Verhältnis von tiefen zu mittleren Frequenzen wird damit etwas ungünstiger. Für
+reine Gastronomie ist das unkritisch, für verstärkte Musik siehe Abschnitt 8.2.
+
+### 10.1 Empfindlichkeit der Annahmen
 
 Die unsicherste Annahme ist die Polsterung der Bänke. Sind die Bänke aus Holz ohne Polster, gilt:
 
@@ -203,33 +383,43 @@ Die unsicherste Annahme ist die Polsterung der Bänke. Sind die Bänke aus Holz 
 Ohne Polster ist der Ist-Zustand noch einmal deutlich halliger, und M1 erreicht nur noch B4. Die
 Polsterung muss deshalb vor der Bemessung der Maßnahmen geklärt werden.
 
-## 8 Empfehlungen
+## 11 Empfehlungen
 
-1. Decke: Auf etwa 35 m² eine abgehängte Akustikdecke oder Deckensegel mit mindestens 10 cm
+1. Filzvorhang (geplant): wie vorgesehen ausführen, mit 10–15 cm Abstand zum Glas, Faltenwurf
+   und Brandschutzklasse B-s1,d0. Vor der Bestellung Absorptionsgrade des Herstellers anfordern.
+
+2. Decke: Auf etwa 35 m² eine abgehängte Akustikdecke oder Deckensegel mit mindestens 10 cm
    Abstand zur Rohdecke vorsehen. Der Hohlraum ist für die Wirkung bei tiefen Frequenzen
    entscheidend. Die Absorber über dem Sitz- und Tresenbereich verteilen, nicht an einer Stelle
    bündeln. Über der Bühne kann ein Streifen schallhart bleiben.
 
-2. Bühnenrückwand: Die Wandverkleidung am Podest (8,3 m²) als Absorber ausführen, z. B. mit
+3. Bühnenrückwand: Die Wandverkleidung am Podest (8,3 m²) als Absorber ausführen, z. B. mit
    gelochter oder geschlitzter Oberfläche und Mineralwolle dahinter. Das senkt Reflexionen von der
    Bühne zurück in den Raum und gehört zu Variante M3.
 
-3. Lamellenwände: Die vorhandenen Lamellen (Fugen ca. 15 mm, etwa ein Drittel offene Fläche)
+4. Lamellenwände: Die vorhandenen Lamellen (Fugen ca. 15 mm, etwa ein Drittel offene Fläche)
    lassen sich mit 4 bis 5 cm Mineralwolle hinterlegen, ohne dass sich das Erscheinungsbild ändert.
    Das ergibt einen breitbandigen Absorber auf Flächen, die ohnehin gebaut werden. In der Rechnung
    ist das nicht berücksichtigt, weil belastbare Absorptionsgrade für diesen Aufbau fehlen. Mit
-   Herstellerdaten kann ein Teil der Wandabsorber aus Empfehlung 2 entfallen.
+   Herstellerdaten kann ein Teil der Wandabsorber aus Empfehlung 3 entfallen. Weil die Lamellen
+   an den Bänken auf Kopfhöhe der Gäste liegen, wirken sie für die Verständigung am Tisch besser
+   als dieselbe Fläche an der Decke (U5).
 
-4. Sitzbänke: Gepolsterte Sitze und Rückenlehnen mit offenporigem Bezug ausführen. Kunstleder
-   oder beschichtete Stoffe absorbieren deutlich weniger.
+5. Sitzbänke: Gepolsterte Sitze und Rückenlehnen mit offenporigem Bezug ausführen. Kunstleder
+   oder beschichtete Stoffe absorbieren deutlich weniger. Hohe Rückenlehnen schirmen
+   benachbarte Sitzgruppen gegeneinander ab.
 
-5. Materialauswahl: Für alle Absorber Herstellerangaben nach DIN EN ISO 354 anfordern
+6. Materialauswahl: Für alle Absorber Herstellerangaben nach DIN EN ISO 354 anfordern
    (α_s je Oktavband, mit Angabe des Einbauabstands) und die Rechnung mit diesen Werten
    wiederholen.
 
-Empfehlung 1 allein erreicht B4, zusammen mit Empfehlung 2 wird B5 erreicht.
+7. Belegung und Musik: Hintergrundmusik bei voller Belegung zurücknehmen und über einen Limiter
+   begrenzen (Abschnitt 8). Die Platzzahl mit dem Betreiber abstimmen (Abschnitt 7).
 
-## 9 Grenzen der Berechnung und nächste Schritte
+Der Vorhang allein reicht nicht. Mit Empfehlung 2 wird B4 erreicht, mit Empfehlung 2 und 3
+zusammen B5. Die Belegung bleibt auch dann über dem, was der Raum nach Rindel verträgt.
+
+## 12 Grenzen der Berechnung und nächste Schritte
 
 Sabine und Eyring setzen ein diffuses Schallfeld voraus, also gleichmäßig verteilte Absorption.
 Werden die Absorber im Wesentlichen an der Decke angeordnet, ist die tatsächliche Nachhallzeit

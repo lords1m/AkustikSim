@@ -33,15 +33,30 @@ ZUORDNUNG = {
     "RUECKBUFFET": "holz_lackiert", "ABLAGE": "holz_lackiert", "REGAL": "holz_lackiert",
 }
 
-# Maßnahmen: (Bezeichnung, Layer, Fläche m², neues Material). Die Fläche ersetzt einen Teil
+# Geplanter Filzvorhang vor dem großen Fensterfeld (Fassade, x = 6,33 ... 10,87 m im Modell):
+# Breite 4,544 m, Höhe 3,20 m - 0,008 m Bodenabstand = 3,192 m -> 14,50 m².
+# Er verdeckt 4,544 × 3,00 = 13,63 m² Glas und 4,544 × 0,20 = 0,91 m² Fensterbankfront.
+# Für 2-3 cm Filz liegen keine Messwerte vor; Ersatzwerte "vorhang_schwer". Hinter dem Vorhang
+# bleibt das Glas als Tieftonabsorber wirksam: je Band gilt der größere der beiden Werte
+# (Schreibweise "a|b" = Maximum aus Material a und b).
+VORHANG = [("FASSADE_GLAS", 13.63, "vorhang_schwer|fenster_glas"),
+           ("FENSTERBANK", 0.91, "vorhang_schwer|fenster_glas")]
+M3 = [("DECKE", 35.0, "akustikdecke"), ("WAND_BUEHNE", 8.25, "absorber_5cm"),
+      ("WAND", 3.75, "absorber_5cm")]
+
+# Maßnahmen: (Bezeichnung, [(Layer, Fläche m², neues Material)]). Die Fläche ersetzt einen Teil
 # des Layers; der Rest behält sein bisheriges Material.
 MASSNAHMEN = {
+    "G1": ("geplant: Filzvorhang vor dem großen Fensterfeld, 14,5 m²", VORHANG),
     "M1": ("Absorber 5 cm direkt auf der Decke, 35 m²", [("DECKE", 35.0, "absorber_5cm")]),
     "M2": ("Abgehängte Akustikdecke mit Hohlraum, 35 m²", [("DECKE", 35.0, "akustikdecke")]),
-    "M3": ("M2 + Wandabsorber 5 cm, 12 m² (Bühnenwand und Wand)",
-           [("DECKE", 35.0, "akustikdecke"), ("WAND_BUEHNE", 8.25, "absorber_5cm"),
-            ("WAND", 3.75, "absorber_5cm")]),
+    "M3": ("M2 + Wandabsorber 5 cm, 12 m² (Bühnenwand und Wand)", M3),
+    "G1+M3": ("Filzvorhang und M3", VORHANG + M3),
 }
+
+# Besetzung (Schätzung aus U2, mit dem Betreiber abzustimmen)
+PLAETZE = {"Barhocker": 17, "Stühle an Bistrotischen": 12,
+           "Bankplätze (14,28 lfm / 0,6 m)": round((4.54 + 5.15 + 4.59) / 0.6)}
 
 
 def load():
@@ -68,9 +83,13 @@ def flaechen_material(areas, besetzt=False, massnahme=None):
     return rows
 
 
+def alpha_band(mats, m, k):
+    return max(mats[x]["absorption"][k] for x in m.split("|"))
+
+
 def rechne(rows, mats, V):
     S = sum(a for _, _, a in rows)
-    A = [sum(a * mats[m]["absorption"][k] for _, m, a in rows) for k in range(6)]
+    A = [sum(a * alpha_band(mats, m, k) for _, m, a in rows) for k in range(6)]
     m = [d / 1000 / (10 * math.log10(math.e)) for d in AIR_DB_KM]
     A_air = [4 * mm * V for mm in m]
     sabine = [0.161 * V / (A[k] + A_air[k]) for k in range(6)]
@@ -105,7 +124,7 @@ def main():
     p("|---|---|---:|" + "---:|" * 12)
     rows = flaechen_material(areas)
     for layer, mat, a in sorted(rows):
-        al = mats[mat]["absorption"]
+        al = [alpha_band(mats, mat, k) for k in range(6)]
         p(f"| {layer} | {mat} | {fmt(a)} | " + " | ".join(fmt(x) for x in al) + " | "
           + " | ".join(fmt(a * x) for x in al) + " |")
     r = rechne(rows, mats, V)
@@ -173,6 +192,24 @@ def main():
         r = rechne(rows, mats, V)
         p(f"| {name}, Bänke ungepolstert | {fmt(mid(r['A']), 1)} | {fmt(mid(r['A']) / V_din, 3)} | {fmt(mid(r['sabine']))} |")
     p("")
+
+    p("## Tabelle H – Besetzung: Kennwerte nach Rindel (möbliert, unbesetzt, T = Mittel 500/1000 Hz)\n")
+    N = sum(PLAETZE.values())
+    p("Plätze: " + ", ".join(f"{k} {v}" for k, v in PLAETZE.items()) + f", zusammen N = {N}; "
+      f"Volumen je Platz V/N = {fmt(V, 1)} / {N} = {fmt(V / N, 1)} m³\n")
+    p("| Zustand | T 500/1000 [s] | N_max = V/(20·T) | 1,25 · N_max | V/(N·T) [m³/s] | Klasse | A 500/1000 je Platz [m²] |")
+    p("|---|---:|---:|---:|---:|:-:|---:|")
+    for name, mass in [("Ist", None)] + [(k, k) for k in MASSNAHMEN]:
+        r = rechne(flaechen_material(areas, False, mass), mats, V)
+        T = (r["sabine"][2] + r["sabine"][3]) / 2
+        A = (r["A"][2] + r["A"][3]) / 2
+        q = V / (N * T)
+        kl = next((c for c, g in (("A", 40), ("B", 25), ("C", 16), ("D", 10)) if q >= g), "unter D")
+        p(f"| {name} | {fmt(T)} | {fmt(V / (20 * T), 1)} | {fmt(1.25 * V / (20 * T), 1)} | {fmt(q, 1)} | {kl} | {fmt(A / N)} |")
+    p("")
+    p(f"Für Klasse D bei {N} Plätzen wäre T ≤ V/(10·N) = {fmt(V / (10 * N))} s nötig, für Klasse C "
+      f"T ≤ V/(16·N) = {fmt(V / (16 * N))} s. 1,5 m² Absorptionsfläche je Platz ergeben "
+      f"{fmt(1.5 * N, 1)} m², 3 m² je Platz {fmt(3 * N, 1)} m².\n")
 
     p("## Tabelle E – Zielwerte DIN 18041 Gruppe A (Orientierung für Bühnennutzung)\n")
     lgV = math.log10(V)

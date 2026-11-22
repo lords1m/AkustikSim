@@ -43,6 +43,10 @@ Luftvolumen V = 187,1 m³, Grundfläche 62,8 m², Raumhöhe h = 3,20 m, lichtes 
 | | ᾱ | 0,08 | 0,09 | 0,12 | 0,15 | 0,16 | 0,16 | 0,13 |
 | | T Sabine [s] | 1,11 | 0,92 | 0,68 | 0,56 | 0,51 | 0,48 | 0,67 |
 | | T Eyring [s] | 1,07 | 0,87 | 0,64 | 0,52 | 0,47 | 0,45 | 0,63 |
+| G1 leer | A [m²] | 20,6 | 21,3 | 29,3 | 34,9 | 37,1 | 37,6 | 30,7 |
+| | ᾱ | 0,06 | 0,06 | 0,08 | 0,10 | 0,10 | 0,11 | 0,09 |
+| | T Sabine [s] | 1,46 | 1,40 | 1,01 | 0,84 | 0,78 | 0,70 | 1,01 |
+| | T Eyring [s] | 1,42 | 1,36 | 0,97 | 0,80 | 0,74 | 0,67 | 0,97 |
 | M1 leer | A [m²] | 26,6 | 41,7 | 54,2 | 58,0 | 59,4 | 58,5 | 53,3 |
 | | ᾱ | 0,07 | 0,12 | 0,15 | 0,16 | 0,17 | 0,16 | 0,15 |
 | | T Sabine [s] | 1,13 | 0,72 | 0,55 | 0,51 | 0,49 | 0,47 | 0,57 |
@@ -55,6 +59,14 @@ Luftvolumen V = 187,1 m³, Grundfläche 62,8 m², Raumhöhe h = 3,20 m, lichtes 
 | | ᾱ | 0,11 | 0,14 | 0,15 | 0,17 | 0,17 | 0,15 | 0,16 |
 | | T Sabine [s] | 0,77 | 0,59 | 0,55 | 0,49 | 0,48 | 0,50 | 0,53 |
 | | T Eyring [s] | 0,73 | 0,55 | 0,51 | 0,45 | 0,43 | 0,47 | 0,49 |
+| G1+M3 leer | A [m²] | 39,3 | 52,5 | 59,6 | 68,9 | 70,7 | 63,6 | 62,9 |
+| | ᾱ | 0,11 | 0,15 | 0,17 | 0,19 | 0,20 | 0,18 | 0,18 |
+| | T Sabine [s] | 0,77 | 0,57 | 0,50 | 0,43 | 0,42 | 0,44 | 0,48 |
+| | T Eyring [s] | 0,72 | 0,53 | 0,46 | 0,39 | 0,37 | 0,40 | 0,44 |
+| G1 besetzt | A [m²] | 27,3 | 34,3 | 49,4 | 61,7 | 66,0 | 66,1 | 52,8 |
+| | ᾱ | 0,08 | 0,10 | 0,14 | 0,17 | 0,18 | 0,18 | 0,15 |
+| | T Sabine [s] | 1,10 | 0,87 | 0,60 | 0,48 | 0,44 | 0,42 | 0,60 |
+| | T Eyring [s] | 1,06 | 0,83 | 0,56 | 0,44 | 0,40 | 0,39 | 0,56 |
 | M1 besetzt | A [m²] | 33,3 | 54,7 | 74,3 | 84,8 | 88,3 | 87,0 | 75,5 |
 | | ᾱ | 0,09 | 0,15 | 0,21 | 0,24 | 0,25 | 0,24 | 0,21 |
 | | T Sabine [s] | 0,90 | 0,55 | 0,40 | 0,35 | 0,33 | 0,33 | 0,41 |
@@ -67,6 +79,10 @@ Luftvolumen V = 187,1 m³, Grundfläche 62,8 m², Raumhöhe h = 3,20 m, lichtes 
 | | ᾱ | 0,13 | 0,18 | 0,21 | 0,24 | 0,25 | 0,23 | 0,22 |
 | | T Sabine [s] | 0,66 | 0,47 | 0,40 | 0,34 | 0,33 | 0,34 | 0,39 |
 | | T Eyring [s] | 0,62 | 0,43 | 0,36 | 0,30 | 0,28 | 0,30 | 0,34 |
+| G1+M3 besetzt | A [m²] | 46,0 | 65,5 | 79,7 | 95,7 | 99,6 | 92,1 | 85,1 |
+| | ᾱ | 0,13 | 0,18 | 0,22 | 0,27 | 0,28 | 0,26 | 0,24 |
+| | T Sabine [s] | 0,65 | 0,46 | 0,38 | 0,31 | 0,30 | 0,31 | 0,36 |
+| | T Eyring [s] | 0,61 | 0,42 | 0,33 | 0,27 | 0,25 | 0,27 | 0,32 |
 
 ## Tabelle D – Vergleich mit DIN 18041 Gruppe B (A/V, Mittel 250–2000 Hz)
 
@@ -80,12 +96,16 @@ Empfohlenes A/V für h > 2,5 m: B3 = 1/(3,13 + 4,69·lg h), B4 = 1/(2,13 + 4,69�
 |---|---:|---:|---:|:-:|:-:|:-:|
 | Ist, leer | 24,4 | 0,121 | 1,22 | nein | nein | nein |
 | Ist, besetzt | 46,6 | 0,232 | 0,67 | erfüllt | erfüllt | nein |
+| G1 leer | 30,7 | 0,152 | 1,01 | nein | nein | nein |
 | M1 leer | 53,3 | 0,265 | 0,57 | erfüllt | erfüllt | erfüllt |
 | M2 leer | 46,8 | 0,233 | 0,64 | erfüllt | erfüllt | nein |
 | M3 leer | 56,7 | 0,282 | 0,53 | erfüllt | erfüllt | erfüllt |
+| G1+M3 leer | 62,9 | 0,313 | 0,48 | erfüllt | erfüllt | erfüllt |
+| G1 besetzt | 52,8 | 0,263 | 0,60 | erfüllt | erfüllt | erfüllt |
 | M1 besetzt | 75,5 | 0,376 | 0,41 | erfüllt | erfüllt | erfüllt |
 | M2 besetzt | 69,0 | 0,343 | 0,44 | erfüllt | erfüllt | erfüllt |
 | M3 besetzt | 78,9 | 0,392 | 0,39 | erfüllt | erfüllt | erfüllt |
+| G1+M3 besetzt | 85,1 | 0,423 | 0,36 | erfüllt | erfüllt | erfüllt |
 
 ## Tabelle F – Pegelminderung und Verhältnis tiefe/mittlere Frequenzen
 
@@ -95,12 +115,16 @@ Empfohlenes A/V für h > 2,5 m: B3 = 1/(3,13 + 4,69·lg h), B4 = 1/(2,13 + 4,69�
 |---|---:|---:|---:|
 | Ist, leer | 0,0 | 1,48 | 1,21 |
 | Ist, besetzt | 0,0 | 1,11 | 1,67 |
+| G1 leer | 1,0 | 1,46 | 1,45 |
 | M1 leer | 3,4 | 1,13 | 1,99 |
 | M2 leer | 2,8 | 0,81 | 1,27 |
 | M3 leer | 3,7 | 0,77 | 1,46 |
+| G1+M3 leer | 4,1 | 0,77 | 1,59 |
+| G1 besetzt | 0,5 | 1,10 | 1,83 |
 | M1 besetzt | 2,1 | 0,90 | 2,21 |
 | M2 besetzt | 1,7 | 0,69 | 1,56 |
 | M3 besetzt | 2,3 | 0,66 | 1,71 |
+| G1+M3 besetzt | 2,6 | 0,65 | 1,81 |
 
 ## Tabelle G – Empfindlichkeit: Bänke ohne Polster (holz_lackiert)
 
@@ -108,6 +132,21 @@ Empfohlenes A/V für h > 2,5 m: B3 = 1/(3,13 + 4,69·lg h), B4 = 1/(2,13 + 4,69�
 |---|---:|---:|---:|
 | Ist, leer, Bänke ungepolstert | 16,9 | 0,084 | 1,71 |
 | M1 leer, Bänke ungepolstert | 45,8 | 0,228 | 0,65 |
+
+## Tabelle H – Besetzung: Kennwerte nach Rindel (möbliert, unbesetzt, T = Mittel 500/1000 Hz)
+
+Plätze: Barhocker 17, Stühle an Bistrotischen 12, Bankplätze (14,28 lfm / 0,6 m) 24, zusammen N = 53; Volumen je Platz V/N = 187,1 / 53 = 3,5 m³
+
+| Zustand | T 500/1000 [s] | N_max = V/(20·T) | 1,25 · N_max | V/(N·T) [m³/s] | Klasse | A 500/1000 je Platz [m²] |
+|---|---:|---:|---:|---:|:-:|---:|
+| Ist | 1,18 | 7,9 | 9,9 | 3,0 | unter D | 0,47 |
+| G1 | 0,93 | 10,1 | 12,6 | 3,8 | unter D | 0,61 |
+| M1 | 0,53 | 17,6 | 22,0 | 6,6 | unter D | 1,06 |
+| M2 | 0,64 | 14,6 | 18,2 | 5,5 | unter D | 0,88 |
+| M3 | 0,52 | 17,9 | 22,4 | 6,7 | unter D | 1,08 |
+| G1+M3 | 0,47 | 20,0 | 25,1 | 7,6 | unter D | 1,21 |
+
+Für Klasse D bei 53 Plätzen wäre T ≤ V/(10·N) = 0,35 s nötig, für Klasse C T ≤ V/(16·N) = 0,22 s. 1,5 m² Absorptionsfläche je Platz ergeben 79,5 m², 3 m² je Platz 159,0 m².
 
 ## Tabelle E – Zielwerte DIN 18041 Gruppe A (Orientierung für Bühnennutzung)
 
