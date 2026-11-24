@@ -52,6 +52,7 @@ NAME = "paerchen_gastraum"
 GRID = 0.002          # Koordinatenraster [m]
 FASSADE_VERSATZ = 0.0045  # s. build(): Bodenkante an der Fassade begradigen [m]
 TRESEN_HOEHE = 1.11   # Korpus wird bis Unterkante Tresenplatte geschlossen
+GLAS_OBERKANTE = 2.90  # Glasfront 2,70 m hoch ab Fensterbank (0,20 m), darüber Sturz (Angabe Bauherr)
 
 # --- Zuordnung der Volumenkörper (Handle) zu Akustik-Layern ---------------------------
 LAYER_BY_DWG_LAYER = {
@@ -364,6 +365,8 @@ def build(dwg: str):
             if hl > hr:                      # niedrige Seite nach links drehen
                 a, b, hl, hr, sl, sr, il, ir = b, a, hr, hl, sr, sl, ir, il
             stack = sr if sr is not None else ((height, outer_layer(Point(mid))),)
+            if stack[-1][1] == "FASSADE_GLAS":       # Glas nur bis Oberkante, darüber Sturz
+                stack = ((GLAS_OBERKANTE, "FASSADE_GLAS"), (height, "WAND"))
             prev = hl
             for z, lay in stack:
                 z = min(z, hr)

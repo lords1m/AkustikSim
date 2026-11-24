@@ -14,12 +14,12 @@ Bauteile (IFC-Klasse, Name = Layer; der Name steht nach dem Import im Memo als i
   IfcCovering     LAMELLEN          36.84 m²
   IfcCovering     RUECKBUFFET        7.25 m²
   IfcCovering     TRESEN_KORPUS     16.87 m²
-  IfcCurtainWall  FASSADE_GLAS      21.57 m²
+  IfcCurtainWall  FASSADE_GLAS      19.42 m²
   IfcSlab         ABLAGE             4.40 m²
   IfcSlab         PODEST_BUEHNE      8.06 m²
   IfcSlab         REGAL              3.82 m²
   IfcSlab         TRESEN_PLATTE      4.89 m²
   IfcWall         OEFFNUNG           4.82 m²
-  IfcWall         WAND              98.43 m²
+  IfcWall         WAND             100.58 m²
   IfcWall         WAND_BUEHNE        8.25 m²
   IfcWall         WINDFANG           9.88 m²

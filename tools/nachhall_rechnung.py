@@ -33,21 +33,23 @@ ZUORDNUNG = {
     "RUECKBUFFET": "holz_lackiert", "ABLAGE": "holz_lackiert", "REGAL": "holz_lackiert",
 }
 
-# Geplanter Filzvorhang vor dem großen Fensterfeld (Fassade, x = 6,33 ... 10,87 m im Modell):
-# Breite 4,544 m, Höhe 3,20 m - 0,008 m Bodenabstand = 3,192 m -> 14,50 m².
-# Er verdeckt 4,544 × 3,00 = 13,63 m² Glas und 4,544 × 0,20 = 0,91 m² Fensterbankfront.
-# Für 2-3 cm Filz liegen keine Messwerte vor; Ersatzwerte "vorhang_schwer". Hinter dem Vorhang
+# Geplanter Filzvorhang (Vlies/Filz 2-3 cm) vor dem größten Fensterfeld (Fassade, x = 6,33 ... 10,87 m
+# im Modell), hängt von der Decke (3,20 m) bis 0,95 m über dem Boden: 4,544 × 2,25 = 10,22 m².
+# Glasfront 2,70 m hoch (0,20 ... 2,90 m), darüber 0,30 m Sturz (Putz). Der Vorhang verdeckt
+# 4,544 × (2,90 − 0,95) = 8,86 m² Glas und 4,544 × 0,30 = 1,36 m² Sturz; unter ihm bleiben
+# 4,544 × 0,75 = 3,41 m² Glas frei.
+# Für den Filz liegen keine Messwerte vor; Ersatzwerte "vorhang_schwer". Hinter dem Vorhang
 # bleibt das Glas als Tieftonabsorber wirksam: je Band gilt der größere der beiden Werte
 # (Schreibweise "a|b" = Maximum aus Material a und b).
-VORHANG = [("FASSADE_GLAS", 13.63, "vorhang_schwer|fenster_glas"),
-           ("FENSTERBANK", 0.91, "vorhang_schwer|fenster_glas")]
+VORHANG = [("FASSADE_GLAS", 8.86, "vorhang_schwer|fenster_glas"),
+           ("WAND", 1.36, "vorhang_schwer|putz")]
 M3 = [("DECKE", 35.0, "akustikdecke"), ("WAND_BUEHNE", 8.25, "absorber_5cm"),
       ("WAND", 3.75, "absorber_5cm")]
 
 # Maßnahmen: (Bezeichnung, [(Layer, Fläche m², neues Material)]). Die Fläche ersetzt einen Teil
 # des Layers; der Rest behält sein bisheriges Material.
 MASSNAHMEN = {
-    "G1": ("geplant: Filzvorhang vor dem großen Fensterfeld, 14,5 m²", VORHANG),
+    "G1": ("geplant: Filzvorhang vor dem größten Fensterfeld, 10,2 m²", VORHANG),
     "M1": ("Absorber 5 cm direkt auf der Decke, 35 m²", [("DECKE", 35.0, "absorber_5cm")]),
     "M2": ("Abgehängte Akustikdecke mit Hohlraum, 35 m²", [("DECKE", 35.0, "akustikdecke")]),
     "M3": ("M2 + Wandabsorber 5 cm, 12 m² (Bühnenwand und Wand)", M3),
