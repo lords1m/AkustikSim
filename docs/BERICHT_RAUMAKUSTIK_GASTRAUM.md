@@ -21,7 +21,7 @@ benennen und in ihrer Wirkung zu beziffern.
 | U3 | DIN 18041:2016-03 „Hörsamkeit in Räumen“ | Zielwerte Gruppe A und B |
 | U4 | `materials.json` in diesem Repository | Tabellenwerte für Absorptionsgrade je Oktavband |
 | U5 | Leitfaden „Raumakustische Beratung für Bars und Gastronomie“ | Zielwerte für Belegung und Beschallung (Rindel 2019 u. a.) |
-| U6 | Angaben Bauherr, 22.11. und 24.11.2026 | Raumhöhe 3,20 m, lichte Höhe auf der Bühne 2,80 m, Glasfront 2,70 m hoch; Filzvorhang (Vlies, 2–3 cm) vor dem größten Fensterfeld, von oben bis 0,95 m über Boden |
+| U6 | Angaben Bauherr, 22.11. und 24.11.2026 | Raumhöhe 3,20 m, Bühnenpodest 0,40 m, lichte Höhe auf der Bühne 2,80 m, Glasfront 2,70 m hoch; Filzvorhang (Vlies, 2–3 cm) vor dem größten Fensterfeld, ab Glasoberkante bis 0,95 m über Boden |
 
 Angaben zu Oberflächenmaterialien enthalten U1 und U2 nicht. Die Materialien in Abschnitt 4 sind
 deshalb Annahmen und müssen mit der Planung abgestimmt werden.
@@ -40,20 +40,19 @@ Sichtvergleich mit U2 geprüft.
 | Grundfläche Gastraum | 62,8 m² |
 | Lichte Raumhöhe h | 3,20 m |
 | Höhe Glasfront | 2,70 m (0,20 bis 2,90 m über Boden) |
-| Lichte Höhe über dem Bühnenpodest | 2,80 m nach U6, 2,88 m im Modell (siehe unten) |
+| Höhe Bühnenpodest / lichte Höhe darüber | 0,40 m / 2,80 m |
 | Lichtes Raumvolumen (Grundfläche × Höhe) | 201,1 m³ |
-| Luftvolumen V (abzüglich Tresen, Bänke, Podest usw.) | 187,1 m³ |
-| Gesamte Oberfläche S | 357,9 m² |
+| Luftvolumen V (abzüglich Tresen, Bänke, Podest usw.) | 186,4 m³ |
+| Gesamte Oberfläche S | 357,5 m² |
 
 Im Modell enthalten sind Wände, Glasfassade, Windfang, Bühnenpodest mit Wandverkleidung, Tresen
 mit Platte und Rückbuffet, Sitz- und Hochbänke, Fensterbänke, Ablagen, Regalböden und die
 Lamellenwände als einzelne Latten. Nicht enthalten ist loses Mobiliar (Barhocker, Stühle, Tische).
 Dessen Absorption ist gering. Seine Streuwirkung spielt für die statistische Rechnung keine Rolle.
 
-Lichte Höhe auf der Bühne: Nach U1 ist das Podest 0,32 m hoch, damit ergeben sich unter der
-Decke 3,20 − 0,32 = 2,88 m. Die Angabe 2,80 m (U6) weicht um 8 cm ab. Entweder ist das Podest
-0,40 m hoch oder die Decke über der Bühne ist abgesenkt. Der Unterschied macht weniger als 1 m³
-Volumen aus (unter 0,5 %) und wird in der Rechnung vernachlässigt. Er ist mit der Planung zu klären.
+Bühnenpodest: In U1 ist das Podest 0,32 m hoch, nach U6 0,40 m. Im Modell ist es auf 0,40 m
+angehoben; die Vorstufe wurde im gleichen Verhältnis von 0,16 auf 0,20 m erhöht, die Bank auf dem
+Podest um 8 cm. Unter der Decke bleiben 3,20 − 0,40 = 2,80 m, wie in U6 angegeben.
 
 Die Flächen je Bauteilgruppe stammen aus `modelle/paerchen_gastraum/paerchen_gastraum_flaechen.csv`
 und stehen in Anhang Tabelle A.
@@ -66,10 +65,10 @@ und stehen in Anhang Tabelle A.
 |---|---:|---|---|
 | Boden | 41,9 | Holzdielen/Parkett | üblich im Bestand, nicht festgelegt |
 | Decke | 62,8 | Putz | Altbau, keine abgehängte Decke im Modell |
-| Wände (einschl. Sturz über der Glasfront) | 100,6 | Putz | wie Decke |
+| Wände (einschl. Sturz über der Glasfront) | 100,1 | Putz | wie Decke |
 | Glasfassade (0,20 bis 2,90 m) | 19,4 | Fensterglas | Schaufensterfront zur Straße |
-| Bühnenpodest | 8,1 | Holzdielen | wie Boden |
-| Wandverkleidung Bühne | 8,3 | Holz, lackiert | Aufbau unbekannt, schallhart angesetzt |
+| Bühnenpodest | 8,4 | Holzdielen | wie Boden |
+| Wandverkleidung Bühne | 7,9 | Holz, lackiert | Aufbau unbekannt, schallhart angesetzt |
 | Lamellenwände | 36,8 | Holz, lackiert | Hinterlegung unbekannt, schallhart angesetzt |
 | Sitzbank, Hochbank | 25,2 | Sitzbank gepolstert | in U2 als Bank geführt, Polsterung angenommen |
 | Tresen, Rückbuffet, Ablagen, Regale, Fensterbänke | 40,1 | Holz, lackiert | |
@@ -100,12 +99,12 @@ nach Eyring:
 Rechenbeispiel 500 Hz, Ist-Zustand leer:
 
     A        = 23,46 m²             (Summe Tabelle A, Spalte A 500)
-    4·m·V    = 4 · 0,000622 · 187,1 = 0,47 m²
-    T_Sabine = 0,161 · 187,1 / (23,46 + 0,47) = 30,12 / 23,93 = 1,26 s
+    4·m·V    = 4 · 0,000622 · 186,4 = 0,46 m²
+    T_Sabine = 0,161 · 186,4 / (23,46 + 0,46) = 30,01 / 23,92 = 1,25 s
 
-    ᾱ        = 23,46 / 357,9 = 0,0655
-    −S·ln(1−ᾱ) = 357,9 · 0,0678 = 24,26 m²
-    T_Eyring = 30,12 / (24,26 + 0,47) = 1,22 s
+    ᾱ        = 23,46 / 357,5 = 0,0656
+    −S·ln(1−ᾱ) = 357,5 · 0,0679 = 24,27 m²
+    T_Eyring = 30,01 / (24,27 + 0,46) = 1,21 s
 
 Für die Bewertung nach DIN 18041 Gruppe B wird A über die Oktaven 250 Hz bis 2 kHz gemittelt und
 auf das lichte Raumvolumen von 201,1 m³ bezogen. Bei einer Raumhöhe über 2,5 m gelten folgende
@@ -135,10 +134,10 @@ Alle Zwischenwerte erzeugt das Skript `tools/nachhall_rechnung.py` (Anhang). Wer
 
 | Zustand | 125 Hz | 250 Hz | 500 Hz | 1 kHz | 2 kHz | 4 kHz | Mittel 250–2000 Hz |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| leer, Sabine [s] | 1,53 | 1,55 | 1,26 | 1,13 | 1,02 | 0,89 | 1,24 |
-| leer, Eyring [s] | 1,49 | 1,51 | 1,22 | 1,09 | 0,98 | 0,86 | 1,20 |
-| besetzt, Sabine [s] | 1,14 | 0,93 | 0,68 | 0,56 | 0,52 | 0,48 | 0,67 |
-| besetzt, Eyring [s] | 1,10 | 0,89 | 0,64 | 0,52 | 0,47 | 0,45 | 0,63 |
+| leer, Sabine [s] | 1,53 | 1,55 | 1,25 | 1,12 | 1,01 | 0,89 | 1,23 |
+| leer, Eyring [s] | 1,49 | 1,51 | 1,21 | 1,08 | 0,98 | 0,85 | 1,19 |
+| besetzt, Sabine [s] | 1,14 | 0,93 | 0,68 | 0,56 | 0,51 | 0,48 | 0,67 |
+| besetzt, Eyring [s] | 1,10 | 0,89 | 0,64 | 0,52 | 0,47 | 0,44 | 0,63 |
 
 Sabine und Eyring liegen nah beieinander, weil die mittleren Absorptionsgrade klein sind
 (ᾱ = 0,05 bis 0,08 im leeren Raum).
@@ -194,16 +193,16 @@ aus 500 und 1000 Hz:
     Plätze höchstens     1,25 · N_max
     Schallklasse         V / (N · T):  A ≥ 40, B ≥ 25, C ≥ 16, D ≥ 10 m³/s
 
-Rechenweg Ist-Zustand: T = (1,26 + 1,13) / 2 = 1,19 s, N_max = 187,1 / (20 · 1,19) = 7,8 Personen,
-höchstens 1,25 · 7,8 = 9,8 Plätze. Mit 53 Plätzen ergibt sich V / (N · T) = 187,1 / (53 · 1,19)
+Rechenweg Ist-Zustand: T = (1,25 + 1,12) / 2 = 1,19 s, N_max = 186,4 / (20 · 1,19) = 7,8 Personen,
+höchstens 1,25 · 7,8 = 9,8 Plätze. Mit 53 Plätzen ergibt sich V / (N · T) = 186,4 / (53 · 1,19)
 = 3,0 m³/s.
 
 | Zustand | T 500/1000 Hz [s] | N_max | zulässige Plätze | V/(N·T) [m³/s] | Klasse | A je Platz [m²] |
 |---|---:|---:|---:|---:|:-:|---:|
 | Ist | 1,19 | 7,8 | 9,8 | 3,0 | unter D | 0,47 |
-| G1 Filzvorhang | 1,00 | 9,4 | 11,7 | 3,5 | unter D | 0,56 |
-| M3 | 0,53 | 17,8 | 22,3 | 6,7 | unter D | 1,07 |
-| G1 + M3 | 0,48 | 19,4 | 24,2 | 7,3 | unter D | 1,17 |
+| G1 Filzvorhang | 1,02 | 9,1 | 11,4 | 3,4 | unter D | 0,55 |
+| M3 | 0,52 | 17,8 | 22,3 | 6,7 | unter D | 1,07 |
+| G1 + M3 | 0,49 | 19,1 | 23,9 | 7,2 | unter D | 1,15 |
 
 Zielwerte nach U5: Absorptionsfläche je Platz mindestens 1,5 m², besser etwa 3 m²; Volumen je
 Platz mindestens 20 · T, bei T = 0,5 s also 10 m³.
@@ -212,9 +211,9 @@ Platz mindestens 20 · T, bei T = 0,5 s also 10 m³.
 
 Der Raum hat 3,5 m³ Volumen je Platz. Das ist für 53 Plätze sehr wenig. Auch mit allen
 untersuchten Maßnahmen bleibt er unter Klasse D, die für Pubs und Kantinen im Bestand typisch ist.
-Klasse D bei 53 Plätzen würde T ≤ 187,1 / (10 · 53) = 0,35 s verlangen. Umgekehrt erreicht der Raum
-mit G1 + M3 (T = 0,48 s) Klasse D bis etwa 39 Plätze. Für 1,5 m² Absorptionsfläche je Platz wären
-rund 80 m² nötig, mit G1 + M3 sind es 62 m².
+Klasse D bei 53 Plätzen würde T ≤ 186,4 / (10 · 53) = 0,35 s verlangen. Umgekehrt erreicht der Raum
+mit G1 + M3 (T = 0,49 s) Klasse D bis etwa 38 Plätze. Für 1,5 m² Absorptionsfläche je Platz wären
+rund 80 m² nötig, mit G1 + M3 sind es 61 m².
 
 Das heißt: Bei voller Belegung wird es laut, auch nach der Sanierung. Absorption allein reicht
 nicht. Wirksam sind zusätzlich Maßnahmen, die die Verständigung am Tisch unterstützen: Absorber
@@ -236,7 +235,7 @@ Bearbeitungsstand: offen. Zu Musikanlage, Lautsprechern und Veranstaltungen lieg
 | Größe | Zielwert | Quelle |
 |---|---|---|
 | Hintergrundmusik | höchstens 60 dB, maximal 60–65 dB | Rindel 2019 (U5) |
-| Hintergrundmusik nur bis | etwa 0,7 · N_max Gäste, mit G1 + M3 also rund 14 Gäste | Rindel 2019 (U5) |
+| Hintergrundmusik nur bis | etwa 0,7 · N_max Gäste, mit G1 + M3 also rund 13 Gäste | Rindel 2019 (U5) |
 | Hintergrundpegel im Betrieb | ideal 50–55 dB(A), unter 60 dB(A) | U5 |
 | Personal, Tages-Lärmexposition | Auslösewerte 80 dB(A) und 85 dB(A) | LärmVibrationsArbSchV § 6 |
 | Personal, Kundenbedienung | Beurteilungspegel höchstens 70 dB(A) | ASR A3.7 |
@@ -256,7 +255,7 @@ Personal über Pegel und Gehörschutz zu informieren.
 
 Bei verstärkter Musik auf der Bühne sind die tiefen Frequenzen das Hauptproblem. Nach U5 sollte
 der Tiefton im leeren Raum eher kürzer nachhallen als die Mitten. Mit G1 + M3 liegt T bei 125 Hz
-mit 0,78 s noch deutlich über dem Mittel von 0,49 s. Wird regelmäßig verstärkte Musik gespielt,
+mit 0,78 s noch deutlich über dem Mittel von 0,50 s. Wird regelmäßig verstärkte Musik gespielt,
 sind zusätzlich Tieftonabsorber vorzusehen, z. B. Plattenresonatoren oder Kantenabsorber in den
 Raumecken hinter der Bühne. Die Messung sollte dann ab 63 Hz erfolgen.
 
@@ -279,42 +278,40 @@ Filz liegen nicht vor.
 ### 9.1 Beschreibung und Annahmen
 
 Vor das größte Fensterfeld (rechts vom Windfang) kommt ein Vorhang aus dickem Filz bzw. Vlies
-(2–3 cm). Er hängt von oben herab und endet 0,95 m über dem Boden (U6). Oben wird er an der Decke
-(3,20 m) angenommen.
+(2–3 cm). Er hängt ab der Glasoberkante (2,90 m) herab und endet 0,95 m über dem Boden (U6).
 
 | Größe | Wert |
 |---|---|
 | Breite (Fensterfeld) | 4,54 m |
-| Höhe | 3,20 m − 0,95 m = 2,25 m |
-| Vorhangfläche | 4,54 × 2,25 = 10,2 m² |
-| verdeckt | 8,9 m² Glas (4,54 × 1,95 m, von 0,95 bis 2,90 m) und 1,4 m² Sturz (4,54 × 0,30 m) |
+| Höhe | 2,90 m − 0,95 m = 1,95 m |
+| Vorhangfläche | 4,54 × 1,95 = 8,9 m², vollständig vor Glas |
 | frei unter dem Vorhang | 3,4 m² Glas (4,54 × 0,75 m, von 0,20 bis 0,95 m) |
+| frei darüber | Sturz 1,4 m² (4,54 × 0,30 m, Putz) |
 
 Für 2–3 cm Filz sind keine Absorptionsgrade bekannt. Angesetzt werden die Tabellenwerte für einen
 schweren Vorhang aus U4. Hinter dem Vorhang wirkt das Glas weiter als Tieftonabsorber. Je
-Oktave gilt deshalb vor dem Glas der größere der beiden Werte, vor dem Sturz der Wert des Vorhangs:
+Oktave gilt deshalb der größere der beiden Werte:
 
 | | 125 Hz | 250 Hz | 500 Hz | 1 kHz | 2 kHz | 4 kHz |
 |---|---:|---:|---:|---:|---:|---:|
 | Vorhang schwer (U4) | 0,14 | 0,35 | 0,55 | 0,72 | 0,70 | 0,65 |
 | Fensterglas (U4) | 0,35 | 0,25 | 0,18 | 0,12 | 0,07 | 0,04 |
-| angesetzt vor Glas | 0,35 | 0,35 | 0,55 | 0,72 | 0,70 | 0,65 |
-| angesetzt vor Sturz | 0,14 | 0,35 | 0,55 | 0,72 | 0,70 | 0,65 |
+| angesetzt | 0,35 | 0,35 | 0,55 | 0,72 | 0,70 | 0,65 |
 
 ### 9.2 Wirkung
 
-Rechenweg für 1 kHz: Vorher absorbieren das verdeckte Glas und der Sturz 8,86 · 0,12 + 1,36 · 0,04
-= 1,12 m², mit Vorhang 10,22 · 0,72 = 7,36 m². A steigt um 6,24 m² von 25,96 auf 32,20 m², und T
-sinkt von 1,13 s auf 0,161 · 187,1 / (32,20 + 0,81) = 0,91 s.
+Rechenweg für 1 kHz: Vorher absorbiert das verdeckte Glas 8,86 · 0,12 = 1,06 m², mit Vorhang
+8,86 · 0,72 = 6,38 m². A steigt um 5,32 m² von 25,95 auf 31,26 m² (Rundung), und T sinkt von
+1,12 s auf 0,161 · 186,4 / (31,26 + 0,81) = 0,94 s.
 
 | Zustand | 125 Hz | 250 Hz | 500 Hz | 1 kHz | 2 kHz | 4 kHz | Mittel 250–2000 | A/V [1/m] |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Ist, leer [s] | 1,53 | 1,55 | 1,26 | 1,13 | 1,02 | 0,89 | 1,24 | 0,120 |
-| G1 Vorhang, leer [s] | 1,52 | 1,45 | 1,08 | 0,91 | 0,84 | 0,75 | 1,07 | 0,142 |
-| G1 Vorhang, besetzt [s] | 1,14 | 0,89 | 0,63 | 0,50 | 0,46 | 0,44 | 0,62 | – |
+| Ist, leer [s] | 1,53 | 1,55 | 1,25 | 1,12 | 1,01 | 0,89 | 1,23 | 0,120 |
+| G1 Vorhang, leer [s] | 1,53 | 1,48 | 1,10 | 0,94 | 0,85 | 0,76 | 1,09 | 0,139 |
+| G1 Vorhang, besetzt [s] | 1,14 | 0,90 | 0,63 | 0,51 | 0,47 | 0,44 | 0,63 | – |
 
-Der Vorhang senkt die Nachhallzeit im mittleren und hohen Bereich, im Mittel um 0,17 s. Bei 125
-und 250 Hz bewirkt er fast nichts. Allein erreicht er weder B3 (A/V = 0,142 statt 0,182) noch das
+Der Vorhang senkt die Nachhallzeit im mittleren und hohen Bereich, im Mittel um 0,14 s. Bei 125
+und 250 Hz bewirkt er fast nichts. Allein erreicht er weder B3 (A/V = 0,139 statt 0,182) noch das
 Sanierungsziel von unter 1 s im ganzen Spektrum. Er ist eine sinnvolle Ergänzung, ersetzt aber die
 Maßnahmen an Decke und Wänden nicht (Abschnitt 10).
 
@@ -331,7 +328,6 @@ Maßnahmen an Decke und Wänden nicht (Abschnitt 10).
 Offene Punkte:
 
 - Filzprodukt, Dicke, Abstand zum Glas, Faltenzugabe
-- Befestigung oben: an der Decke (angenommen) oder auf Höhe der Glasoberkante
 - Bleiben die beiden kleineren Fensterfelder links vom Windfang ohne Vorhang?
 
 ## 10 Weitere Maßnahmen und Wirkung
@@ -342,21 +338,21 @@ Platz für Leuchten, Lüftung und einen schallharten Bereich über der Bühne.
 
 | Variante | Beschreibung |
 |---|---|
-| G1 | Filzvorhang vor dem größten Fensterfeld, 10,2 m², von der Decke bis 0,95 m über Boden (Abschnitt 9) |
+| G1 | Filzvorhang vor dem größten Fensterfeld, 8,9 m², ab Glasoberkante bis 0,95 m über Boden (Abschnitt 9) |
 | M1 | 35 m² Absorber 5 cm direkt auf der Decke (z. B. Akustikplatten, Akustikputz-System) |
 | M2 | 35 m² abgehängte Akustikdecke mit Hohlraum |
-| M3 | wie M2, zusätzlich 12 m² Wandabsorber 5 cm (Bühnenrückwand 8,3 m², weitere Wandfläche 3,8 m²) |
+| M3 | wie M2, zusätzlich 12 m² Wandabsorber 5 cm (Bühnenrückwand 7,9 m², weitere Wandfläche 4,1 m²) |
 | G1 + M3 | Filzvorhang und M3 |
 
 | Zustand | T 125 Hz [s] | T Mittel 250–2000 Hz [s] | A/V [1/m] | B4 | B5 | Pegelminderung ΔL [dB] |
 |---|---:|---:|---:|:-:|:-:|---:|
-| Ist, leer | 1,53 | 1,24 | 0,120 | nein | nein | – |
-| G1, leer | 1,52 | 1,07 | 0,142 | nein | nein | 0,7 |
+| Ist, leer | 1,53 | 1,23 | 0,120 | nein | nein | – |
+| G1, leer | 1,53 | 1,09 | 0,139 | nein | nein | 0,6 |
 | M1, leer | 1,16 | 0,57 | 0,264 | erfüllt | erfüllt | 3,4 |
-| M2, leer | 0,83 | 0,64 | 0,231 | erfüllt | nein | 2,9 |
-| M3, leer | 0,79 | 0,53 | 0,280 | erfüllt | erfüllt | 3,7 |
-| G1 + M3, leer | 0,78 | 0,49 | 0,303 | erfüllt | erfüllt | 4,0 |
-| G1, besetzt | 1,14 | 0,62 | – | – | – | 0,4 |
+| M2, leer | 0,82 | 0,64 | 0,231 | erfüllt | nein | 2,9 |
+| M3, leer | 0,78 | 0,53 | 0,280 | erfüllt | erfüllt | 3,7 |
+| G1 + M3, leer | 0,78 | 0,50 | 0,299 | erfüllt | erfüllt | 4,0 |
+| G1, besetzt | 1,14 | 0,63 | – | – | – | 0,3 |
 | M1, besetzt | 0,92 | 0,41 | – | – | – | 2,1 |
 | M2, besetzt | 0,70 | 0,44 | – | – | – | 1,7 |
 | M3, besetzt | 0,67 | 0,39 | – | – | – | 2,3 |
@@ -374,10 +370,10 @@ Musik bleibt stehen.
 
 M2 dämpft die tiefen Frequenzen wesentlich besser, erreicht im mittleren Bereich aber nur B4.
 
-M3 kombiniert beides. Die Nachhallzeit ist über alle Bänder ausgeglichener (0,79 s bei 125 Hz,
+M3 kombiniert beides. Die Nachhallzeit ist über alle Bänder ausgeglichener (0,78 s bei 125 Hz,
 0,53 s im Mittel), B5 wird erreicht.
 
-Mit dem geplanten Filzvorhang zusätzlich (G1 + M3) sinkt das Mittel auf 0,49 s. Bei 125 Hz ändert
+Mit dem geplanten Filzvorhang zusätzlich (G1 + M3) sinkt das Mittel auf 0,50 s. Bei 125 Hz ändert
 sich nichts, das Verhältnis von tiefen zu mittleren Frequenzen wird damit etwas ungünstiger. Für
 reine Gastronomie ist das unkritisch, für verstärkte Musik siehe Abschnitt 8.2.
 
@@ -403,7 +399,7 @@ Polsterung muss deshalb vor der Bemessung der Maßnahmen geklärt werden.
    entscheidend. Die Absorber über dem Sitz- und Tresenbereich verteilen, nicht an einer Stelle
    bündeln. Über der Bühne kann ein Streifen schallhart bleiben.
 
-3. Bühnenrückwand: Die Wandverkleidung am Podest (8,3 m²) als Absorber ausführen, z. B. mit
+3. Bühnenrückwand: Die Wandverkleidung am Podest (7,9 m²) als Absorber ausführen, z. B. mit
    gelochter oder geschlitzter Oberfläche und Mineralwolle dahinter. Das senkt Reflexionen von der
    Bühne zurück in den Raum und gehört zu Variante M3.
 

@@ -34,22 +34,20 @@ ZUORDNUNG = {
 }
 
 # Geplanter Filzvorhang (Vlies/Filz 2-3 cm) vor dem größten Fensterfeld (Fassade, x = 6,33 ... 10,87 m
-# im Modell), hängt von der Decke (3,20 m) bis 0,95 m über dem Boden: 4,544 × 2,25 = 10,22 m².
-# Glasfront 2,70 m hoch (0,20 ... 2,90 m), darüber 0,30 m Sturz (Putz). Der Vorhang verdeckt
-# 4,544 × (2,90 − 0,95) = 8,86 m² Glas und 4,544 × 0,30 = 1,36 m² Sturz; unter ihm bleiben
-# 4,544 × 0,75 = 3,41 m² Glas frei.
+# im Modell). Er hängt ab der Glasoberkante (2,90 m) bis 0,95 m über dem Boden:
+# 4,544 × (2,90 − 0,95) = 8,86 m², vollständig vor Glas. Unter ihm bleiben 4,544 × 0,75 = 3,41 m²
+# Glas frei, darüber liegt der Sturz (Putz).
 # Für den Filz liegen keine Messwerte vor; Ersatzwerte "vorhang_schwer". Hinter dem Vorhang
 # bleibt das Glas als Tieftonabsorber wirksam: je Band gilt der größere der beiden Werte
 # (Schreibweise "a|b" = Maximum aus Material a und b).
-VORHANG = [("FASSADE_GLAS", 8.86, "vorhang_schwer|fenster_glas"),
-           ("WAND", 1.36, "vorhang_schwer|putz")]
-M3 = [("DECKE", 35.0, "akustikdecke"), ("WAND_BUEHNE", 8.25, "absorber_5cm"),
-      ("WAND", 3.75, "absorber_5cm")]
+VORHANG = [("FASSADE_GLAS", 8.86, "vorhang_schwer|fenster_glas")]
+M3 = [("DECKE", 35.0, "akustikdecke"), ("WAND_BUEHNE", 7.93, "absorber_5cm"),
+      ("WAND", 4.07, "absorber_5cm")]           # 12 m² Wandabsorber: ganze Bühnenwand + Rest Wand
 
 # Maßnahmen: (Bezeichnung, [(Layer, Fläche m², neues Material)]). Die Fläche ersetzt einen Teil
 # des Layers; der Rest behält sein bisheriges Material.
 MASSNAHMEN = {
-    "G1": ("geplant: Filzvorhang vor dem größten Fensterfeld, 10,2 m²", VORHANG),
+    "G1": ("geplant: Filzvorhang vor dem größten Fensterfeld, 8,9 m²", VORHANG),
     "M1": ("Absorber 5 cm direkt auf der Decke, 35 m²", [("DECKE", 35.0, "absorber_5cm")]),
     "M2": ("Abgehängte Akustikdecke mit Hohlraum, 35 m²", [("DECKE", 35.0, "akustikdecke")]),
     "M3": ("M2 + Wandabsorber 5 cm, 12 m² (Bühnenwand und Wand)", M3),
@@ -78,6 +76,7 @@ def flaechen_material(areas, besetzt=False, massnahme=None):
     for layer, a, mat in (MASSNAHMEN[massnahme][1] if massnahme else []):
         rows.append((layer, mat, a))
         rest[layer] -= a
+        assert rest[layer] > -0.005, f"{massnahme}: mehr Fläche als im Layer {layer} vorhanden"
     for layer, a in rest.items():
         mat = "publikum_stehend" if besetzt and layer == "BODEN" else ZUORDNUNG[layer]
         if a > 1e-6:

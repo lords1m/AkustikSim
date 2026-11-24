@@ -52,6 +52,7 @@ NAME = "paerchen_gastraum"
 GRID = 0.002          # Koordinatenraster [m]
 FASSADE_VERSATZ = 0.0045  # s. build(): Bodenkante an der Fassade begradigen [m]
 TRESEN_HOEHE = 1.11   # Korpus wird bis Unterkante Tresenplatte geschlossen
+PODEST_HOEHE = 0.40    # Bühnenpodest laut Bauherr (DWG: 0,32 m); Vorstufe und Bank darauf anteilig
 GLAS_OBERKANTE = 2.90  # Glasfront 2,70 m hoch ab Fensterbank (0,20 m), darüber Sturz (Angabe Bauherr)
 
 # --- Zuordnung der Volumenkörper (Handle) zu Akustik-Layern ---------------------------
@@ -210,7 +211,15 @@ def collect_items(dwg: str):
             tops[round(z, 3)].append(p.buffer(0.001))
     items += [(unary_union(ps).buffer(-0.001), z, "BANK") for z, ps in tops.items()]
 
-    return items, plates, floor
+    # Podest auf PODEST_HOEHE anheben: Stufen im Verhältnis, Aufbauten darauf um die Differenz
+    z_dwg = max(z for _, z, l in items if l == "PODEST_BUEHNE")
+    podest = unary_union([p for p, _, l in items if l == "PODEST_BUEHNE"]).buffer(0.01)
+    lifted = []
+    for p, z, l in items:
+        if l in ("PODEST_BUEHNE", "BANK") and p.representative_point().within(podest):
+            z = z * PODEST_HOEHE / z_dwg if z <= z_dwg + 1e-3 else z + PODEST_HOEHE - z_dwg
+        lifted.append((p, z, l))
+    return lifted, plates, floor
 
 
 # ======================================================================================
