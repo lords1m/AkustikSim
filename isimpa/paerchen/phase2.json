@@ -1,0 +1,100 @@
+{
+ "log": [
+  "leere Gruppe ABLAGE8 (2983) geloescht: True",
+  "leere Gruppe ABLAGE8 (3034) geloescht: True",
+  "leere Gruppe BANK3 (2968) geloescht: True",
+  "leere Gruppe BANK3 (3019) geloescht: True",
+  "leere Gruppe BODEN0 (2959) geloescht: True",
+  "leere Gruppe BODEN0 (3010) geloescht: True",
+  "leere Gruppe DECKE9 (2986) geloescht: True",
+  "leere Gruppe DECKE9 (3037) geloescht: True",
+  "leere Gruppe FASSADE_GL13 (2998) geloescht: True",
+  "leere Gruppe FASSADE_GL13 (3049) geloescht: True",
+  "leere Gruppe FENSTERBAN1 (2962) geloescht: True",
+  "leere Gruppe FENSTERBAN1 (3013) geloescht: True",
+  "leere Gruppe HOCHBANK2 (2965) geloescht: True",
+  "leere Gruppe HOCHBANK2 (3016) geloescht: True",
+  "leere Gruppe LAMELLEN11 (2992) geloescht: True",
+  "leere Gruppe LAMELLEN11 (3043) geloescht: True",
+  "leere Gruppe OEFFNUNG12 (2995) geloescht: True",
+  "leere Gruppe OEFFNUNG12 (3046) geloescht: True",
+  "leere Gruppe PODEST_BUE4 (2971) geloescht: True",
+  "leere Gruppe PODEST_BUE4 (3022) geloescht: True",
+  "leere Gruppe REGAL16 (3007) geloescht: True",
+  "leere Gruppe REGAL16 (3058) geloescht: True",
+  "leere Gruppe RUECKBUFFE5 (2974) geloescht: True",
+  "leere Gruppe RUECKBUFFE5 (3025) geloescht: True",
+  "leere Gruppe TRESEN_KOR7 (2980) geloescht: True",
+  "leere Gruppe TRESEN_KOR7 (3031) geloescht: True",
+  "leere Gruppe TRESEN_PLA6 (2977) geloescht: True",
+  "leere Gruppe TRESEN_PLA6 (3028) geloescht: True",
+  "leere Gruppe WAND10 (2989) geloescht: True",
+  "leere Gruppe WAND10 (3040) geloescht: True",
+  "leere Gruppe WAND_BUEHN15 (3004) geloescht: True",
+  "leere Gruppe WAND_BUEHN15 (3055) geloescht: True",
+  "leere Gruppe WINDFANG14 (3001) geloescht: True",
+  "leere Gruppe WINDFANG14 (3052) geloescht: True",
+  "0 Gruppen mit Material",
+  "Quelle: {'id': 3061, 'label': 'Source 1', 'pos': [9.739999771118164, 3.240000009536743, 1.7000000476837158]}",
+  "Empfaenger: [('bar_hocker', 'Receiver 1'), ('bank_links', 'Receiver 2'), ('fluegel_hinten', 'Receiver 3'), ('raummitte_fenster', 'Receiver 4')]",
+  "SPPS: {'nbparticules': 50000, 'duree_simulation': 3.0, 'pasdetemps': 0.009999999776482582}",
+  "Projekt gespeichert"
+ ],
+ "gruppen": [],
+ "quelle": {
+  "id": 3061,
+  "label": "Source 1",
+  "pos": [
+   9.739999771118164,
+   3.240000009536743,
+   1.7000000476837158
+  ]
+ },
+ "empfaenger": [
+  {
+   "name": "bar_hocker",
+   "id": 3219,
+   "label": "Receiver 1",
+   "pos": [
+    4.739999771118164,
+    3.0899999141693115,
+    1.2000000476837158
+   ]
+  },
+  {
+   "name": "bank_links",
+   "id": 3378,
+   "label": "Receiver 2",
+   "pos": [
+    2.109999895095825,
+    2.140000104904175,
+    1.2000000476837158
+   ]
+  },
+  {
+   "name": "fluegel_hinten",
+   "id": 3537,
+   "label": "Receiver 3",
+   "pos": [
+    2.7100000381469727,
+    7.150000095367432,
+    1.600000023841858
+   ]
+  },
+  {
+   "name": "raummitte_fenster",
+   "id": 3696,
+   "label": "Receiver 4",
+   "pos": [
+    6.889999866485596,
+    1.190000057220459,
+    1.600000023841858
+   ]
+  }
+ ],
+ "spps": {
+  "nbparticules": 50000,
+  "duree_simulation": 3.0,
+  "pasdetemps": 0.009999999776482582
+ }
+}

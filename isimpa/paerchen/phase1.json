@@ -1,0 +1,8182 @@
+{
+ "log": [
+  "neues Projekt",
+  "importscene -> True",
+  "34 Flaechengruppen",
+  "Materialtypen: ELEMENT_TYPE_MATERIAU_APP=12, ELEMENT_TYPE_MATERIAU_USER=0, ELEMENT_TYPE_ROW_MATERIAU=324, ELEMENT_TYPE_SCENE_BDD_MATERIAUX=1, ELEMENT_TYPE_SCENE_BDD_MATERIAUX_APP=1, ELEMENT_TYPE_SCENE_BDD_MATERIAUX_APP_GROUP=2, ELEMENT_TYPE_SCENE_BDD_MATERIAUX_APP_MATERIAU=12, ELEMENT_TYPE_SCENE_BDD_MATERIAUX_MATERIAU_RENDER=12, ELEMENT_TYPE_SCENE_BDD_MATERIAUX_PROPMATERIAU=12, ELEMENT_TYPE_SCENE_BDD_MATERIAUX_USER=1, ELEMENT_TYPE_SCENE_BDD_MATERIAUX_USER_GROUP=0, ELEMENT_TYPE_SCENE_BDD_MATERIAUX_USER_MATERIAU=0",
+  "Projekt gespeichert"
+ ],
+ "element_type": {
+  "ELEMENT_TYPE_BOOL": 26,
+  "ELEMENT_TYPE_BOOL_BFREQ": 69,
+  "ELEMENT_TYPE_COLOR": 21,
+  "ELEMENT_TYPE_CORE_CORE": 91,
+  "ELEMENT_TYPE_CORE_CORE_BFREQSELECTION": 68,
+  "ELEMENT_TYPE_CORE_CORE_CONFIG": 59,
+  "ELEMENT_TYPE_CORE_CORE_CONFMAILLAGE": 60,
+  "ELEMENT_TYPE_CORE_ROOT": 0,
+  "ELEMENT_TYPE_CORE_SPPS": 58,
+  "ELEMENT_TYPE_CORE_SPPS_OCTREE": 83,
+  "ELEMENT_TYPE_CORE_TC": 76,
+  "ELEMENT_TYPE_CORE_TLM": 80,
+  "ELEMENT_TYPE_DIRECTIVITIES_APP": 107,
+  "ELEMENT_TYPE_DIRECTIVITIES_USER": 108,
+  "ELEMENT_TYPE_DRAWABLE": 67,
+  "ELEMENT_TYPE_ELEMENT": 90,
+  "ELEMENT_TYPE_FILE": 109,
+  "ELEMENT_TYPE_FLOAT": 25,
+  "ELEMENT_TYPE_FONT": 79,
+  "ELEMENT_TYPE_GAMMEABSORPTION": 57,
+  "ELEMENT_TYPE_GAMMEFREQ_APP": 45,
+  "ELEMENT_TYPE_GAMMEFREQ_USER": 46,
+  "ELEMENT_TYPE_INTEGER": 24,
+  "ELEMENT_TYPE_LIST": 23,
+  "ELEMENT_TYPE_MATERIAU_APP": 43,
+  "ELEMENT_TYPE_MATERIAU_USER": 44,
+  "ELEMENT_TYPE_POSITION": 22,
+  "ELEMENT_TYPE_PROPERTY_FREQ": 49,
+  "ELEMENT_TYPE_PYTHON_EXTENSION": 89,
+  "ELEMENT_TYPE_REPORT_FILE": 92,
+  "ELEMENT_TYPE_REPORT_FOLDER": 70,
+  "ELEMENT_TYPE_REPORT_GABE": 73,
+  "ELEMENT_TYPE_REPORT_GABE_GAP": 81,
+  "ELEMENT_TYPE_REPORT_GABE_RECP": 74,
+  "ELEMENT_TYPE_REPORT_GABE_RECPS": 110,
+  "ELEMENT_TYPE_REPORT_PARTVISUALISATION": 71,
+  "ELEMENT_TYPE_REPORT_RECEPTEURSSVISUALISATION": 72,
+  "ELEMENT_TYPE_REPORT_RECEPTEURSSVISUALISATION_EDT": 96,
+  "ELEMENT_TYPE_REPORT_RECEPTEURSSVISUALISATION_GAIN": 94,
+  "ELEMENT_TYPE_REPORT_RECEPTEURSSVISUALISATION_STANDART": 93,
+  "ELEMENT_TYPE_REPORT_RECEPTEURSSVISUALISATION_TR": 95,
+  "ELEMENT_TYPE_REPORT_RPI": 84,
+  "ELEMENT_TYPE_REPORT_UNKNOWN": 82,
+  "ELEMENT_TYPE_RESULT_ROOT": 1,
+  "ELEMENT_TYPE_ROW": 50,
+  "ELEMENT_TYPE_ROW_BFREQ": 51,
+  "ELEMENT_TYPE_ROW_EXTBFREQ": 103,
+  "ELEMENT_TYPE_ROW_MATERIAU": 52,
+  "ELEMENT_TYPE_SCENE_BDD": 30,
+  "ELEMENT_TYPE_SCENE_BDD_CATMATERIAL": 42,
+  "ELEMENT_TYPE_SCENE_BDD_DIRECTIVITIES": 104,
+  "ELEMENT_TYPE_SCENE_BDD_DIRECTIVITIES_APP": 105,
+  "ELEMENT_TYPE_SCENE_BDD_DIRECTIVITIES_USER": 106,
+  "ELEMENT_TYPE_SCENE_BDD_MATERIAUX": 34,
+  "ELEMENT_TYPE_SCENE_BDD_MATERIAUX_APP": 35,
+  "ELEMENT_TYPE_SCENE_BDD_MATERIAUX_APP_GROUP": 36,
+  "ELEMENT_TYPE_SCENE_BDD_MATERIAUX_APP_MATERIAU": 37,
+  "ELEMENT_TYPE_SCENE_BDD_MATERIAUX_MATERIAU_RENDER": 78,
+  "ELEMENT_TYPE_SCENE_BDD_MATERIAUX_PROPMATERIAU": 41,
+  "ELEMENT_TYPE_SCENE_BDD_MATERIAUX_USER": 38,
+  "ELEMENT_TYPE_SCENE_BDD_MATERIAUX_USER_GROUP": 39,
+  "ELEMENT_TYPE_SCENE_BDD_MATERIAUX_USER_MATERIAU": 40,
+  "ELEMENT_TYPE_SCENE_BDD_SPECTRUMS": 31,
+  "ELEMENT_TYPE_SCENE_BDD_SPECTRUMS_APP": 33,
+  "ELEMENT_TYPE_SCENE_BDD_SPECTRUMS_USER": 32,
+  "ELEMENT_TYPE_SCENE_DONNEES": 64,
+  "ELEMENT_TYPE_SCENE_ENCOMBREMENTS": 53,
+  "ELEMENT_TYPE_SCENE_ENCOMBREMENTS_ENCOMBREMENT": 54,
+  "ELEMENT_TYPE_SCENE_ENCOMBREMENTS_ENCOMBREMENT_CUBOIDE": 56,
+  "ELEMENT_TYPE_SCENE_ENCOMBREMENTS_ENCOMBREMENT_PROPRIETES": 55,
+  "ELEMENT_TYPE_SCENE_ENCOMBREMENTS_ENCOMBREMENT_RENDU": 65,
+  "ELEMENT_TYPE_SCENE_GROUPESURFACES": 4,
+  "ELEMENT_TYPE_SCENE_GROUPESURFACES_GROUPE": 5,
+  "ELEMENT_TYPE_SCENE_GROUPESURFACES_GROUPE_VERTEX": 6,
+  "ELEMENT_TYPE_SCENE_PROJET": 61,
+  "ELEMENT_TYPE_SCENE_PROJET_CONFIGURATION": 3,
+  "ELEMENT_TYPE_SCENE_PROJET_ENVIRONNEMENTCONF": 66,
+  "ELEMENT_TYPE_SCENE_PROJET_INFORMATION": 77,
+  "ELEMENT_TYPE_SCENE_PROJET_RENDU": 27,
+  "ELEMENT_TYPE_SCENE_PROJET_RENDU_MODEL": 29,
+  "ELEMENT_TYPE_SCENE_PROJET_RENDU_ORIGINE": 28,
+  "ELEMENT_TYPE_SCENE_PROJET_RENDU_PARTICULES": 63,
+  "ELEMENT_TYPE_SCENE_PROJET_USERCONFIGURATION": 62,
+  "ELEMENT_TYPE_SCENE_RECEPTEURSP": 7,
+  "ELEMENT_TYPE_SCENE_RECEPTEURSP_RECEPTEUR": 8,
+  "ELEMENT_TYPE_SCENE_RECEPTEURSP_RECEPTEUR_PROPRIETES": 9,
+  "ELEMENT_TYPE_SCENE_RECEPTEURSP_RECEPTEUR_RENDU": 10,
+  "ELEMENT_TYPE_SCENE_RECEPTEURSS": 11,
+  "ELEMENT_TYPE_SCENE_RECEPTEURSS_RECEPTEUR": 12,
+  "ELEMENT_TYPE_SCENE_RECEPTEURSS_RECEPTEURCOUPE": 97,
+  "ELEMENT_TYPE_SCENE_RECEPTEURSS_RECEPTEURCOUPE_PROPRIETES": 98,
+  "ELEMENT_TYPE_SCENE_RECEPTEURSS_RECEPTEURCOUPE_RENDU": 99,
+  "ELEMENT_TYPE_SCENE_RECEPTEURSS_RECEPTEUR_PROPRIETES": 13,
+  "ELEMENT_TYPE_SCENE_RECEPTEURSS_RECEPTEUR_RENDU": 14,
+  "ELEMENT_TYPE_SCENE_ROOT": 2,
+  "ELEMENT_TYPE_SCENE_SOURCES": 15,
+  "ELEMENT_TYPE_SCENE_SOURCES_SOURCE": 16,
+  "ELEMENT_TYPE_SCENE_SOURCES_SOURCE_PROPRIETES": 17,
+  "ELEMENT_TYPE_SCENE_SOURCES_SOURCE_PUISSANCE": 18,
+  "ELEMENT_TYPE_SCENE_SOURCES_SOURCE_RENDU": 19,
+  "ELEMENT_TYPE_SCENE_VOLUMES": 85,
+  "ELEMENT_TYPE_SCENE_VOLUMES_VOLUME": 86,
+  "ELEMENT_TYPE_SCENE_VOLUMES_VOLUME_PROPRIETES": 88,
+  "ELEMENT_TYPE_SCENE_VOLUMES_VOLUME_RENDU": 87,
+  "ELEMENT_TYPE_TEXT": 20,
+  "ELEMENT_TYPE_TREE_LIST": 75,
+  "ELEMENT_TYPE_USER_PREFERENCE_ITEM": 101,
+  "ELEMENT_TYPE_USER_PREFERENCE_ITEM_ISOTEMPLATE": 102,
+  "ELEMENT_TYPE_USER_PREFERENCE_NODE": 100
+ },
+ "idevent": {
+  "IDEVENT_BFREQ_PRESELECTION_ALL": 50,
+  "IDEVENT_BFREQ_PRESELECTION_BAND": 37,
+  "IDEVENT_BFREQ_PRESELECTION_BUILDING_BAND": 39,
+  "IDEVENT_BFREQ_PRESELECTION_BUILDING_THIRD_BAND": 38,
+  "IDEVENT_BFREQ_PRESELECTION_NONE": 35,
+  "IDEVENT_BFREQ_PRESELECTION_THIRD_BAND": 36,
+  "IDEVENT_BUILD_VOLUMES_FROM_TRIMESH": 45,
+  "IDEVENT_COLLER": 3,
+  "IDEVENT_CONVERT_VOL_TO_FITTING": 48,
+  "IDEVENT_COPIER": 2,
+  "IDEVENT_DELETE_ELEMENT": 0,
+  "IDEVENT_DELETE_FOLDER": 21,
+  "IDEVENT_EMPTY_POINTER_VERTEX_GROUP": 26,
+  "IDEVENT_GETPROPERTIES": 5,
+  "IDEVENT_IMPORT_MATERIAL": 17,
+  "IDEVENT_INVERT_FACE_ORIENTATION": 25,
+  "IDEVENT_LAST_FIXED": 53,
+  "IDEVENT_LOAD_PARTICLE_SIMULATION": 18,
+  "IDEVENT_LOAD_PARTICLE_SIMULATION_PATH": 19,
+  "IDEVENT_LOAD_RECEPTEURSP_SIMULATION": 44,
+  "IDEVENT_LOAD_RECEPTEURSS_SIMULATION_BY_TIMESTEP": 22,
+  "IDEVENT_LOAD_RECEPTEURSS_SIMULATION_BY_TIMESTEP_SUM": 23,
+  "IDEVENT_LOAD_RECEPTEURSS_SIMULATION_SUM": 24,
+  "IDEVENT_NEW_ENCOMBREMENT": 12,
+  "IDEVENT_NEW_ENCOMBREMENT_CUBOIDE": 13,
+  "IDEVENT_NEW_MATERIAL_GROUP": 15,
+  "IDEVENT_NEW_RECEPTEURP_GROUP": 41,
+  "IDEVENT_NEW_RECEPTEUR_P": 7,
+  "IDEVENT_NEW_RECEPTEUR_S": 10,
+  "IDEVENT_NEW_RECEPTEUR_S_COUPE": 49,
+  "IDEVENT_NEW_SOURCE": 9,
+  "IDEVENT_NEW_SOURCE_GROUP": 42,
+  "IDEVENT_NEW_SURFACE_GROUP": 4,
+  "IDEVENT_NEW_SURFACE_GROUP_FROM_SELECTION": 43,
+  "IDEVENT_NEW_USERDIRECTIV": 51,
+  "IDEVENT_NEW_USERFREQ": 11,
+  "IDEVENT_NEW_USERMAT": 14,
+  "IDEVENT_NEW_VOLUME": 46,
+  "IDEVENT_OPEN_FOLDER": 47,
+  "IDEVENT_RECEPTEURS_COMPUTE_CLARITY": 30,
+  "IDEVENT_RECEPTEURS_COMPUTE_DEFINITION": 31,
+  "IDEVENT_RECEPTEURS_COMPUTE_EDT": 29,
+  "IDEVENT_RECEPTEURS_COMPUTE_ST": 33,
+  "IDEVENT_RECEPTEURS_COMPUTE_STI": 52,
+  "IDEVENT_RECEPTEURS_COMPUTE_TR": 28,
+  "IDEVENT_RECEPTEURS_COMPUTE_TS": 32,
+  "IDEVENT_RECP_COMPUTE_ACOUSTIC_PARAMETERS": 27,
+  "IDEVENT_RECP_COMPUTE_ADVANCED_ACOUSTIC_PARAMETERS": 40,
+  "IDEVENT_RELOAD_FOLDER": 20,
+  "IDEVENT_RENAME_ELEMENT": 1,
+  "IDEVENT_REPORT_PARTICULES_MAKE_GABE": 34,
+  "IDEVENT_RUN_CALCULATION": 16,
+  "IDEVENT_SELECT_POSITION": 8,
+  "IDEVENT_SELECT_TREE_ITEM": 6
+ },
+ "element_api": {
+  "appendfilsbytype": "\nappendfilsbytype( (element)arg1, (element_type)element_type [, (str)element_label]) -> int :\n    This function allows the addition of a child from its type. This function only works with compatible elements (having a parent / child link)\n     @ return The index of the element added or -1 if no element added.\n\n    C++ signature :\n        int appendfilsbytype(class uictrl::element {lvalue},enum Ele",
+  "appendpropertybool": "\nappendpropertybool( (element)arg1, (str)propertyname, (str)propertylabel, (bool)propertydefaultvalue [, (bool)exporttocore]) -> int :\n    Adds a data field to the element.\n\n    C++ signature :\n        int appendpropertybool(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >,class std::basic_string<wchar_t,struct std::cha",
+  "appendpropertycolor": "\nappendpropertycolor( (element)arg1, (str)propertyname, (str)propertylabel [, (int)defaultred [, (int)defaultgreen [, (int)defaultblue]]]) -> int :\n    Adds a data field to the element.\n\n    C++ signature :\n        int appendpropertycolor(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >,class std::basic_string<wchar_t,s",
+  "appendpropertydecimal": "\nappendpropertydecimal( (element)arg1, (str)propertyname, (str)propertylabel [, (float)propertydefaultvalue [, (bool)readonly [, (int)precision [, (bool)ismaxvalue [, (bool)isminvalue [, (float)maxvalue [, (float)minvalue [, (bool)exporttocore]]]]]]]]) -> int :\n    Adds a data field to the element.\n\n    C++ signature :\n        int appendpropertydecimal(class uictrl::element {lvalue},class std::bas",
+  "appendpropertyentier": "\nappendpropertyentier( (element)arg1, (str)propertyname, (str)propertylabel [, (int)propertydefaultvalue [, (bool)exporttocore [, (bool)ismaxvalue [, (bool)isminvalue [, (int)maxvalue [, (int)minvalue]]]]]]) -> int :\n    Adds a data field to the element.\n\n    C++ signature :\n        int appendpropertyentier(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wcha",
+  "appendpropertyfont": "\nappendpropertyfont( (element)arg1, (str)propertyname, (str)propertylabel [, (str)propertydefaultvalue]) -> int :\n    Adds a data field to the element.\n\n    C++ signature :\n        int appendpropertyfont(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >,class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,cla",
+  "appendpropertylist": "\nappendpropertylist( (element)arg1, (str)propertyName, (str)propertyLabel, (list)values, (int)defaultValue [, (bool)asTitle [, (int)hSize [, (bool)exportToCore]]]) -> int :\n    Adds a data field to the element.\n\n    C++ signature :\n        int appendpropertylist(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >,class std",
+  "appendpropertyposition": "\nappendpropertyposition( (element)arg1, (str)propertyname, (str)propertylabel, (list)propertydefaultvalue [, (bool)exporttocore]) -> int :\n    Adds a data field to the element.\n\n    C++ signature :\n        int appendpropertyposition(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >,class std::basic_string<wchar_t,struct ",
+  "appendpropertytext": "\nappendpropertytext( (element)arg1, (str)propertyname, (str)propertylabel, (str)propertydefaultvalue [, (bool)readonly [, (bool)exporttocore]]) -> int :\n    Adds a text field in the element.\n\n    C++ signature :\n        int appendpropertytext(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >,class std::basic_string<wchar",
+  "appenduserelement": "\nappenduserelement( (element)arg1, (element_type)arg2, (str)modulename, (str)classname) -> object :\n    Adds an element to the project from a source external to the program\n     This external class must inherit from uictrl::element and be in the folder UserScript / @return The instance of the python class\n\n    C++ signature :\n        class boost::python::api::object appenduserelement(class uictrl:",
+  "childs": "\nchilds( (element)arg1) -> list :\n    Returns the indices of the elements contained in the object.\n    Each element is defined by three values:\n     - the first is the index of the element allowing to create the object\n     - the second is its type\n     - the third sound labeled\n     \n    The index is unique for all elements of the project, however it is constant that on the execution instance of ",
+  "deleteallelementbytype": "\ndeleteallelementbytype( (element)arg1, (element_type)elementType) -> None :\n    Removes all children from this element at this level with this type of element.\n\n    C++ signature :\n        void deleteallelementbytype(class uictrl::element {lvalue},enum Element::ELEMENT_TYPE)",
+  "deleteallelementbytyper": "\ndeleteallelementbytyper( (element)arg1, (element_type)elementType) -> None :\n    Deletes recursively all descendants with this data type\n\n    C++ signature :\n        void deleteallelementbytyper(class uictrl::element {lvalue},enum Element::ELEMENT_TYPE)",
+  "deleteelementbyxmlid": "\ndeleteelementbyxmlid( (element)arg1, (int)xmlIdElement [, (bool)setModification]) -> bool :\n    Find and delete the son with this id. This is not a recursively search\n\n    C++ signature :\n        bool deleteelementbyxmlid(class uictrl::element {lvalue},int [,bool])",
+  "getallelementbytype": "\ngetallelementbytype( (element)arg1, (element_type)elementtype) -> list :\n    Returns all the elements having as type that passed in parameter.\n\n    C++ signature :\n        class boost::python::list getallelementbytype(class uictrl::element {lvalue},enum Element::ELEMENT_TYPE)",
+  "getboolconfig": "\ngetboolconfig( (element)arg1, (str)propertyname) -> bool :\n    Returns the value of a data field\n\n    C++ signature :\n        bool getboolconfig(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >)",
+  "getcolorconfig": "\ngetcolorconfig( (element)arg1, (str)propertyname) -> list :\n    Returns the value of a data field\n\n    C++ signature :\n        class boost::python::list getcolorconfig(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >)",
+  "getdecimalconfig": "\ngetdecimalconfig( (element)arg1, (str)propertyname) -> float :\n    Returns the value of a data field\n\n    C++ signature :\n        float getdecimalconfig(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >)",
+  "getelementbylibelle": "\ngetelementbylibelle( (element)arg1, (str)elementlabel) -> int :\n    Returns the first element encountered with this label.For the property elements this will be the name and not the label.\n\n    C++ signature :\n        int getelementbylibelle(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >)",
+  "getelementbytype": "\ngetelementbytype( (element)arg1, (element_type)elementtype) -> int :\n    Returns the first element encountered of this type in child elements and recursively\n\n    C++ signature :\n        int getelementbytype(class uictrl::element {lvalue},enum Element::ELEMENT_TYPE)",
+  "getentierconfig": "\ngetentierconfig( (element)arg1, (str)propertyname) -> int :\n    Returns the value of a data field\n\n    C++ signature :\n        int getentierconfig(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >)",
+  "getid": "\ngetid( (element)arg1) -> int :\n    Return the element id.\n\n    C++ signature :\n        int getid(class uictrl::element {lvalue})",
+  "getinfos": "\ngetinfos( (element)arg1) -> dict :\n    Returns the information of this element such as its label, type, etc..\n\n    C++ signature :\n        class boost::python::dict getinfos(class uictrl::element {lvalue})",
+  "getlistconfig": "\ngetlistconfig( (element)arg1, (str)propertyname) -> int :\n    Returns the value of a data field\n\n    C++ signature :\n        int getlistconfig(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >)",
+  "getmenu": "\ngetmenu( (element)arg1) -> list :\n    Returns the possible actions to perform on the element.\n\n    C++ signature :\n        class boost::python::list getmenu(class uictrl::element {lvalue})",
+  "getpositionconfig": "\ngetpositionconfig( (element)arg1, (str)propertyname) -> list :\n    Returns the value of a data field\n\n    C++ signature :\n        class boost::python::list getpositionconfig(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >)",
+  "getstringconfig": "\ngetstringconfig( (element)arg1, (str)propertyname) -> str :\n    Returns the value of a data field\n\n    C++ signature :\n        class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> > getstringconfig(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >)",
+  "hasproperty": "\nhasproperty( (element)arg1, (str)arg2) -> bool :\n    Returns true if this element has a property with this name\n\n    C++ signature :\n        bool hasproperty(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >)",
+  "hide": "\nhide( (element)arg1 [, (bool)visible=False]) -> None :\n    Hide an element\n\n    C++ signature :\n        void hide(class uictrl::element {lvalue} [,bool])",
+  "modified": "\nmodified( (element)arg1, (int)arg2) -> None :\n    Mark the item as updated and will be saved in the xml file.\n\n    C++ signature :\n        void modified(class uictrl::element {lvalue},int)",
+  "register_appendchild_manager": "\nregister_appendchild_manager( (element)arg1, (object)arg2) -> None :\n    Link a python function to the event of element append a new element child.You can add multiple links. Links are alive until project close.\n\n    C++ signature :\n        void register_appendchild_manager(class uictrl::element {lvalue},class boost::python::api::object {lvalue})",
+  "register_update_manager": "\nregister_update_manager( (element)arg1, (object)class) -> None :\n    english\n     Link a python function to the event of element update.You can add multiple links. Links are alive until project close.\n     param func Python class with a function called OnUpdate with one parameter, the updated element index, may be this element or a child.\n\n    C++ signature :\n        void register_update_manager(",
+  "setreadonlyallconfig": "\nsetreadonlyallconfig( (element)arg1 [, (bool)readOnly [, (int)col]]) -> None :\n    Enables / Disables the ability to change all the fields to the user for a given column.\n\n    C++ signature :\n        void setreadonlyallconfig(class uictrl::element {lvalue} [,bool [,int]])",
+  "setreadonlyconfig": "\nsetreadonlyconfig( (element)arg1, (str)name [, (bool)readOnly [, (int)col]]) -> None :\n    Enable or Disable the user access to this data.\n\n    C++ signature :\n        void setreadonlyconfig(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> > [,bool [,int]])",
+  "updateboolconfig": "\nupdateboolconfig( (element)arg1, (str)propertyname, (bool)propertynewvalue) -> bool :\n    Update a data field\n\n    C++ signature :\n        bool updateboolconfig(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >,bool)",
+  "updatedecimalconfig": "\nupdatedecimalconfig( (element)arg1, (str)propertyname, (float)propertynewvalue) -> bool :\n    Update a data field\n\n    C++ signature :\n        bool updatedecimalconfig(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >,float)",
+  "updateentierconfig": "\nupdateentierconfig( (element)arg1, (str)propertyname, (int)propertynewvalue) -> bool :\n    Update a data field\n\n    C++ signature :\n        bool updateentierconfig(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >,int)",
+  "updatelistconfig": "\nupdatelistconfig( (element)arg1, (str)propertyname, (int)propertynewindex) -> bool :\n    Update a data field\n\n    C++ signature :\n        bool updatelistconfig(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >,int)",
+  "updatepositionconfig": "\nupdatepositionconfig( (element)arg1, (str)propertyname, (list)propertynewvalue) -> bool :\n    Update a data field\n\n    C++ signature :\n        bool updatepositionconfig(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >,class boost::python::list)",
+  "updatestringconfig": "\nupdatestringconfig( (element)arg1, (str)propertyname, (str)propertynewvalue) -> bool :\n    Update a data field\n\n    C++ signature :\n        bool updatestringconfig(class uictrl::element {lvalue},class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >,class std::basic_string<wchar_t,struct std::char_traits<wchar_t>,class std::allocator<wchar_t> >)"
+ },
+ "groups": [
+  {
+   "id": 2983,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 2983,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "ABLAGE8",
+    "label_located": "ABLAGE8",
+    "name": "ABLAGE8",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 2984,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 2984,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 2983
+     },
+     "c": []
+    },
+    {
+     "id": 2985,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 2985,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 2983
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3034,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3034,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "ABLAGE8",
+    "label_located": "ABLAGE8",
+    "name": "ABLAGE8",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3035,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3035,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3034
+     },
+     "c": []
+    },
+    {
+     "id": 3036,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3036,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3034
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 2968,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 2968,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "BANK3",
+    "label_located": "BANK3",
+    "name": "BANK3",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 2969,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 2969,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 2968
+     },
+     "c": []
+    },
+    {
+     "id": 2970,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 2970,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 2968
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3019,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3019,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "BANK3",
+    "label_located": "BANK3",
+    "name": "BANK3",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3020,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3020,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3019
+     },
+     "c": []
+    },
+    {
+     "id": 3021,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3021,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3019
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 2959,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 2959,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "BODEN0",
+    "label_located": "BODEN0",
+    "name": "BODEN0",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 2960,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 2960,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 2959
+     },
+     "c": []
+    },
+    {
+     "id": 2961,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 2961,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 2959
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3010,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3010,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "BODEN0",
+    "label_located": "BODEN0",
+    "name": "BODEN0",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3011,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3011,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3010
+     },
+     "c": []
+    },
+    {
+     "id": 3012,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3012,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3010
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 2986,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 2986,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "DECKE9",
+    "label_located": "DECKE9",
+    "name": "DECKE9",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 2987,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 2987,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 2986
+     },
+     "c": []
+    },
+    {
+     "id": 2988,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 2988,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 2986
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3037,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3037,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "DECKE9",
+    "label_located": "DECKE9",
+    "name": "DECKE9",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3038,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3038,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3037
+     },
+     "c": []
+    },
+    {
+     "id": 3039,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3039,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3037
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 2998,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 2998,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "FASSADE_GL13",
+    "label_located": "FASSADE_GL13",
+    "name": "FASSADE_GL13",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 2999,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 2999,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 2998
+     },
+     "c": []
+    },
+    {
+     "id": 3000,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3000,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 2998
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3049,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3049,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "FASSADE_GL13",
+    "label_located": "FASSADE_GL13",
+    "name": "FASSADE_GL13",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3050,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3050,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3049
+     },
+     "c": []
+    },
+    {
+     "id": 3051,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3051,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3049
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 2962,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 2962,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "FENSTERBAN1",
+    "label_located": "FENSTERBAN1",
+    "name": "FENSTERBAN1",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 2963,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 2963,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 2962
+     },
+     "c": []
+    },
+    {
+     "id": 2964,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 2964,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 2962
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3013,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3013,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "FENSTERBAN1",
+    "label_located": "FENSTERBAN1",
+    "name": "FENSTERBAN1",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3014,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3014,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3013
+     },
+     "c": []
+    },
+    {
+     "id": 3015,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3015,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3013
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 2965,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 2965,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "HOCHBANK2",
+    "label_located": "HOCHBANK2",
+    "name": "HOCHBANK2",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 2966,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 2966,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 2965
+     },
+     "c": []
+    },
+    {
+     "id": 2967,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 2967,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 2965
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3016,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3016,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "HOCHBANK2",
+    "label_located": "HOCHBANK2",
+    "name": "HOCHBANK2",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3017,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3017,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3016
+     },
+     "c": []
+    },
+    {
+     "id": 3018,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3018,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3016
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 2992,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 2992,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "LAMELLEN11",
+    "label_located": "LAMELLEN11",
+    "name": "LAMELLEN11",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 2993,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 2993,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 2992
+     },
+     "c": []
+    },
+    {
+     "id": 2994,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 2994,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 2992
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3043,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3043,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "LAMELLEN11",
+    "label_located": "LAMELLEN11",
+    "name": "LAMELLEN11",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3044,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3044,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3043
+     },
+     "c": []
+    },
+    {
+     "id": 3045,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3045,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3043
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 2995,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 2995,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "OEFFNUNG12",
+    "label_located": "OEFFNUNG12",
+    "name": "OEFFNUNG12",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 2996,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 2996,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 2995
+     },
+     "c": []
+    },
+    {
+     "id": 2997,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 2997,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 2995
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3046,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3046,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "OEFFNUNG12",
+    "label_located": "OEFFNUNG12",
+    "name": "OEFFNUNG12",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3047,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3047,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3046
+     },
+     "c": []
+    },
+    {
+     "id": 3048,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3048,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3046
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 2971,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 2971,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "PODEST_BUE4",
+    "label_located": "PODEST_BUE4",
+    "name": "PODEST_BUE4",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 2972,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 2972,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 2971
+     },
+     "c": []
+    },
+    {
+     "id": 2973,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 2973,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 2971
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3022,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3022,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "PODEST_BUE4",
+    "label_located": "PODEST_BUE4",
+    "name": "PODEST_BUE4",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3023,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3023,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3022
+     },
+     "c": []
+    },
+    {
+     "id": 3024,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3024,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3022
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3007,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3007,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "REGAL16",
+    "label_located": "REGAL16",
+    "name": "REGAL16",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3008,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3008,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3007
+     },
+     "c": []
+    },
+    {
+     "id": 3009,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3009,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3007
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3058,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3058,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "REGAL16",
+    "label_located": "REGAL16",
+    "name": "REGAL16",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3059,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3059,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3058
+     },
+     "c": []
+    },
+    {
+     "id": 3060,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3060,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3058
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 2974,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 2974,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "RUECKBUFFE5",
+    "label_located": "RUECKBUFFE5",
+    "name": "RUECKBUFFE5",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 2975,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 2975,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 2974
+     },
+     "c": []
+    },
+    {
+     "id": 2976,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 2976,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 2974
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3025,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3025,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "RUECKBUFFE5",
+    "label_located": "RUECKBUFFE5",
+    "name": "RUECKBUFFE5",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3026,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3026,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3025
+     },
+     "c": []
+    },
+    {
+     "id": 3027,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3027,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3025
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 2980,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 2980,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "TRESEN_KOR7",
+    "label_located": "TRESEN_KOR7",
+    "name": "TRESEN_KOR7",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 2981,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 2981,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 2980
+     },
+     "c": []
+    },
+    {
+     "id": 2982,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 2982,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 2980
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3031,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3031,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "TRESEN_KOR7",
+    "label_located": "TRESEN_KOR7",
+    "name": "TRESEN_KOR7",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3032,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3032,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3031
+     },
+     "c": []
+    },
+    {
+     "id": 3033,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3033,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3031
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 2977,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 2977,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "TRESEN_PLA6",
+    "label_located": "TRESEN_PLA6",
+    "name": "TRESEN_PLA6",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 2978,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 2978,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 2977
+     },
+     "c": []
+    },
+    {
+     "id": 2979,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 2979,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 2977
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3028,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3028,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "TRESEN_PLA6",
+    "label_located": "TRESEN_PLA6",
+    "name": "TRESEN_PLA6",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3029,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3029,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3028
+     },
+     "c": []
+    },
+    {
+     "id": 3030,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3030,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3028
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 2989,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 2989,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "WAND10",
+    "label_located": "WAND10",
+    "name": "WAND10",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 2990,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 2990,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 2989
+     },
+     "c": []
+    },
+    {
+     "id": 2991,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 2991,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 2989
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3040,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3040,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "WAND10",
+    "label_located": "WAND10",
+    "name": "WAND10",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3041,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3041,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3040
+     },
+     "c": []
+    },
+    {
+     "id": 3042,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3042,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3040
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3004,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3004,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "WAND_BUEHN15",
+    "label_located": "WAND_BUEHN15",
+    "name": "WAND_BUEHN15",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3005,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3005,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3004
+     },
+     "c": []
+    },
+    {
+     "id": 3006,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3006,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3004
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3055,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3055,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "WAND_BUEHN15",
+    "label_located": "WAND_BUEHN15",
+    "name": "WAND_BUEHN15",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3056,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3056,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3055
+     },
+     "c": []
+    },
+    {
+     "id": 3057,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3057,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3055
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3001,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3001,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "WINDFANG14",
+    "label_located": "WINDFANG14",
+    "name": "WINDFANG14",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3002,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3002,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3001
+     },
+     "c": []
+    },
+    {
+     "id": 3003,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3003,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3001
+     },
+     "c": []
+    }
+   ]
+  },
+  {
+   "id": 3052,
+   "infos": {
+    "typeElement": 5,
+    "xmlIdElement": 3052,
+    "expanded": false,
+    "userDestroyable": true,
+    "label": "WINDFANG14",
+    "label_located": "WINDFANG14",
+    "name": "WINDFANG14",
+    "parentid": 31
+   },
+   "c": [
+    {
+     "id": 3053,
+     "infos": {
+      "typeElement": 25,
+      "xmlIdElement": 3053,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "aire",
+      "label_located": "aire",
+      "name": "aire",
+      "parentid": 3052
+     },
+     "c": []
+    },
+    {
+     "id": 3054,
+     "infos": {
+      "typeElement": 24,
+      "xmlIdElement": 3054,
+      "expanded": false,
+      "userDestroyable": false,
+      "label": "idmat",
+      "label_located": "idmat",
+      "name": "idmat",
+      "parentid": 3052
+     },
+     "c": []
+    }
+   ]
+  }
+ ],
+ "scene_tree": {
+  "id": 29,
+  "infos": {
+   "typeElement": 2,
+   "xmlIdElement": 29,
+   "expanded": false,
+   "userDestroyable": false,
+   "label": "Scène",
+   "label_located": "Scène",
+   "name": "Scène",
+   "parentid": -1
+  },
+  "c": [
+   {
+    "id": 30,
+    "infos": {
+     "typeElement": 64,
+     "xmlIdElement": 30,
+     "expanded": true,
+     "userDestroyable": false,
+     "label": "Data",
+     "label_located": "Data",
+     "name": "Data",
+     "parentid": 29
+    },
+    "c": [
+     {
+      "id": 35,
+      "infos": {
+       "typeElement": 53,
+       "xmlIdElement": 35,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "Fitting zone",
+       "label_located": "Fitting zone",
+       "name": "Fitting zone",
+       "parentid": 30
+      },
+      "c": []
+     },
+     {
+      "id": 32,
+      "infos": {
+       "typeElement": 7,
+       "xmlIdElement": 32,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "Punctual receivers",
+       "label_located": "Punctual receivers",
+       "name": "Punctual receivers",
+       "parentid": 30
+      },
+      "c": []
+     },
+     {
+      "id": 34,
+      "infos": {
+       "typeElement": 15,
+       "xmlIdElement": 34,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "Sound sources",
+       "label_located": "Sound sources",
+       "name": "Sound sources",
+       "parentid": 30
+      },
+      "c": []
+     },
+     {
+      "id": 33,
+      "infos": {
+       "typeElement": 11,
+       "xmlIdElement": 33,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "Surface receivers",
+       "label_located": "Surface receivers",
+       "name": "Surface receivers",
+       "parentid": 30
+      },
+      "c": []
+     },
+     {
+      "id": 31,
+      "infos": {
+       "typeElement": 4,
+       "xmlIdElement": 31,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "Surfaces",
+       "label_located": "Surfaces",
+       "name": "Surfaces",
+       "parentid": 30
+      },
+      "c": [
+       {
+        "id": 2983,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 2983,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "ABLAGE8",
+         "label_located": "ABLAGE8",
+         "name": "ABLAGE8",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3034,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3034,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "ABLAGE8",
+         "label_located": "ABLAGE8",
+         "name": "ABLAGE8",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 2968,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 2968,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "BANK3",
+         "label_located": "BANK3",
+         "name": "BANK3",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3019,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3019,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "BANK3",
+         "label_located": "BANK3",
+         "name": "BANK3",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 2959,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 2959,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "BODEN0",
+         "label_located": "BODEN0",
+         "name": "BODEN0",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3010,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3010,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "BODEN0",
+         "label_located": "BODEN0",
+         "name": "BODEN0",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 2986,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 2986,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "DECKE9",
+         "label_located": "DECKE9",
+         "name": "DECKE9",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3037,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3037,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "DECKE9",
+         "label_located": "DECKE9",
+         "name": "DECKE9",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 2998,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 2998,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "FASSADE_GL13",
+         "label_located": "FASSADE_GL13",
+         "name": "FASSADE_GL13",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3049,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3049,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "FASSADE_GL13",
+         "label_located": "FASSADE_GL13",
+         "name": "FASSADE_GL13",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 2962,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 2962,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "FENSTERBAN1",
+         "label_located": "FENSTERBAN1",
+         "name": "FENSTERBAN1",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3013,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3013,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "FENSTERBAN1",
+         "label_located": "FENSTERBAN1",
+         "name": "FENSTERBAN1",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 2965,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 2965,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "HOCHBANK2",
+         "label_located": "HOCHBANK2",
+         "name": "HOCHBANK2",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3016,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3016,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "HOCHBANK2",
+         "label_located": "HOCHBANK2",
+         "name": "HOCHBANK2",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 2992,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 2992,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "LAMELLEN11",
+         "label_located": "LAMELLEN11",
+         "name": "LAMELLEN11",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3043,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3043,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "LAMELLEN11",
+         "label_located": "LAMELLEN11",
+         "name": "LAMELLEN11",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 2995,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 2995,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "OEFFNUNG12",
+         "label_located": "OEFFNUNG12",
+         "name": "OEFFNUNG12",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3046,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3046,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "OEFFNUNG12",
+         "label_located": "OEFFNUNG12",
+         "name": "OEFFNUNG12",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 2971,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 2971,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "PODEST_BUE4",
+         "label_located": "PODEST_BUE4",
+         "name": "PODEST_BUE4",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3022,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3022,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "PODEST_BUE4",
+         "label_located": "PODEST_BUE4",
+         "name": "PODEST_BUE4",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3007,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3007,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "REGAL16",
+         "label_located": "REGAL16",
+         "name": "REGAL16",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3058,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3058,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "REGAL16",
+         "label_located": "REGAL16",
+         "name": "REGAL16",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 2974,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 2974,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "RUECKBUFFE5",
+         "label_located": "RUECKBUFFE5",
+         "name": "RUECKBUFFE5",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3025,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3025,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "RUECKBUFFE5",
+         "label_located": "RUECKBUFFE5",
+         "name": "RUECKBUFFE5",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 2980,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 2980,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "TRESEN_KOR7",
+         "label_located": "TRESEN_KOR7",
+         "name": "TRESEN_KOR7",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3031,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3031,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "TRESEN_KOR7",
+         "label_located": "TRESEN_KOR7",
+         "name": "TRESEN_KOR7",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 2977,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 2977,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "TRESEN_PLA6",
+         "label_located": "TRESEN_PLA6",
+         "name": "TRESEN_PLA6",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3028,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3028,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "TRESEN_PLA6",
+         "label_located": "TRESEN_PLA6",
+         "name": "TRESEN_PLA6",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 2989,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 2989,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "WAND10",
+         "label_located": "WAND10",
+         "name": "WAND10",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3040,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3040,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "WAND10",
+         "label_located": "WAND10",
+         "name": "WAND10",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3004,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3004,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "WAND_BUEHN15",
+         "label_located": "WAND_BUEHN15",
+         "name": "WAND_BUEHN15",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3055,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3055,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "WAND_BUEHN15",
+         "label_located": "WAND_BUEHN15",
+         "name": "WAND_BUEHN15",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3001,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3001,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "WINDFANG14",
+         "label_located": "WINDFANG14",
+         "name": "WINDFANG14",
+         "parentid": 31
+        },
+        "nchild": 2
+       },
+       {
+        "id": 3052,
+        "infos": {
+         "typeElement": 5,
+         "xmlIdElement": 3052,
+         "expanded": false,
+         "userDestroyable": true,
+         "label": "WINDFANG14",
+         "label_located": "WINDFANG14",
+         "name": "WINDFANG14",
+         "parentid": 31
+        },
+        "nchild": 2
+       }
+      ]
+     },
+     {
+      "id": 36,
+      "infos": {
+       "typeElement": 85,
+       "xmlIdElement": 36,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "Volumes",
+       "label_located": "Volumes",
+       "name": "Volumes",
+       "parentid": 30
+      },
+      "c": []
+     }
+    ]
+   },
+   {
+    "id": 37,
+    "infos": {
+     "typeElement": 61,
+     "xmlIdElement": 37,
+     "expanded": true,
+     "userDestroyable": false,
+     "label": "Project",
+     "label_located": "Project",
+     "name": "Project",
+     "parentid": 29
+    },
+    "c": [
+     {
+      "id": 2803,
+      "infos": {
+       "typeElement": 3,
+       "xmlIdElement": 2803,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "Configuration",
+       "label_located": "Configuration",
+       "name": "Configuration",
+       "parentid": 37
+      },
+      "c": [
+       {
+        "id": 2804,
+        "infos": {
+         "typeElement": 20,
+         "xmlIdElement": 2804,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "urlmodel",
+         "label_located": "urlmodel",
+         "name": "urlmodel",
+         "parentid": 2803
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2805,
+        "infos": {
+         "typeElement": 20,
+         "xmlIdElement": 2805,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "urlsave",
+         "label_located": "urlsave",
+         "name": "urlsave",
+         "parentid": 2803
+        },
+        "nchild": 0
+       }
+      ]
+     },
+     {
+      "id": 2819,
+      "infos": {
+       "typeElement": 62,
+       "xmlIdElement": 2819,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "Configuration",
+       "label_located": "Configuration",
+       "name": "Configuration",
+       "parentid": 37
+      },
+      "c": [
+       {
+        "id": 2822,
+        "infos": {
+         "typeElement": 20,
+         "xmlIdElement": 2822,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "projectuser",
+         "label_located": "projectuser",
+         "name": "projectuser",
+         "parentid": 2819
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2823,
+        "infos": {
+         "typeElement": 20,
+         "xmlIdElement": 2823,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "projectdate",
+         "label_located": "projectdate",
+         "name": "projectdate",
+         "parentid": 2819
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2821,
+        "infos": {
+         "typeElement": 20,
+         "xmlIdElement": 2821,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "projectdesc",
+         "label_located": "projectdesc",
+         "name": "projectdesc",
+         "parentid": 2819
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2820,
+        "infos": {
+         "typeElement": 20,
+         "xmlIdElement": 2820,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "projectname",
+         "label_located": "projectname",
+         "name": "projectname",
+         "parentid": 2819
+        },
+        "nchild": 0
+       }
+      ]
+     },
+     {
+      "id": 2806,
+      "infos": {
+       "typeElement": 27,
+       "xmlIdElement": 2806,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "Display",
+       "label_located": "Display",
+       "name": "Display",
+       "parentid": 37
+      },
+      "c": [
+       {
+        "id": 2807,
+        "infos": {
+         "typeElement": 28,
+         "xmlIdElement": 2807,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "XYZ axis",
+         "label_located": "XYZ axis",
+         "name": "XYZ axis",
+         "parentid": 2806
+        },
+        "nchild": 11
+       }
+      ]
+     },
+     {
+      "id": 2824,
+      "infos": {
+       "typeElement": 66,
+       "xmlIdElement": 2824,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "Environment",
+       "label_located": "Environment",
+       "name": "Environment",
+       "parentid": 37
+      },
+      "c": [
+       {
+        "id": 2834,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2834,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "absatmo",
+         "label_located": "absatmo",
+         "name": "absatmo",
+         "parentid": 2824
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2830,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2830,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "pression",
+         "label_located": "pression",
+         "name": "pression",
+         "parentid": 2824
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2826,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2826,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "alog",
+         "label_located": "alog",
+         "name": "alog",
+         "parentid": 2824
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2827,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2827,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "blin",
+         "label_located": "blin",
+         "name": "blin",
+         "parentid": 2824
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2831,
+        "infos": {
+         "typeElement": 23,
+         "xmlIdElement": 2831,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "lst_meteoeffect",
+         "label_located": "lst_meteoeffect",
+         "name": "lst_meteoeffect",
+         "parentid": 2824
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2829,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2829,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "humidite",
+         "label_located": "humidite",
+         "name": "humidite",
+         "parentid": 2824
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2825,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2825,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "z0",
+         "label_located": "z0",
+         "name": "z0",
+         "parentid": 2824
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2832,
+        "infos": {
+         "typeElement": 23,
+         "xmlIdElement": 2832,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "lst_soltype",
+         "label_located": "lst_soltype",
+         "name": "lst_soltype",
+         "parentid": 2824
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2833,
+        "infos": {
+         "typeElement": 26,
+         "xmlIdElement": 2833,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "disable_absatmo_computation",
+         "label_located": "disable_absatmo_computation",
+         "name": "disable_absatmo_computation",
+         "parentid": 2824
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2828,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2828,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "temperature",
+         "label_located": "temperature",
+         "name": "temperature",
+         "parentid": 2824
+        },
+        "nchild": 0
+       }
+      ]
+     },
+     {
+      "id": 2835,
+      "infos": {
+       "typeElement": 77,
+       "xmlIdElement": 2835,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "Information",
+       "label_located": "Information",
+       "name": "Information",
+       "parentid": 37
+      },
+      "c": [
+       {
+        "id": 2836,
+        "infos": {
+         "typeElement": 24,
+         "xmlIdElement": 2836,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "nbfacemodel",
+         "label_located": "nbfacemodel",
+         "name": "nbfacemodel",
+         "parentid": 2835
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2844,
+        "infos": {
+         "typeElement": 24,
+         "xmlIdElement": 2844,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "nbencombrementenable",
+         "label_located": "nbencombrementenable",
+         "name": "nbencombrementenable",
+         "parentid": 2835
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2845,
+        "infos": {
+         "typeElement": 24,
+         "xmlIdElement": 2845,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "nbsourcesenable",
+         "label_located": "nbsourcesenable",
+         "name": "nbsourcesenable",
+         "parentid": 2835
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2837,
+        "infos": {
+         "typeElement": 24,
+         "xmlIdElement": 2837,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "nbencombrement",
+         "label_located": "nbencombrement",
+         "name": "nbencombrement",
+         "parentid": 2835
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2838,
+        "infos": {
+         "typeElement": 24,
+         "xmlIdElement": 2838,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "nbrecepteurp",
+         "label_located": "nbrecepteurp",
+         "name": "nbrecepteurp",
+         "parentid": 2835
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2840,
+        "infos": {
+         "typeElement": 24,
+         "xmlIdElement": 2840,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "nbsources",
+         "label_located": "nbsources",
+         "name": "nbsources",
+         "parentid": 2835
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2841,
+        "infos": {
+         "typeElement": 24,
+         "xmlIdElement": 2841,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "nbsurfacegroup",
+         "label_located": "nbsurfacegroup",
+         "name": "nbsurfacegroup",
+         "parentid": 2835
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2839,
+        "infos": {
+         "typeElement": 24,
+         "xmlIdElement": 2839,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "nbrecepteurs",
+         "label_located": "nbrecepteurs",
+         "name": "nbrecepteurs",
+         "parentid": 2835
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2843,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2843,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "surfscene",
+         "label_located": "surfscene",
+         "name": "surfscene",
+         "parentid": 2835
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2842,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2842,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "volmodel",
+         "label_located": "volmodel",
+         "name": "volmodel",
+         "parentid": 2835
+        },
+        "nchild": 0
+       }
+      ]
+     },
+     {
+      "id": 38,
+      "infos": {
+       "typeElement": 30,
+       "xmlIdElement": 38,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "Project database",
+       "label_located": "Project database",
+       "name": "Project database",
+       "parentid": 37
+      },
+      "c": [
+       {
+        "id": 2791,
+        "infos": {
+         "typeElement": 104,
+         "xmlIdElement": 2791,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "Directivities",
+         "label_located": "Directivities",
+         "name": "Directivities",
+         "parentid": 38
+        },
+        "nchild": 2
+       },
+       {
+        "id": 722,
+        "infos": {
+         "typeElement": 34,
+         "xmlIdElement": 722,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "Materials",
+         "label_located": "Materials",
+         "name": "Materials",
+         "parentid": 38
+        },
+        "nchild": 2
+       },
+       {
+        "id": 39,
+        "infos": {
+         "typeElement": 31,
+         "xmlIdElement": 39,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "Spectrum",
+         "label_located": "Spectrum",
+         "name": "Spectrum",
+         "parentid": 38
+        },
+        "nchild": 2
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "core_tree": {
+  "id": 2846,
+  "infos": {
+   "typeElement": 0,
+   "xmlIdElement": 2846,
+   "expanded": true,
+   "userDestroyable": false,
+   "label": "Code de calcul",
+   "label_located": "Code de calcul",
+   "name": "Code de calcul",
+   "parentid": -1
+  },
+  "c": [
+   {
+    "id": 2910,
+    "infos": {
+     "typeElement": 76,
+     "xmlIdElement": 2910,
+     "expanded": true,
+     "userDestroyable": false,
+     "label": "Classical theory of reverberation",
+     "label_located": "Classical theory of reverberation",
+     "name": "Classical theory of reverberation",
+     "parentid": 2846
+    },
+    "c": [
+     {
+      "id": 2911,
+      "infos": {
+       "typeElement": 20,
+       "xmlIdElement": 2911,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "direct_recepteurSOutputName",
+       "label_located": "direct_recepteurSOutputName",
+       "name": "direct_recepteurSOutputName",
+       "parentid": 2910
+      },
+      "c": []
+     },
+     {
+      "id": 2912,
+      "infos": {
+       "typeElement": 20,
+       "xmlIdElement": 2912,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "sabine_recepteurSOutputName",
+       "label_located": "sabine_recepteurSOutputName",
+       "name": "sabine_recepteurSOutputName",
+       "parentid": 2910
+      },
+      "c": []
+     },
+     {
+      "id": 2913,
+      "infos": {
+       "typeElement": 20,
+       "xmlIdElement": 2913,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "eyring_recepteurSOutputName",
+       "label_located": "eyring_recepteurSOutputName",
+       "name": "eyring_recepteurSOutputName",
+       "parentid": 2910
+      },
+      "c": []
+     },
+     {
+      "id": 2914,
+      "infos": {
+       "typeElement": 20,
+       "xmlIdElement": 2914,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "modelName",
+       "label_located": "modelName",
+       "name": "modelName",
+       "parentid": 2910
+      },
+      "c": []
+     },
+     {
+      "id": 2915,
+      "infos": {
+       "typeElement": 20,
+       "xmlIdElement": 2915,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "exeName",
+       "label_located": "exeName",
+       "name": "exeName",
+       "parentid": 2910
+      },
+      "c": []
+     },
+     {
+      "id": 2916,
+      "infos": {
+       "typeElement": 20,
+       "xmlIdElement": 2916,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "corePath",
+       "label_located": "corePath",
+       "name": "corePath",
+       "parentid": 2910
+      },
+      "c": []
+     },
+     {
+      "id": 2917,
+      "infos": {
+       "typeElement": 20,
+       "xmlIdElement": 2917,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "tetrameshFileName",
+       "label_located": "tetrameshFileName",
+       "name": "tetrameshFileName",
+       "parentid": 2910
+      },
+      "c": []
+     },
+     {
+      "id": 2931,
+      "infos": {
+       "typeElement": 68,
+       "xmlIdElement": 2931,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "Frequency bands",
+       "label_located": "Frequency bands",
+       "name": "Frequency bands",
+       "parentid": 2910
+      },
+      "c": [
+       {
+        "id": 2932,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2932,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "50",
+         "label_located": "50",
+         "name": "50",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2933,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2933,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "63",
+         "label_located": "63",
+         "name": "63",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2934,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2934,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "80",
+         "label_located": "80",
+         "name": "80",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2935,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2935,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "100",
+         "label_located": "100",
+         "name": "100",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2936,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2936,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "125",
+         "label_located": "125",
+         "name": "125",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2937,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2937,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "160",
+         "label_located": "160",
+         "name": "160",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2938,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2938,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "200",
+         "label_located": "200",
+         "name": "200",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2939,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2939,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "250",
+         "label_located": "250",
+         "name": "250",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2940,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2940,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "315",
+         "label_located": "315",
+         "name": "315",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2941,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2941,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "400",
+         "label_located": "400",
+         "name": "400",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2942,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2942,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "500",
+         "label_located": "500",
+         "name": "500",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2943,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2943,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "630",
+         "label_located": "630",
+         "name": "630",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2944,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2944,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "800",
+         "label_located": "800",
+         "name": "800",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2945,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2945,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "1000",
+         "label_located": "1000",
+         "name": "1000",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2946,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2946,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "1250",
+         "label_located": "1250",
+         "name": "1250",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2947,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2947,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "1600",
+         "label_located": "1600",
+         "name": "1600",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2948,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2948,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "2000",
+         "label_located": "2000",
+         "name": "2000",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2949,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2949,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "2500",
+         "label_located": "2500",
+         "name": "2500",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2950,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2950,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "3150",
+         "label_located": "3150",
+         "name": "3150",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2951,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2951,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "4000",
+         "label_located": "4000",
+         "name": "4000",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2952,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2952,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "5000",
+         "label_located": "5000",
+         "name": "5000",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2953,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2953,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "6300",
+         "label_located": "6300",
+         "name": "6300",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2954,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2954,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "8000",
+         "label_located": "8000",
+         "name": "8000",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2955,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2955,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "10000",
+         "label_located": "10000",
+         "name": "10000",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2956,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2956,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "12500",
+         "label_located": "12500",
+         "name": "12500",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2957,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2957,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "16000",
+         "label_located": "16000",
+         "name": "16000",
+         "parentid": 2931
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2958,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2958,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "20000",
+         "label_located": "20000",
+         "name": "20000",
+         "parentid": 2931
+        },
+        "nchild": 0
+       }
+      ]
+     },
+     {
+      "id": 2918,
+      "infos": {
+       "typeElement": 60,
+       "xmlIdElement": 2918,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "Meshing",
+       "label_located": "Meshing",
+       "name": "Meshing",
+       "parentid": 2910
+      },
+      "c": [
+       {
+        "id": 2921,
+        "infos": {
+         "typeElement": 20,
+         "xmlIdElement": 2921,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "appendparams",
+         "label_located": "appendparams",
+         "name": "appendparams",
+         "parentid": 2918
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2920,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2920,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "minratio",
+         "label_located": "minratio",
+         "name": "minratio",
+         "parentid": 2918
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2926,
+        "infos": {
+         "typeElement": 26,
+         "xmlIdElement": 2926,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "preprocess",
+         "label_located": "preprocess",
+         "name": "preprocess",
+         "parentid": 2918
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2924,
+        "infos": {
+         "typeElement": 26,
+         "xmlIdElement": 2924,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "isareaconstraint",
+         "label_located": "isareaconstraint",
+         "name": "isareaconstraint",
+         "parentid": 2918
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2923,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2923,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "constraintrecepteurss",
+         "label_located": "constraintrecepteurss",
+         "name": "constraintrecepteurss",
+         "parentid": 2918
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2927,
+        "infos": {
+         "typeElement": 26,
+         "xmlIdElement": 2927,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "debugmode",
+         "label_located": "debugmode",
+         "name": "debugmode",
+         "parentid": 2918
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2922,
+        "infos": {
+         "typeElement": 20,
+         "xmlIdElement": 2922,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "userdefineparams",
+         "label_located": "userdefineparams",
+         "name": "userdefineparams",
+         "parentid": 2918
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2925,
+        "infos": {
+         "typeElement": 26,
+         "xmlIdElement": 2925,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "ismaxvol",
+         "label_located": "ismaxvol",
+         "name": "ismaxvol",
+         "parentid": 2918
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2919,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2919,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "maxvol",
+         "label_located": "maxvol",
+         "name": "maxvol",
+         "parentid": 2918
+        },
+        "nchild": 0
+       }
+      ]
+     },
+     {
+      "id": 2928,
+      "infos": {
+       "typeElement": 59,
+       "xmlIdElement": 2928,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "Properties",
+       "label_located": "Properties",
+       "name": "Properties",
+       "parentid": 2910
+      },
+      "c": [
+       {
+        "id": 2929,
+        "infos": {
+         "typeElement": 26,
+         "xmlIdElement": 2929,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "abs_atmo_calc",
+         "label_located": "abs_atmo_calc",
+         "name": "abs_atmo_calc",
+         "parentid": 2928
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2930,
+        "infos": {
+         "typeElement": 26,
+         "xmlIdElement": 2930,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "output_recs_byfreq",
+         "label_located": "output_recs_byfreq",
+         "name": "output_recs_byfreq",
+         "parentid": 2928
+        },
+        "nchild": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 2847,
+    "infos": {
+     "typeElement": 58,
+     "xmlIdElement": 2847,
+     "expanded": true,
+     "userDestroyable": false,
+     "label": "SPPS",
+     "label_located": "SPPS",
+     "name": "SPPS",
+     "parentid": 2846
+    },
+    "c": [
+     {
+      "id": 2852,
+      "infos": {
+       "typeElement": 20,
+       "xmlIdElement": 2852,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "modelName",
+       "label_located": "modelName",
+       "name": "modelName",
+       "parentid": 2847
+      },
+      "c": []
+     },
+     {
+      "id": 2853,
+      "infos": {
+       "typeElement": 20,
+       "xmlIdElement": 2853,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "exeName",
+       "label_located": "exeName",
+       "name": "exeName",
+       "parentid": 2847
+      },
+      "c": []
+     },
+     {
+      "id": 2854,
+      "infos": {
+       "typeElement": 20,
+       "xmlIdElement": 2854,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "corePath",
+       "label_located": "corePath",
+       "name": "corePath",
+       "parentid": 2847
+      },
+      "c": []
+     },
+     {
+      "id": 2855,
+      "infos": {
+       "typeElement": 20,
+       "xmlIdElement": 2855,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "tetrameshFileName",
+       "label_located": "tetrameshFileName",
+       "name": "tetrameshFileName",
+       "parentid": 2847
+      },
+      "c": []
+     },
+     {
+      "id": 2882,
+      "infos": {
+       "typeElement": 68,
+       "xmlIdElement": 2882,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "Frequency bands",
+       "label_located": "Frequency bands",
+       "name": "Frequency bands",
+       "parentid": 2847
+      },
+      "c": [
+       {
+        "id": 2883,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2883,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "50",
+         "label_located": "50",
+         "name": "50",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2884,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2884,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "63",
+         "label_located": "63",
+         "name": "63",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2885,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2885,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "80",
+         "label_located": "80",
+         "name": "80",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2886,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2886,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "100",
+         "label_located": "100",
+         "name": "100",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2887,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2887,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "125",
+         "label_located": "125",
+         "name": "125",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2888,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2888,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "160",
+         "label_located": "160",
+         "name": "160",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2889,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2889,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "200",
+         "label_located": "200",
+         "name": "200",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2890,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2890,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "250",
+         "label_located": "250",
+         "name": "250",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2891,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2891,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "315",
+         "label_located": "315",
+         "name": "315",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2892,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2892,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "400",
+         "label_located": "400",
+         "name": "400",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2893,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2893,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "500",
+         "label_located": "500",
+         "name": "500",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2894,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2894,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "630",
+         "label_located": "630",
+         "name": "630",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2895,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2895,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "800",
+         "label_located": "800",
+         "name": "800",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2896,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2896,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "1000",
+         "label_located": "1000",
+         "name": "1000",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2897,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2897,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "1250",
+         "label_located": "1250",
+         "name": "1250",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2898,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2898,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "1600",
+         "label_located": "1600",
+         "name": "1600",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2899,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2899,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "2000",
+         "label_located": "2000",
+         "name": "2000",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2900,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2900,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "2500",
+         "label_located": "2500",
+         "name": "2500",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2901,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2901,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "3150",
+         "label_located": "3150",
+         "name": "3150",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2902,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2902,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "4000",
+         "label_located": "4000",
+         "name": "4000",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2903,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2903,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "5000",
+         "label_located": "5000",
+         "name": "5000",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2904,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2904,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "6300",
+         "label_located": "6300",
+         "name": "6300",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2905,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2905,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "8000",
+         "label_located": "8000",
+         "name": "8000",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2906,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2906,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "10000",
+         "label_located": "10000",
+         "name": "10000",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2907,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2907,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "12500",
+         "label_located": "12500",
+         "name": "12500",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2908,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2908,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "16000",
+         "label_located": "16000",
+         "name": "16000",
+         "parentid": 2882
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2909,
+        "infos": {
+         "typeElement": 69,
+         "xmlIdElement": 2909,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "20000",
+         "label_located": "20000",
+         "name": "20000",
+         "parentid": 2882
+        },
+        "nchild": 0
+       }
+      ]
+     },
+     {
+      "id": 2856,
+      "infos": {
+       "typeElement": 60,
+       "xmlIdElement": 2856,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "Meshing",
+       "label_located": "Meshing",
+       "name": "Meshing",
+       "parentid": 2847
+      },
+      "c": [
+       {
+        "id": 2859,
+        "infos": {
+         "typeElement": 20,
+         "xmlIdElement": 2859,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "appendparams",
+         "label_located": "appendparams",
+         "name": "appendparams",
+         "parentid": 2856
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2858,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2858,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "minratio",
+         "label_located": "minratio",
+         "name": "minratio",
+         "parentid": 2856
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2864,
+        "infos": {
+         "typeElement": 26,
+         "xmlIdElement": 2864,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "preprocess",
+         "label_located": "preprocess",
+         "name": "preprocess",
+         "parentid": 2856
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2862,
+        "infos": {
+         "typeElement": 26,
+         "xmlIdElement": 2862,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "isareaconstraint",
+         "label_located": "isareaconstraint",
+         "name": "isareaconstraint",
+         "parentid": 2856
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2861,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2861,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "constraintrecepteurss",
+         "label_located": "constraintrecepteurss",
+         "name": "constraintrecepteurss",
+         "parentid": 2856
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2865,
+        "infos": {
+         "typeElement": 26,
+         "xmlIdElement": 2865,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "debugmode",
+         "label_located": "debugmode",
+         "name": "debugmode",
+         "parentid": 2856
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2860,
+        "infos": {
+         "typeElement": 20,
+         "xmlIdElement": 2860,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "userdefineparams",
+         "label_located": "userdefineparams",
+         "name": "userdefineparams",
+         "parentid": 2856
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2863,
+        "infos": {
+         "typeElement": 26,
+         "xmlIdElement": 2863,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "ismaxvol",
+         "label_located": "ismaxvol",
+         "name": "ismaxvol",
+         "parentid": 2856
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2857,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2857,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "maxvol",
+         "label_located": "maxvol",
+         "name": "maxvol",
+         "parentid": 2856
+        },
+        "nchild": 0
+       }
+      ]
+     },
+     {
+      "id": 2866,
+      "infos": {
+       "typeElement": 59,
+       "xmlIdElement": 2866,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "Properties",
+       "label_located": "Properties",
+       "name": "Properties",
+       "parentid": 2847
+      },
+      "c": [
+       {
+        "id": 2875,
+        "infos": {
+         "typeElement": 26,
+         "xmlIdElement": 2875,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "abs_atmo_calc",
+         "label_located": "abs_atmo_calc",
+         "name": "abs_atmo_calc",
+         "parentid": 2866
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2876,
+        "infos": {
+         "typeElement": 26,
+         "xmlIdElement": 2876,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "enc_calc",
+         "label_located": "enc_calc",
+         "name": "enc_calc",
+         "parentid": 2866
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2877,
+        "infos": {
+         "typeElement": 26,
+         "xmlIdElement": 2877,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "direct_calc",
+         "label_located": "direct_calc",
+         "name": "direct_calc",
+         "parentid": 2866
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2880,
+        "infos": {
+         "typeElement": 26,
+         "xmlIdElement": 2880,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "trans_calc",
+         "label_located": "trans_calc",
+         "name": "trans_calc",
+         "parentid": 2866
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2878,
+        "infos": {
+         "typeElement": 23,
+         "xmlIdElement": 2878,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "computation_method",
+         "label_located": "computation_method",
+         "name": "computation_method",
+         "parentid": 2866
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2871,
+        "infos": {
+         "typeElement": 26,
+         "xmlIdElement": 2871,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "output_recp_bysource",
+         "label_located": "output_recp_bysource",
+         "name": "output_recp_bysource",
+         "parentid": 2866
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2869,
+        "infos": {
+         "typeElement": 26,
+         "xmlIdElement": 2869,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "output_recs_byfreq",
+         "label_located": "output_recs_byfreq",
+         "name": "output_recs_byfreq",
+         "parentid": 2866
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2879,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2879,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "trans_epsilon",
+         "label_located": "trans_epsilon",
+         "name": "trans_epsilon",
+         "parentid": 2866
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2873,
+        "infos": {
+         "typeElement": 24,
+         "xmlIdElement": 2873,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "nbparticules",
+         "label_located": "nbparticules",
+         "name": "nbparticules",
+         "parentid": 2866
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2874,
+        "infos": {
+         "typeElement": 24,
+         "xmlIdElement": 2874,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "nbparticules_rendu",
+         "label_located": "nbparticules_rendu",
+         "name": "nbparticules_rendu",
+         "parentid": 2866
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2872,
+        "infos": {
+         "typeElement": 24,
+         "xmlIdElement": 2872,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "random_seed",
+         "label_located": "random_seed",
+         "name": "random_seed",
+         "parentid": 2866
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2881,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2881,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "rayon_recepteurp",
+         "label_located": "rayon_recepteurp",
+         "name": "rayon_recepteurp",
+         "parentid": 2866
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2867,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2867,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "duree_simulation",
+         "label_located": "duree_simulation",
+         "name": "duree_simulation",
+         "parentid": 2866
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2870,
+        "infos": {
+         "typeElement": 23,
+         "xmlIdElement": 2870,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "surf_receiv_method",
+         "label_located": "surf_receiv_method",
+         "name": "surf_receiv_method",
+         "parentid": 2866
+        },
+        "nchild": 0
+       },
+       {
+        "id": 2868,
+        "infos": {
+         "typeElement": 25,
+         "xmlIdElement": 2868,
+         "expanded": false,
+         "userDestroyable": false,
+         "label": "pasdetemps",
+         "label_located": "pasdetemps",
+         "name": "pasdetemps",
+         "parentid": 2866
+        },
+        "nchild": 0
+       }
+      ]
+     },
+     {
+      "id": 2850,
+      "infos": {
+       "typeElement": 20,
+       "xmlIdElement": 2850,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "intensity_filename",
+       "label_located": "intensity_filename",
+       "name": "intensity_filename",
+       "parentid": 2847
+      },
+      "c": []
+     },
+     {
+      "id": 2849,
+      "infos": {
+       "typeElement": 20,
+       "xmlIdElement": 2849,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "intensity_folder",
+       "label_located": "intensity_folder",
+       "name": "intensity_folder",
+       "parentid": 2847
+      },
+      "c": []
+     },
+     {
+      "id": 2851,
+      "infos": {
+       "typeElement": 20,
+       "xmlIdElement": 2851,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "intensity_rp_filename",
+       "label_located": "intensity_rp_filename",
+       "name": "intensity_rp_filename",
+       "parentid": 2847
+      },
+      "c": []
+     },
+     {
+      "id": 2848,
+      "infos": {
+       "typeElement": 20,
+       "xmlIdElement": 2848,
+       "expanded": false,
+       "userDestroyable": false,
+       "label": "stats_filename",
+       "label_located": "stats_filename",
+       "name": "stats_filename",
+       "parentid": 2847
+      },
+      "c": []
+     }
+    ]
+   }
+  ]
+ },
+ "materials": {
+  "ELEMENT_TYPE_MATERIAU_APP": [
+   {
+    "typeElement": 43,
+    "xmlIdElement": 2448,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material spectrum",
+    "label_located": "Material spectrum",
+    "name": "Material spectrum",
+    "parentid": 2447
+   },
+   {
+    "typeElement": 43,
+    "xmlIdElement": 2276,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material spectrum",
+    "label_located": "Material spectrum",
+    "name": "Material spectrum",
+    "parentid": 2275
+   },
+   {
+    "typeElement": 43,
+    "xmlIdElement": 2104,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material spectrum",
+    "label_located": "Material spectrum",
+    "name": "Material spectrum",
+    "parentid": 2103
+   },
+   {
+    "typeElement": 43,
+    "xmlIdElement": 1932,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material spectrum",
+    "label_located": "Material spectrum",
+    "name": "Material spectrum",
+    "parentid": 1931
+   },
+   {
+    "typeElement": 43,
+    "xmlIdElement": 1760,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material spectrum",
+    "label_located": "Material spectrum",
+    "name": "Material spectrum",
+    "parentid": 1759
+   },
+   {
+    "typeElement": 43,
+    "xmlIdElement": 1588,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material spectrum",
+    "label_located": "Material spectrum",
+    "name": "Material spectrum",
+    "parentid": 1587
+   },
+   {
+    "typeElement": 43,
+    "xmlIdElement": 1416,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material spectrum",
+    "label_located": "Material spectrum",
+    "name": "Material spectrum",
+    "parentid": 1415
+   },
+   {
+    "typeElement": 43,
+    "xmlIdElement": 1244,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material spectrum",
+    "label_located": "Material spectrum",
+    "name": "Material spectrum",
+    "parentid": 1243
+   },
+   {
+    "typeElement": 43,
+    "xmlIdElement": 1072,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material spectrum",
+    "label_located": "Material spectrum",
+    "name": "Material spectrum",
+    "parentid": 1071
+   },
+   {
+    "typeElement": 43,
+    "xmlIdElement": 900,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material spectrum",
+    "label_located": "Material spectrum",
+    "name": "Material spectrum",
+    "parentid": 899
+   },
+   {
+    "typeElement": 43,
+    "xmlIdElement": 728,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material spectrum",
+    "label_located": "Material spectrum",
+    "name": "Material spectrum",
+    "parentid": 727
+   },
+   {
+    "typeElement": 43,
+    "xmlIdElement": 2620,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material spectrum",
+    "label_located": "Material spectrum",
+    "name": "Material spectrum",
+    "parentid": 2619
+   }
+  ],
+  "ELEMENT_TYPE_MATERIAU_USER": [],
+  "ELEMENT_TYPE_ROW_MATERIAU": [
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2605,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "50",
+    "label_located": "50",
+    "name": "50",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2599,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "63",
+    "label_located": "63",
+    "name": "63",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2593,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "80",
+    "label_located": "80",
+    "name": "80",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2587,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "100",
+    "label_located": "100",
+    "name": "100",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2581,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "125",
+    "label_located": "125",
+    "name": "125",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2575,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "160",
+    "label_located": "160",
+    "name": "160",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2569,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "200",
+    "label_located": "200",
+    "name": "200",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2563,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "250",
+    "label_located": "250",
+    "name": "250",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2557,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "315",
+    "label_located": "315",
+    "name": "315",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2551,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "400",
+    "label_located": "400",
+    "name": "400",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2545,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "500",
+    "label_located": "500",
+    "name": "500",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2539,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "630",
+    "label_located": "630",
+    "name": "630",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2533,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "800",
+    "label_located": "800",
+    "name": "800",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2527,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1000",
+    "label_located": "1000",
+    "name": "1000",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2521,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1250",
+    "label_located": "1250",
+    "name": "1250",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2515,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1600",
+    "label_located": "1600",
+    "name": "1600",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2509,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2000",
+    "label_located": "2000",
+    "name": "2000",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2503,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2500",
+    "label_located": "2500",
+    "name": "2500",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2497,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "3150",
+    "label_located": "3150",
+    "name": "3150",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2491,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "4000",
+    "label_located": "4000",
+    "name": "4000",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2485,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "5000",
+    "label_located": "5000",
+    "name": "5000",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2479,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "6300",
+    "label_located": "6300",
+    "name": "6300",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2473,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "8000",
+    "label_located": "8000",
+    "name": "8000",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2467,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "10000",
+    "label_located": "10000",
+    "name": "10000",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2461,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "12500",
+    "label_located": "12500",
+    "name": "12500",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2455,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "16000",
+    "label_located": "16000",
+    "name": "16000",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2449,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "20000",
+    "label_located": "20000",
+    "name": "20000",
+    "parentid": 2448
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2433,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "50",
+    "label_located": "50",
+    "name": "50",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2427,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "63",
+    "label_located": "63",
+    "name": "63",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2421,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "80",
+    "label_located": "80",
+    "name": "80",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2415,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "100",
+    "label_located": "100",
+    "name": "100",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2409,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "125",
+    "label_located": "125",
+    "name": "125",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2403,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "160",
+    "label_located": "160",
+    "name": "160",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2397,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "200",
+    "label_located": "200",
+    "name": "200",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2391,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "250",
+    "label_located": "250",
+    "name": "250",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2385,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "315",
+    "label_located": "315",
+    "name": "315",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2379,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "400",
+    "label_located": "400",
+    "name": "400",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2373,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "500",
+    "label_located": "500",
+    "name": "500",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2367,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "630",
+    "label_located": "630",
+    "name": "630",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2361,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "800",
+    "label_located": "800",
+    "name": "800",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2355,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1000",
+    "label_located": "1000",
+    "name": "1000",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2349,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1250",
+    "label_located": "1250",
+    "name": "1250",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2343,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1600",
+    "label_located": "1600",
+    "name": "1600",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2337,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2000",
+    "label_located": "2000",
+    "name": "2000",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2331,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2500",
+    "label_located": "2500",
+    "name": "2500",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2325,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "3150",
+    "label_located": "3150",
+    "name": "3150",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2319,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "4000",
+    "label_located": "4000",
+    "name": "4000",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2313,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "5000",
+    "label_located": "5000",
+    "name": "5000",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2307,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "6300",
+    "label_located": "6300",
+    "name": "6300",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2301,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "8000",
+    "label_located": "8000",
+    "name": "8000",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2295,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "10000",
+    "label_located": "10000",
+    "name": "10000",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2289,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "12500",
+    "label_located": "12500",
+    "name": "12500",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2283,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "16000",
+    "label_located": "16000",
+    "name": "16000",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2277,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "20000",
+    "label_located": "20000",
+    "name": "20000",
+    "parentid": 2276
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2261,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "50",
+    "label_located": "50",
+    "name": "50",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2255,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "63",
+    "label_located": "63",
+    "name": "63",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2249,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "80",
+    "label_located": "80",
+    "name": "80",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2243,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "100",
+    "label_located": "100",
+    "name": "100",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2237,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "125",
+    "label_located": "125",
+    "name": "125",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2231,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "160",
+    "label_located": "160",
+    "name": "160",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2225,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "200",
+    "label_located": "200",
+    "name": "200",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2219,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "250",
+    "label_located": "250",
+    "name": "250",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2213,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "315",
+    "label_located": "315",
+    "name": "315",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2207,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "400",
+    "label_located": "400",
+    "name": "400",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2201,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "500",
+    "label_located": "500",
+    "name": "500",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2195,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "630",
+    "label_located": "630",
+    "name": "630",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2189,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "800",
+    "label_located": "800",
+    "name": "800",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2183,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1000",
+    "label_located": "1000",
+    "name": "1000",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2177,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1250",
+    "label_located": "1250",
+    "name": "1250",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2171,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1600",
+    "label_located": "1600",
+    "name": "1600",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2165,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2000",
+    "label_located": "2000",
+    "name": "2000",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2159,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2500",
+    "label_located": "2500",
+    "name": "2500",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2153,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "3150",
+    "label_located": "3150",
+    "name": "3150",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2147,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "4000",
+    "label_located": "4000",
+    "name": "4000",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2141,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "5000",
+    "label_located": "5000",
+    "name": "5000",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2135,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "6300",
+    "label_located": "6300",
+    "name": "6300",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2129,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "8000",
+    "label_located": "8000",
+    "name": "8000",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2123,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "10000",
+    "label_located": "10000",
+    "name": "10000",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2117,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "12500",
+    "label_located": "12500",
+    "name": "12500",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2111,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "16000",
+    "label_located": "16000",
+    "name": "16000",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2105,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "20000",
+    "label_located": "20000",
+    "name": "20000",
+    "parentid": 2104
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2089,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "50",
+    "label_located": "50",
+    "name": "50",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2083,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "63",
+    "label_located": "63",
+    "name": "63",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2077,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "80",
+    "label_located": "80",
+    "name": "80",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2071,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "100",
+    "label_located": "100",
+    "name": "100",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2065,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "125",
+    "label_located": "125",
+    "name": "125",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2059,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "160",
+    "label_located": "160",
+    "name": "160",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2053,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "200",
+    "label_located": "200",
+    "name": "200",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2047,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "250",
+    "label_located": "250",
+    "name": "250",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2041,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "315",
+    "label_located": "315",
+    "name": "315",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2035,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "400",
+    "label_located": "400",
+    "name": "400",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2029,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "500",
+    "label_located": "500",
+    "name": "500",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2023,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "630",
+    "label_located": "630",
+    "name": "630",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2017,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "800",
+    "label_located": "800",
+    "name": "800",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2011,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1000",
+    "label_located": "1000",
+    "name": "1000",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2005,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1250",
+    "label_located": "1250",
+    "name": "1250",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1999,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1600",
+    "label_located": "1600",
+    "name": "1600",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1993,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2000",
+    "label_located": "2000",
+    "name": "2000",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1987,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2500",
+    "label_located": "2500",
+    "name": "2500",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1981,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "3150",
+    "label_located": "3150",
+    "name": "3150",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1975,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "4000",
+    "label_located": "4000",
+    "name": "4000",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1969,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "5000",
+    "label_located": "5000",
+    "name": "5000",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1963,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "6300",
+    "label_located": "6300",
+    "name": "6300",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1957,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "8000",
+    "label_located": "8000",
+    "name": "8000",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1951,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "10000",
+    "label_located": "10000",
+    "name": "10000",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1945,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "12500",
+    "label_located": "12500",
+    "name": "12500",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1939,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "16000",
+    "label_located": "16000",
+    "name": "16000",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1933,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "20000",
+    "label_located": "20000",
+    "name": "20000",
+    "parentid": 1932
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1917,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "50",
+    "label_located": "50",
+    "name": "50",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1911,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "63",
+    "label_located": "63",
+    "name": "63",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1905,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "80",
+    "label_located": "80",
+    "name": "80",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1899,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "100",
+    "label_located": "100",
+    "name": "100",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1893,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "125",
+    "label_located": "125",
+    "name": "125",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1887,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "160",
+    "label_located": "160",
+    "name": "160",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1881,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "200",
+    "label_located": "200",
+    "name": "200",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1875,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "250",
+    "label_located": "250",
+    "name": "250",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1869,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "315",
+    "label_located": "315",
+    "name": "315",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1863,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "400",
+    "label_located": "400",
+    "name": "400",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1857,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "500",
+    "label_located": "500",
+    "name": "500",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1851,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "630",
+    "label_located": "630",
+    "name": "630",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1845,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "800",
+    "label_located": "800",
+    "name": "800",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1839,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1000",
+    "label_located": "1000",
+    "name": "1000",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1833,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1250",
+    "label_located": "1250",
+    "name": "1250",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1827,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1600",
+    "label_located": "1600",
+    "name": "1600",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1821,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2000",
+    "label_located": "2000",
+    "name": "2000",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1815,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2500",
+    "label_located": "2500",
+    "name": "2500",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1809,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "3150",
+    "label_located": "3150",
+    "name": "3150",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1803,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "4000",
+    "label_located": "4000",
+    "name": "4000",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1797,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "5000",
+    "label_located": "5000",
+    "name": "5000",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1791,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "6300",
+    "label_located": "6300",
+    "name": "6300",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1785,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "8000",
+    "label_located": "8000",
+    "name": "8000",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1779,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "10000",
+    "label_located": "10000",
+    "name": "10000",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1773,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "12500",
+    "label_located": "12500",
+    "name": "12500",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1767,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "16000",
+    "label_located": "16000",
+    "name": "16000",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1761,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "20000",
+    "label_located": "20000",
+    "name": "20000",
+    "parentid": 1760
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1745,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "50",
+    "label_located": "50",
+    "name": "50",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1739,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "63",
+    "label_located": "63",
+    "name": "63",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1733,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "80",
+    "label_located": "80",
+    "name": "80",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1727,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "100",
+    "label_located": "100",
+    "name": "100",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1721,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "125",
+    "label_located": "125",
+    "name": "125",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1715,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "160",
+    "label_located": "160",
+    "name": "160",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1709,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "200",
+    "label_located": "200",
+    "name": "200",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1703,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "250",
+    "label_located": "250",
+    "name": "250",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1697,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "315",
+    "label_located": "315",
+    "name": "315",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1691,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "400",
+    "label_located": "400",
+    "name": "400",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1685,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "500",
+    "label_located": "500",
+    "name": "500",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1679,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "630",
+    "label_located": "630",
+    "name": "630",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1673,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "800",
+    "label_located": "800",
+    "name": "800",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1667,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1000",
+    "label_located": "1000",
+    "name": "1000",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1661,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1250",
+    "label_located": "1250",
+    "name": "1250",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1655,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1600",
+    "label_located": "1600",
+    "name": "1600",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1649,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2000",
+    "label_located": "2000",
+    "name": "2000",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1643,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2500",
+    "label_located": "2500",
+    "name": "2500",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1637,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "3150",
+    "label_located": "3150",
+    "name": "3150",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1631,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "4000",
+    "label_located": "4000",
+    "name": "4000",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1625,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "5000",
+    "label_located": "5000",
+    "name": "5000",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1619,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "6300",
+    "label_located": "6300",
+    "name": "6300",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1613,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "8000",
+    "label_located": "8000",
+    "name": "8000",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1607,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "10000",
+    "label_located": "10000",
+    "name": "10000",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1601,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "12500",
+    "label_located": "12500",
+    "name": "12500",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1595,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "16000",
+    "label_located": "16000",
+    "name": "16000",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1589,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "20000",
+    "label_located": "20000",
+    "name": "20000",
+    "parentid": 1588
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1573,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "50",
+    "label_located": "50",
+    "name": "50",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1567,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "63",
+    "label_located": "63",
+    "name": "63",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1561,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "80",
+    "label_located": "80",
+    "name": "80",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1555,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "100",
+    "label_located": "100",
+    "name": "100",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1549,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "125",
+    "label_located": "125",
+    "name": "125",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1543,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "160",
+    "label_located": "160",
+    "name": "160",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1537,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "200",
+    "label_located": "200",
+    "name": "200",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1531,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "250",
+    "label_located": "250",
+    "name": "250",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1525,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "315",
+    "label_located": "315",
+    "name": "315",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1519,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "400",
+    "label_located": "400",
+    "name": "400",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1513,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "500",
+    "label_located": "500",
+    "name": "500",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1507,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "630",
+    "label_located": "630",
+    "name": "630",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1501,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "800",
+    "label_located": "800",
+    "name": "800",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1495,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1000",
+    "label_located": "1000",
+    "name": "1000",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1489,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1250",
+    "label_located": "1250",
+    "name": "1250",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1483,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1600",
+    "label_located": "1600",
+    "name": "1600",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1477,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2000",
+    "label_located": "2000",
+    "name": "2000",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1471,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2500",
+    "label_located": "2500",
+    "name": "2500",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1465,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "3150",
+    "label_located": "3150",
+    "name": "3150",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1459,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "4000",
+    "label_located": "4000",
+    "name": "4000",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1453,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "5000",
+    "label_located": "5000",
+    "name": "5000",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1447,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "6300",
+    "label_located": "6300",
+    "name": "6300",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1441,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "8000",
+    "label_located": "8000",
+    "name": "8000",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1435,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "10000",
+    "label_located": "10000",
+    "name": "10000",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1429,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "12500",
+    "label_located": "12500",
+    "name": "12500",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1423,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "16000",
+    "label_located": "16000",
+    "name": "16000",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1417,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "20000",
+    "label_located": "20000",
+    "name": "20000",
+    "parentid": 1416
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1401,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "50",
+    "label_located": "50",
+    "name": "50",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1395,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "63",
+    "label_located": "63",
+    "name": "63",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1389,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "80",
+    "label_located": "80",
+    "name": "80",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1383,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "100",
+    "label_located": "100",
+    "name": "100",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1377,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "125",
+    "label_located": "125",
+    "name": "125",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1371,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "160",
+    "label_located": "160",
+    "name": "160",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1365,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "200",
+    "label_located": "200",
+    "name": "200",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1359,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "250",
+    "label_located": "250",
+    "name": "250",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1353,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "315",
+    "label_located": "315",
+    "name": "315",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1347,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "400",
+    "label_located": "400",
+    "name": "400",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1341,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "500",
+    "label_located": "500",
+    "name": "500",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1335,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "630",
+    "label_located": "630",
+    "name": "630",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1329,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "800",
+    "label_located": "800",
+    "name": "800",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1323,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1000",
+    "label_located": "1000",
+    "name": "1000",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1317,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1250",
+    "label_located": "1250",
+    "name": "1250",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1311,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1600",
+    "label_located": "1600",
+    "name": "1600",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1305,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2000",
+    "label_located": "2000",
+    "name": "2000",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1299,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2500",
+    "label_located": "2500",
+    "name": "2500",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1293,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "3150",
+    "label_located": "3150",
+    "name": "3150",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1287,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "4000",
+    "label_located": "4000",
+    "name": "4000",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1281,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "5000",
+    "label_located": "5000",
+    "name": "5000",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1275,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "6300",
+    "label_located": "6300",
+    "name": "6300",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1269,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "8000",
+    "label_located": "8000",
+    "name": "8000",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1263,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "10000",
+    "label_located": "10000",
+    "name": "10000",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1257,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "12500",
+    "label_located": "12500",
+    "name": "12500",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1251,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "16000",
+    "label_located": "16000",
+    "name": "16000",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1245,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "20000",
+    "label_located": "20000",
+    "name": "20000",
+    "parentid": 1244
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1229,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "50",
+    "label_located": "50",
+    "name": "50",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1223,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "63",
+    "label_located": "63",
+    "name": "63",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1217,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "80",
+    "label_located": "80",
+    "name": "80",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1211,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "100",
+    "label_located": "100",
+    "name": "100",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1205,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "125",
+    "label_located": "125",
+    "name": "125",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1199,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "160",
+    "label_located": "160",
+    "name": "160",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1193,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "200",
+    "label_located": "200",
+    "name": "200",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1187,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "250",
+    "label_located": "250",
+    "name": "250",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1181,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "315",
+    "label_located": "315",
+    "name": "315",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1175,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "400",
+    "label_located": "400",
+    "name": "400",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1169,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "500",
+    "label_located": "500",
+    "name": "500",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1163,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "630",
+    "label_located": "630",
+    "name": "630",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1157,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "800",
+    "label_located": "800",
+    "name": "800",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1151,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1000",
+    "label_located": "1000",
+    "name": "1000",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1145,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1250",
+    "label_located": "1250",
+    "name": "1250",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1139,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1600",
+    "label_located": "1600",
+    "name": "1600",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1133,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2000",
+    "label_located": "2000",
+    "name": "2000",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1127,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2500",
+    "label_located": "2500",
+    "name": "2500",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1121,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "3150",
+    "label_located": "3150",
+    "name": "3150",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1115,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "4000",
+    "label_located": "4000",
+    "name": "4000",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1109,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "5000",
+    "label_located": "5000",
+    "name": "5000",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1103,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "6300",
+    "label_located": "6300",
+    "name": "6300",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1097,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "8000",
+    "label_located": "8000",
+    "name": "8000",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1091,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "10000",
+    "label_located": "10000",
+    "name": "10000",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1085,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "12500",
+    "label_located": "12500",
+    "name": "12500",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1079,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "16000",
+    "label_located": "16000",
+    "name": "16000",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1073,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "20000",
+    "label_located": "20000",
+    "name": "20000",
+    "parentid": 1072
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1057,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "50",
+    "label_located": "50",
+    "name": "50",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1051,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "63",
+    "label_located": "63",
+    "name": "63",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1045,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "80",
+    "label_located": "80",
+    "name": "80",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1039,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "100",
+    "label_located": "100",
+    "name": "100",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1033,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "125",
+    "label_located": "125",
+    "name": "125",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1027,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "160",
+    "label_located": "160",
+    "name": "160",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1021,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "200",
+    "label_located": "200",
+    "name": "200",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1015,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "250",
+    "label_located": "250",
+    "name": "250",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1009,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "315",
+    "label_located": "315",
+    "name": "315",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 1003,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "400",
+    "label_located": "400",
+    "name": "400",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 997,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "500",
+    "label_located": "500",
+    "name": "500",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 991,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "630",
+    "label_located": "630",
+    "name": "630",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 985,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "800",
+    "label_located": "800",
+    "name": "800",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 979,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1000",
+    "label_located": "1000",
+    "name": "1000",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 973,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1250",
+    "label_located": "1250",
+    "name": "1250",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 967,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1600",
+    "label_located": "1600",
+    "name": "1600",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 961,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2000",
+    "label_located": "2000",
+    "name": "2000",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 955,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2500",
+    "label_located": "2500",
+    "name": "2500",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 949,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "3150",
+    "label_located": "3150",
+    "name": "3150",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 943,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "4000",
+    "label_located": "4000",
+    "name": "4000",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 937,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "5000",
+    "label_located": "5000",
+    "name": "5000",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 931,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "6300",
+    "label_located": "6300",
+    "name": "6300",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 925,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "8000",
+    "label_located": "8000",
+    "name": "8000",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 919,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "10000",
+    "label_located": "10000",
+    "name": "10000",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 913,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "12500",
+    "label_located": "12500",
+    "name": "12500",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 907,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "16000",
+    "label_located": "16000",
+    "name": "16000",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 901,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "20000",
+    "label_located": "20000",
+    "name": "20000",
+    "parentid": 900
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 885,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "50",
+    "label_located": "50",
+    "name": "50",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 879,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "63",
+    "label_located": "63",
+    "name": "63",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 873,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "80",
+    "label_located": "80",
+    "name": "80",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 867,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "100",
+    "label_located": "100",
+    "name": "100",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 861,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "125",
+    "label_located": "125",
+    "name": "125",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 855,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "160",
+    "label_located": "160",
+    "name": "160",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 849,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "200",
+    "label_located": "200",
+    "name": "200",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 843,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "250",
+    "label_located": "250",
+    "name": "250",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 837,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "315",
+    "label_located": "315",
+    "name": "315",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 831,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "400",
+    "label_located": "400",
+    "name": "400",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 825,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "500",
+    "label_located": "500",
+    "name": "500",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 819,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "630",
+    "label_located": "630",
+    "name": "630",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 813,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "800",
+    "label_located": "800",
+    "name": "800",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 807,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1000",
+    "label_located": "1000",
+    "name": "1000",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 801,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1250",
+    "label_located": "1250",
+    "name": "1250",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 795,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1600",
+    "label_located": "1600",
+    "name": "1600",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 789,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2000",
+    "label_located": "2000",
+    "name": "2000",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 783,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2500",
+    "label_located": "2500",
+    "name": "2500",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 777,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "3150",
+    "label_located": "3150",
+    "name": "3150",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 771,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "4000",
+    "label_located": "4000",
+    "name": "4000",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 765,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "5000",
+    "label_located": "5000",
+    "name": "5000",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 759,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "6300",
+    "label_located": "6300",
+    "name": "6300",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 753,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "8000",
+    "label_located": "8000",
+    "name": "8000",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 747,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "10000",
+    "label_located": "10000",
+    "name": "10000",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 741,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "12500",
+    "label_located": "12500",
+    "name": "12500",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 735,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "16000",
+    "label_located": "16000",
+    "name": "16000",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 729,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "20000",
+    "label_located": "20000",
+    "name": "20000",
+    "parentid": 728
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2777,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "50",
+    "label_located": "50",
+    "name": "50",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2771,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "63",
+    "label_located": "63",
+    "name": "63",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2765,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "80",
+    "label_located": "80",
+    "name": "80",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2759,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "100",
+    "label_located": "100",
+    "name": "100",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2753,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "125",
+    "label_located": "125",
+    "name": "125",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2747,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "160",
+    "label_located": "160",
+    "name": "160",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2741,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "200",
+    "label_located": "200",
+    "name": "200",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2735,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "250",
+    "label_located": "250",
+    "name": "250",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2729,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "315",
+    "label_located": "315",
+    "name": "315",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2723,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "400",
+    "label_located": "400",
+    "name": "400",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2717,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "500",
+    "label_located": "500",
+    "name": "500",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2711,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "630",
+    "label_located": "630",
+    "name": "630",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2705,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "800",
+    "label_located": "800",
+    "name": "800",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2699,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1000",
+    "label_located": "1000",
+    "name": "1000",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2693,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1250",
+    "label_located": "1250",
+    "name": "1250",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2687,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "1600",
+    "label_located": "1600",
+    "name": "1600",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2681,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2000",
+    "label_located": "2000",
+    "name": "2000",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2675,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "2500",
+    "label_located": "2500",
+    "name": "2500",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2669,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "3150",
+    "label_located": "3150",
+    "name": "3150",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2663,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "4000",
+    "label_located": "4000",
+    "name": "4000",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2657,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "5000",
+    "label_located": "5000",
+    "name": "5000",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2651,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "6300",
+    "label_located": "6300",
+    "name": "6300",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2645,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "8000",
+    "label_located": "8000",
+    "name": "8000",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2639,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "10000",
+    "label_located": "10000",
+    "name": "10000",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2633,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "12500",
+    "label_located": "12500",
+    "name": "12500",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2627,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "16000",
+    "label_located": "16000",
+    "name": "16000",
+    "parentid": 2620
+   },
+   {
+    "typeElement": 52,
+    "xmlIdElement": 2621,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "20000",
+    "label_located": "20000",
+    "name": "20000",
+    "parentid": 2620
+   }
+  ],
+  "ELEMENT_TYPE_SCENE_BDD_MATERIAUX": [
+   {
+    "typeElement": 34,
+    "xmlIdElement": 722,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Materials",
+    "label_located": "Materials",
+    "name": "Materials",
+    "parentid": 38
+   }
+  ],
+  "ELEMENT_TYPE_SCENE_BDD_MATERIAUX_APP": [
+   {
+    "typeElement": 35,
+    "xmlIdElement": 724,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Reference materials",
+    "label_located": "Reference materials",
+    "name": "Reference materials",
+    "parentid": 722
+   }
+  ],
+  "ELEMENT_TYPE_SCENE_BDD_MATERIAUX_APP_GROUP": [
+   {
+    "typeElement": 36,
+    "xmlIdElement": 725,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "I-SIMPA",
+    "label_located": "I-SIMPA",
+    "name": "I-SIMPA",
+    "parentid": 724
+   },
+   {
+    "typeElement": 36,
+    "xmlIdElement": 726,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Absorbing materials",
+    "label_located": "Absorbing materials",
+    "name": "Absorbing materials",
+    "parentid": 725
+   }
+  ],
+  "ELEMENT_TYPE_SCENE_BDD_MATERIAUX_APP_MATERIAU": [
+   {
+    "typeElement": 37,
+    "xmlIdElement": 2447,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "0% absorbing",
+    "label_located": "0% absorbing",
+    "name": "0% absorbing",
+    "parentid": 726
+   },
+   {
+    "typeElement": 37,
+    "xmlIdElement": 2275,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "10% absorbing",
+    "label_located": "10% absorbing",
+    "name": "10% absorbing",
+    "parentid": 726
+   },
+   {
+    "typeElement": 37,
+    "xmlIdElement": 2103,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "20% absorbing",
+    "label_located": "20% absorbing",
+    "name": "20% absorbing",
+    "parentid": 726
+   },
+   {
+    "typeElement": 37,
+    "xmlIdElement": 1931,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "30% absorbing",
+    "label_located": "30% absorbing",
+    "name": "30% absorbing",
+    "parentid": 726
+   },
+   {
+    "typeElement": 37,
+    "xmlIdElement": 1759,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "40% absorbing",
+    "label_located": "40% absorbing",
+    "name": "40% absorbing",
+    "parentid": 726
+   },
+   {
+    "typeElement": 37,
+    "xmlIdElement": 1587,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "50% absorbing",
+    "label_located": "50% absorbing",
+    "name": "50% absorbing",
+    "parentid": 726
+   },
+   {
+    "typeElement": 37,
+    "xmlIdElement": 1415,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "60% absorbing",
+    "label_located": "60% absorbing",
+    "name": "60% absorbing",
+    "parentid": 726
+   },
+   {
+    "typeElement": 37,
+    "xmlIdElement": 1243,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "70% absorbing",
+    "label_located": "70% absorbing",
+    "name": "70% absorbing",
+    "parentid": 726
+   },
+   {
+    "typeElement": 37,
+    "xmlIdElement": 1071,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "80% absorbing",
+    "label_located": "80% absorbing",
+    "name": "80% absorbing",
+    "parentid": 726
+   },
+   {
+    "typeElement": 37,
+    "xmlIdElement": 899,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "90% absorbing",
+    "label_located": "90% absorbing",
+    "name": "90% absorbing",
+    "parentid": 726
+   },
+   {
+    "typeElement": 37,
+    "xmlIdElement": 727,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "100% absorbing",
+    "label_located": "100% absorbing",
+    "name": "100% absorbing",
+    "parentid": 726
+   },
+   {
+    "typeElement": 37,
+    "xmlIdElement": 2619,
+    "expanded": true,
+    "userDestroyable": false,
+    "label": "Default",
+    "label_located": "Default",
+    "name": "Default",
+    "parentid": 725
+   }
+  ],
+  "ELEMENT_TYPE_SCENE_BDD_MATERIAUX_MATERIAU_RENDER": [
+   {
+    "typeElement": 78,
+    "xmlIdElement": 2617,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Display",
+    "label_located": "Display",
+    "name": "Display",
+    "parentid": 2447
+   },
+   {
+    "typeElement": 78,
+    "xmlIdElement": 2445,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Display",
+    "label_located": "Display",
+    "name": "Display",
+    "parentid": 2275
+   },
+   {
+    "typeElement": 78,
+    "xmlIdElement": 2273,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Display",
+    "label_located": "Display",
+    "name": "Display",
+    "parentid": 2103
+   },
+   {
+    "typeElement": 78,
+    "xmlIdElement": 2101,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Display",
+    "label_located": "Display",
+    "name": "Display",
+    "parentid": 1931
+   },
+   {
+    "typeElement": 78,
+    "xmlIdElement": 1929,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Display",
+    "label_located": "Display",
+    "name": "Display",
+    "parentid": 1759
+   },
+   {
+    "typeElement": 78,
+    "xmlIdElement": 1757,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Display",
+    "label_located": "Display",
+    "name": "Display",
+    "parentid": 1587
+   },
+   {
+    "typeElement": 78,
+    "xmlIdElement": 1585,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Display",
+    "label_located": "Display",
+    "name": "Display",
+    "parentid": 1415
+   },
+   {
+    "typeElement": 78,
+    "xmlIdElement": 1413,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Display",
+    "label_located": "Display",
+    "name": "Display",
+    "parentid": 1243
+   },
+   {
+    "typeElement": 78,
+    "xmlIdElement": 1241,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Display",
+    "label_located": "Display",
+    "name": "Display",
+    "parentid": 1071
+   },
+   {
+    "typeElement": 78,
+    "xmlIdElement": 1069,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Display",
+    "label_located": "Display",
+    "name": "Display",
+    "parentid": 899
+   },
+   {
+    "typeElement": 78,
+    "xmlIdElement": 897,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Display",
+    "label_located": "Display",
+    "name": "Display",
+    "parentid": 727
+   },
+   {
+    "typeElement": 78,
+    "xmlIdElement": 2789,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Display",
+    "label_located": "Display",
+    "name": "Display",
+    "parentid": 2619
+   }
+  ],
+  "ELEMENT_TYPE_SCENE_BDD_MATERIAUX_PROPMATERIAU": [
+   {
+    "typeElement": 41,
+    "xmlIdElement": 2611,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material description",
+    "label_located": "Material description",
+    "name": "Material description",
+    "parentid": 2447
+   },
+   {
+    "typeElement": 41,
+    "xmlIdElement": 2439,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material description",
+    "label_located": "Material description",
+    "name": "Material description",
+    "parentid": 2275
+   },
+   {
+    "typeElement": 41,
+    "xmlIdElement": 2267,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material description",
+    "label_located": "Material description",
+    "name": "Material description",
+    "parentid": 2103
+   },
+   {
+    "typeElement": 41,
+    "xmlIdElement": 2095,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material description",
+    "label_located": "Material description",
+    "name": "Material description",
+    "parentid": 1931
+   },
+   {
+    "typeElement": 41,
+    "xmlIdElement": 1923,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material description",
+    "label_located": "Material description",
+    "name": "Material description",
+    "parentid": 1759
+   },
+   {
+    "typeElement": 41,
+    "xmlIdElement": 1751,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material description",
+    "label_located": "Material description",
+    "name": "Material description",
+    "parentid": 1587
+   },
+   {
+    "typeElement": 41,
+    "xmlIdElement": 1579,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material description",
+    "label_located": "Material description",
+    "name": "Material description",
+    "parentid": 1415
+   },
+   {
+    "typeElement": 41,
+    "xmlIdElement": 1407,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material description",
+    "label_located": "Material description",
+    "name": "Material description",
+    "parentid": 1243
+   },
+   {
+    "typeElement": 41,
+    "xmlIdElement": 1235,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material description",
+    "label_located": "Material description",
+    "name": "Material description",
+    "parentid": 1071
+   },
+   {
+    "typeElement": 41,
+    "xmlIdElement": 1063,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material description",
+    "label_located": "Material description",
+    "name": "Material description",
+    "parentid": 899
+   },
+   {
+    "typeElement": 41,
+    "xmlIdElement": 891,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material description",
+    "label_located": "Material description",
+    "name": "Material description",
+    "parentid": 727
+   },
+   {
+    "typeElement": 41,
+    "xmlIdElement": 2783,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "Material description",
+    "label_located": "Material description",
+    "name": "Material description",
+    "parentid": 2619
+   }
+  ],
+  "ELEMENT_TYPE_SCENE_BDD_MATERIAUX_USER": [
+   {
+    "typeElement": 38,
+    "xmlIdElement": 723,
+    "expanded": false,
+    "userDestroyable": false,
+    "label": "User",
+    "label_located": "User",
+    "name": "User",
+    "parentid": 722
+   }
+  ],
+  "ELEMENT_TYPE_SCENE_BDD_MATERIAUX_USER_GROUP": [],
+  "ELEMENT_TYPE_SCENE_BDD_MATERIAUX_USER_MATERIAU": []
+ }
+}
