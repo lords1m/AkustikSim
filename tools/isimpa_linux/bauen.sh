@@ -14,9 +14,9 @@ if [ ! -d "$ZIEL/src/.git" ]; then
   git -C "$ZIEL/src" checkout -q FETCH_HEAD
   # SPPS ruft in RaySphere()/ParticuleFreeTranslation() abs() mit double auf; mit GCC greift
   # die int-Version, Wege < 1 m durch die Empfängerkugel werden zu 0 -> Punktempfänger falsch.
-  git -C "$ZIEL/src" apply "$HIER/spps_linux_abs.patch"
+  git -C "$ZIEL/src" apply "$HIER/spps_linux.patch"
 fi
 export ISIMPA_SRC="$ZIEL/src"
 cmake -S "$HIER" -B "$ZIEL/build" -DCMAKE_BUILD_TYPE=Release
-cmake --build "$ZIEL/build" -j"$(nproc)" --target spps tetgen meshconv gabe2json
+cmake --build "$ZIEL/build" -j"$(nproc)" --target spps tetgen meshconv gabe2json rscut2f32
 echo "fertig: $ZIEL/build"

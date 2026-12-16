@@ -93,8 +93,9 @@ def _baender(werte):
     return lambda f: werte[min(range(6), key=lambda k: abs(math.log(f / OKTAVEN[k])))]
 
 
-def config_schreiben(ordner, materialien, quelle, empfaenger, seed=1, teilchen=250000, dauer=3.0):
-    """materialien: {idMat: (alpha[6], s[6])}; quelle: (x, y, z); empfaenger: [(name, (x, y, z)), ...]."""
+def config_schreiben(ordner, materialien, quelle, empfaenger, seed=1, teilchen=250000, dauer=3.0, schnitte=()):
+    """materialien: {idMat: (alpha[6], s[6])}; quelle: (x, y, z); empfaenger: [(name, (x, y, z)), ...];
+    schnitte: Schnitt-Flächenempfänger [(name, a, b, c, aufloesung)] mit Eckpunkten a, b, c wie in I-Simpa."""
     ordner = Path(ordner)
     tree = ET.parse(VORLAGE)
     r = tree.getroot()
@@ -135,6 +136,15 @@ def config_schreiben(ordner, materialien, quelle, empfaenger, seed=1, teilchen=2
         for k, v in zip("xyz", p):
             el.set(k, str(v))
         rp.append(el)
+    rs = r.find("recepteurss")
+    for el in list(rs):
+        rs.remove(el)
+    for j, (name, a, b, c, res) in enumerate(schnitte, 1):
+        el = ET.SubElement(rs, "recepteur_surfacique_coupe", id=str(9500 + j), name=name, lbl=name,
+                           resolution=str(res))
+        for k, p in zip("abc", (a, b, c)):
+            for ax, v in zip("xyz", p):
+                el.set(k + ax, str(v))
     tree.write(ordner / "config.xml", encoding="utf-8", xml_declaration=True)
 
 
@@ -163,3 +173,11 @@ def empfaenger_lesen(ordner):
         cols = json.loads(r.stdout)[0]
         out[d.name] = {k: v for k, v in cols.items() if k.endswith(" Hz")}
     return out
+
+
+def schnitte_exportieren(ordner, ziel, band="1000 Hz"):
+    """Schnitt-Flächenempfänger eines Bandes -> ziel/<schnitt>.json/.f32 (Format von isimpa_export_schnitte.py)."""
+    ziel = Path(ziel)
+    ziel.mkdir(parents=True, exist_ok=True)
+    f = Path(ordner) / "Surface receiver" / band / "rs_cut.csbin"
+    subprocess.run([str(BIN / "rscut2f32"), str(f), str(ziel)], check=True, capture_output=True)

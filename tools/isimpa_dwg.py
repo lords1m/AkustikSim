@@ -23,6 +23,7 @@ Einbauten und Gäste sind Löcher im Vernetzungsgebiet (nur die Luft wird vernet
     python tools/isimpa_dwg.py vorbereiten [--teilchen 250000] [--dauer 2]
     python tools/isimpa_dwg.py rechnen [--parallel 4]
     python tools/isimpa_dwg.py auswerten
+    python tools/isimpa_dwg.py einzel                 # Bühnenquelle mit Schnitten für die Karten
 
 Die Läufe liegen unter $ISIMPA_WS/dwg (Standard ~/isimpa-runs/dwg); SPPS/tetgen aus tools/isimpa_linux/bauen.sh.
 """
@@ -87,6 +88,13 @@ SZENARIEN = {  # Name -> (stehend P/m² freie Bodenfläche, Belegung Sitzplätze
     "leer_vorhang": (0.0, 0.0, True), "halb_vorhang": (0.5, 0.5, True), "voll_vorhang": (1.0, 1.0, True),
     "gedraenge_vorhang": (2.0, 1.0, True),
 }
+# Einzelquelle für Karten und Echogramme, Positionen wie im bisherigen Bericht (Quelle Bühne, R1-R4)
+EINZEL_QUELLE = (9.74, 3.24, 1.7)
+EINZEL_EMPF = [("Receiver 1", (4.74, 3.09, 1.2)), ("Receiver 2", (2.11, 2.14, 1.2)), ("Receiver 3", (2.71, 7.15, 1.6)),
+               ("Receiver 4", (6.89, 1.19, 1.6))]  # Namen wie in I-Simpa (Diagramm-Werkzeuge)
+EINZEL_NAMEN = ["bar_hocker", "bank_links", "fluegel_hinten", "raummitte_fenster"]
+SCHNITTE = [("Grundriss_z120", (12.5, 0, 1.2), (0, 0, 1.2), (0, 9.0, 1.2), 0.2),
+            ("Laengsschnitt_y324", (12.5, 3.24, 0), (0, 3.24, 0), (0, 3.24, H), 0.1)]
 BANDS = ["125 Hz", "250 Hz", "500 Hz", "1000 Hz", "2000 Hz", "4000 Hz"]
 Z_QUELLE, Z_EMPF = 1.5, 1.2
 N_QUELLEN, N_EMPF = 50, 24
@@ -305,11 +313,14 @@ def _streuen(region, n, size, gap, rng, andere=()):
     return out
 
 
-def gaeste(fp, gesetzt, dichte, belegung, seed=1):
-    """(stehend, sitzend) als Liste (Polygon, z0, z1); Rechenweg wie tools/isimpa_geometrie.py."""
+def gaeste(fp, gesetzt, dichte, belegung, seed=1, frei_um=()):
+    """(stehend, sitzend) als Liste (Polygon, z0, z1); Rechenweg wie tools/isimpa_geometrie.py.
+    frei_um: Punkte, um die 0,45 m frei bleiben (Quelle/Empfänger der Einzelquellen-Läufe)."""
     rng = random.Random(seed)
     blockiert = unary_union([q for _, q, z0, _ in gesetzt if z0 < 1.70])
     frei = fp.buffer(-0.08, join_style="mitre").difference(blockiert.buffer(0.05))
+    sperre = unary_union([Point(p[:2]).buffer(0.45) for p in frei_um]) if frei_um else Polygon()
+    frei = frei.difference(sperre)
     n_st = int(round(dichte * frei.area))
     stehend = [(b, GAP, 1.70) for b in _streuen(frei, n_st, (0.45, 0.28), 0.02, rng)]
     sitzend, ziel_si = [], 0
@@ -321,7 +332,8 @@ def gaeste(fp, gesetzt, dichte, belegung, seed=1):
             darueber = [r for _, r, r0, r1 in gesetzt if r0 < z1 + 0.85 + GAP and r1 > z1 + GAP and r.intersects(q.buffer(0.3))]
             n = int(round(belegung * q.buffer(-0.01).area * 3.3))
             ziel_si += n
-            sitzend += [(b, z1 + GAP, z1 + 0.85) for b in _streuen(q.buffer(-0.01), n, (0.42, 0.30), 0.02, rng, darueber)]
+            sitz = q.buffer(-0.01).difference(sperre)
+            sitzend += [(b, z1 + GAP, z1 + 0.85) for b in _streuen(sitz, n, (0.42, 0.30), 0.02, rng, darueber)]
     return stehend, sitzend, {"stehend": len(stehend), "stehend_ziel": n_st, "frei_m2": round(frei.area, 1),
                               "sitzend": len(sitzend), "sitzend_ziel": ziel_si}
 
@@ -339,13 +351,13 @@ def material_spektren():
     return out
 
 
-def szenario_modell(name, V=None, G=None):
+def szenario_modell(name, V=None, G=None, frei_um=()):
     if V is None:
         V, G = lies_obj()
     dichte, belegung, vorhang = SZENARIEN[name]
     fp, waende = huelle(V, G, vorhang)
     gesetzt = einbauten_platzieren(fp, bauteile(V, G))
-    stehend, sitzend, info = gaeste(fp, gesetzt, dichte, belegung)
+    stehend, sitzend, info = gaeste(fp, gesetzt, dichte, belegung, frei_um=frei_um)
     ids = material_ids()
     plc = PLC()
     ring = list(fp.exterior.coords)[:-1]
@@ -626,6 +638,58 @@ def auswerten(_a):
               f" | C80 {k['C80']['median']:.1f} dB | D50 {k['D50']['median']:.0f} %")
 
 
+def einzel(a):
+    """Je Szenario ein Lauf mit der Bühnenquelle, R1-R4 und Schnittebenen (z = 1,2 m, y = 3,24 m),
+    Gäste mit 0,45 m Abstand zu Quelle und Empfängern. Export für isimpa_karten/kennwerte/vergleich."""
+    V, G = lies_obj()
+    mats = material_spektren()
+    basis = WS / "einzel"
+    laeufe = []
+    for name in SZENARIEN:
+        d = basis / name
+        if (d / "fertig").exists():
+            continue
+        plc, fp, gesetzt, gast, info = szenario_modell(name, V, G, frei_um=[EINZEL_QUELLE] + [p for _, p in EINZEL_EMPF])
+        print(name, lauf.vernetzen_plc(plc.P, plc.F, plc.holes, d), "Gäste", info["stehend"], "+", info["sitzend"],
+              flush=True)
+        lauf.config_schreiben(d, mats, EINZEL_QUELLE, EINZEL_EMPF, seed=1, teilchen=a.teilchen, dauer=3.0,
+                              schnitte=SCHNITTE)
+        laeufe.append(d)
+
+    def run(d):
+        t0 = time.time()
+        ok = lauf.rechnen(d)
+        if ok:
+            rec = lauf.empfaenger_lesen(d)
+            rec["_dt"] = 0.01
+            for b in BANDS:
+                z = basis / "_export" / d.name / b
+                lauf.schnitte_exportieren(d, z, b)
+                (z / "empfaenger.json").write_text(json.dumps(rec))
+            (d / "fertig").write_text("ok")
+            import shutil
+            for sub in ("Surface receiver", "Punctual receivers", "Intensity animation"):
+                shutil.rmtree(d / sub, ignore_errors=True)
+        return d, ok, time.time() - t0
+    with ThreadPoolExecutor(a.parallel) as ex:
+        for d, ok, s in ex.map(run, laeufe):
+            print(d.name, "ok" if ok else "FEHLER", f"{s:.0f} s", flush=True)
+    # Raum-JSON für die Diagramm-Werkzeuge
+    fp, _ = huelle(V, G, False)
+    gesetzt = einbauten_platzieren(fp, bauteile(V, G))
+    raum = {"_info": "Rechenmodell aus der DWG (tools/isimpa_dwg.py), nur für Diagramme",
+            "room": {"type": "grundriss", "height": H, "footprint": [list(map(lambda c: round(c, 3), p))
+                                                                     for p in list(fp.exterior.coords)[:-1]],
+                     "obstacles": [{"name": g, "footprint": [[round(x, 3), round(y, 3)] for x, y in
+                                                             list(q.exterior.coords)[:-1]]}
+                                   for g, q, z0, z1 in gesetzt if z0 < 1.0 and q.area > 0.05],
+                     "wall_panels": [{"name": "vorhang", "line": [[VORHANG["x"][0], 0.0], [VORHANG["x"][1], 0.0]],
+                                      "z": list(VORHANG["z"])}]},
+            "source": {"name": "buehne", "position": list(EINZEL_QUELLE)},
+            "receivers": [{"name": n, "position": list(p)} for n, (_, p) in zip(EINZEL_NAMEN, EINZEL_EMPF)]}
+    (OUT / "raum_diagramme.json").write_text(json.dumps(raum, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -640,8 +704,11 @@ def main():
     p.add_argument("--parallel", type=int, default=os.cpu_count())
     p.add_argument("--muster", default="[!_]*/q*")
     sp.add_parser("auswerten")
+    p = sp.add_parser("einzel")
+    p.add_argument("--teilchen", type=int, default=1000000)
+    p.add_argument("--parallel", type=int, default=os.cpu_count())
     a = ap.parse_args()
-    {"modell": modell, "positionen": positionen, "vorbereiten": vorbereiten, "rechnen": rechnen,
+    {"einzel": einzel, "modell": modell, "positionen": positionen, "vorbereiten": vorbereiten, "rechnen": rechnen,
      "auswerten": auswerten}[a.cmd](a)
 
 
