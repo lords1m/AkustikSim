@@ -16,7 +16,7 @@ from pathlib import Path
 
 WINDOWS = os.name == "nt"
 # Linux: selbst gebaute Programme (bauen.sh); Windows: spps.exe/tetgen.exe der I-Simpa-Installation,
-# meshconv/gabe2json als simpa_win.py mit dem Python von I-Simpa (libsimpa).
+# meshconv/gabe2json/rscut2f32 als simpa_win.py mit dem Python von I-Simpa (libsimpa).
 BIN = Path(os.environ.get("ISIMPA_BIN", r"C:\Program Files\I-SIMPA" if WINDOWS
                           else Path.home() / ".cache" / "isimpa-linux" / "build"))
 
@@ -26,7 +26,7 @@ def _prog(name):
         return [str(BIN / name)]
     if name in ("spps", "tetgen"):
         return [str(BIN / f"{name}.exe")]
-    if name in ("meshconv", "gabe2json"):
+    if name in ("meshconv", "gabe2json", "rscut2f32"):
         return [str(BIN / "python.exe"), str(Path(__file__).with_name("simpa_win.py")), name]
     raise NotImplementedError(f"{name} gibt es unter Windows nicht (nur Linux-Build)")
 VORLAGE = Path(__file__).with_name("config_vorlage.xml")

@@ -126,5 +126,33 @@ def gabe2json(argv):
     json.dump(res, sys.stdout)
 
 
+def rscut2f32(argv):
+    """rs_cut.csbin -> AUSGABE/<schnitt>.json (Dreiecke, dt, n_t) + <schnitt>.f32 (Energie [Dreieck x Zeitschritt])."""
+    import array
+    path, out = argv[0], argv[1]
+    d = ls.rsurf_data()
+    if not ls.rsurf_io.Load(path, d):
+        sys.exit(f"nicht lesbar: {path}")
+    nodes = []
+    for i in range(d.GetNodesCount()):
+        p = d.GetNodePositionValue(i)  # vec3: nicht iterieren (kein Bounds-Check)
+        nodes.append([p[0], p[1], p[2]])
+    nt = d.GetTimeStepCount()
+    for r in range(d.GetRsCount()):
+        name = d.GetRsName(r)
+        nf = d.GetRsFaceCount(r)
+        tris, e = [], array.array("f", [0.0]) * (nf * nt)
+        for f in range(nf):
+            v = d.GetFaceVertices(r, f)
+            tris.append([nodes[v[0]], nodes[v[1]], nodes[v[2]]])
+            for k in range(d.GetFaceRecordCount(r, f)):
+                e[f * nt + d.GetFaceTimeStep(r, f, k)] += d.GetFaceEnergy(r, f, k)
+        with open(os.path.join(out, name + ".json"), "w") as fh:
+            json.dump({"name": name, "dt": d.GetTimeStep(), "n_t": nt, "dreiecke": tris}, fh)
+        with open(os.path.join(out, name + ".f32"), "wb") as fh:
+            e.tofile(fh)
+        print(f"{name} {nf} Dreiecke, {nt} Zeitschritte")
+
+
 if __name__ == "__main__":
-    {"meshconv": meshconv, "gabe2json": gabe2json}[sys.argv[1]](sys.argv[2:])
+    {"meshconv": meshconv, "gabe2json": gabe2json, "rscut2f32": rscut2f32}[sys.argv[1]](sys.argv[2:])
