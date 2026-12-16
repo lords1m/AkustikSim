@@ -1,0 +1,51 @@
+newmtl ABLAGE
+Kd 0.30 0.65 0.75
+
+newmtl BANK
+Kd 0.25 0.65 0.30
+
+newmtl BODEN
+Kd 0.72 0.55 0.35
+
+newmtl DECKE
+Kd 0.92 0.92 0.92
+
+newmtl FASSADE_GLAS
+Kd 0.45 0.80 0.95
+
+newmtl FENSTERBANK
+Kd 0.60 0.60 0.60
+
+newmtl HOCHBANK
+Kd 0.10 0.45 0.25
+
+newmtl LAMELLEN
+Kd 0.55 0.35 0.15
+
+newmtl OEFFNUNG
+Kd 0.85 0.35 0.85
+
+newmtl PODEST_BUEHNE
+Kd 0.95 0.65 0.20
+
+newmtl REGAL
+Kd 0.60 0.35 0.75
+
+newmtl RUECKBUFFET
+Kd 0.65 0.65 0.20
+
+newmtl TRESEN_KORPUS
+Kd 0.90 0.85 0.25
+
+newmtl TRESEN_PLATTE
+Kd 0.75 0.60 0.10
+
+newmtl WAND
+Kd 0.75 0.75 0.72
+
+newmtl WAND_BUEHNE
+Kd 0.80 0.25 0.20
+
+newmtl WINDFANG
+Kd 0.25 0.35 0.85
+
