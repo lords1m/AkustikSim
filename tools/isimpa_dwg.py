@@ -22,16 +22,24 @@ Einbauten und Gäste sind Löcher im Vernetzungsgebiet (nur die Luft wird vernet
     python tools/isimpa_dwg.py positionen
     python tools/isimpa_dwg.py vorbereiten [--teilchen 250000] [--dauer 2]
     python tools/isimpa_dwg.py rechnen [--parallel 4]
+    python tools/isimpa_dwg.py sichern                # fertige Läufe + Netze nach isimpa/paerchen_dwg/
     python tools/isimpa_dwg.py auswerten
     python tools/isimpa_dwg.py einzel                 # Bühnenquelle mit Schnitten für die Karten
 
 Die Läufe liegen unter $ISIMPA_WS/dwg (Standard ~/isimpa-runs/dwg); SPPS/tetgen aus tools/isimpa_linux/bauen.sh.
+Fertige Läufe aus isimpa/paerchen_dwg/laeufe/ werden nicht neu vorbereitet oder gerechnet, die Auswertung liest
+sie mit. Weiterrechnen auf einem anderen Rechner (nimmt die Netze aus isimpa/paerchen_dwg/netze/):
+
+    python tools/isimpa_dwg.py vorbereiten && python tools/isimpa_dwg.py rechnen
+    python tools/isimpa_dwg.py sichern && python tools/isimpa_dwg.py auswerten
 """
 import argparse
+import gzip
 import json
 import math
 import os
 import random
+import shutil
 import sys
 import time
 from collections import defaultdict
@@ -54,6 +62,8 @@ from isimpa_mehrquellen import kennwerte  # noqa: E402
 OBJ = ROOT / "modelle" / "paerchen_gastraum" / "paerchen_gastraum.obj"
 OUT = ROOT / "isimpa" / "paerchen_dwg"
 WS = Path(os.environ.get("ISIMPA_WS", Path.home() / "isimpa-runs")) / "dwg"
+ARCHIV = OUT / "laeufe"   # fertige Läufe im Repo: <szenario>/qNN.json.gz (= empfaenger.json)
+NETZE = OUT / "netze"     # die 8 Netze der Läufe (mesh.cbin, tetramesh.mbin)
 MATERIALS = json.loads((ROOT / "materials.json").read_text(encoding="utf-8"))
 
 H = 3.20
@@ -525,23 +535,65 @@ def zeichne_positionen(fp, blockiert, frei, q, e, voll):
     plt.close(fig)
 
 
+def _archiv(name, k):
+    return ARCHIV / name / f"q{k:02d}.json.gz"
+
+
+def _ergebnis(name, k):
+    """empfaenger.json eines Laufs aus dem Arbeitsordner, sonst aus dem Archiv im Repo."""
+    f = WS / name / f"q{k:02d}" / "empfaenger.json"
+    if f.exists():
+        return json.loads(f.read_text())
+    g = _archiv(name, k)
+    if g.exists():
+        with gzip.open(g, "rt") as fh:
+            return json.load(fh)
+    return None
+
+
+def sichern(_a):
+    """Fertige Läufe und Netze aus dem Arbeitsordner ins Repo kopieren."""
+    n = 0
+    for name in SZENARIEN:
+        for f in sorted(WS.glob(f"{name}/q*/empfaenger.json")):
+            g = _archiv(name, int(f.parent.name[1:]))
+            if g.exists():
+                continue
+            g.parent.mkdir(parents=True, exist_ok=True)
+            with open(g, "wb") as roh, gzip.GzipFile(fileobj=roh, mode="wb", compresslevel=9, mtime=0) as gz:
+                gz.write(f.read_bytes())
+            n += 1
+        netz = WS / "_netze" / name
+        if (netz / "tetramesh.mbin").exists():
+            (NETZE / name).mkdir(parents=True, exist_ok=True)
+            for datei in ("mesh.cbin", "tetramesh.mbin"):
+                shutil.copyfile(netz / datei, NETZE / name / datei)
+    fertig = {name: len(list((ARCHIV / name).glob("q*.json.gz"))) for name in SZENARIEN}
+    print("gesichert:", n, "neu;", fertig, "von je", N_QUELLEN)
+
+
 def vorbereiten(a):
     pos = json.loads((OUT / "positionen.json").read_text(encoding="utf-8"))
     mats = material_spektren()
     n = 0
     for name in SZENARIEN:
         netz = WS / "_netze" / name
+        if not (netz / "tetramesh.mbin").exists():
+            netz = NETZE / name  # Netze der bisherigen Läufe aus dem Repo
         pv = pos["szenarien"][name]
         emp = [(f"E{j:02d}", p) for j, p in enumerate(pv["empfaenger"], 1)]
         for k, qp in enumerate(pv["quellen"], 1):
             d = WS / name / f"q{k:02d}"
-            if (d / "config.xml").exists():
+            if (d / "config.xml").exists() or _archiv(name, k).exists():
                 continue
             d.mkdir(parents=True, exist_ok=True)
             for f in ("mesh.cbin", "tetramesh.mbin"):
                 if (d / f).exists():
                     (d / f).unlink()
-                os.link(netz / f, d / f)
+                try:
+                    os.link(netz / f, d / f)
+                except OSError:
+                    shutil.copyfile(netz / f, d / f)
             lauf.config_schreiben(d, mats, qp, emp, seed=k, teilchen=a.teilchen, dauer=a.dauer)
             n += 1
     print("vorbereitet:", n, "neu,", sum(1 for _ in WS.glob("*/q*/config.xml")), "insgesamt")
@@ -555,13 +607,13 @@ def _rechne(d):
         rec["_dt"] = 0.01
         (d / "empfaenger.json").write_text(json.dumps(rec))
         for sub in ("Punctual receivers", "Surface receiver", "Intensity animation"):
-            import shutil
             shutil.rmtree(d / sub, ignore_errors=True)
     return d, ok, time.time() - t0
 
 
 def rechnen(a):
-    offen = sorted(d.parent for d in WS.glob(a.muster + "/config.xml") if not (d.parent / "empfaenger.json").exists())
+    offen = sorted(d.parent for d in WS.glob(a.muster + "/config.xml") if not (d.parent / "empfaenger.json").exists()
+                   and not _archiv(d.parent.parent.name, int(d.parent.name[1:])).exists())
     # Quellen reihum über die Szenarien, damit Zwischenstände in allen Szenarien wachsen
     offen.sort(key=lambda d: (d.name, d.parent.name))
     print(len(offen), "Läufe offen", flush=True)
@@ -580,10 +632,9 @@ def auswerten(_a):
         Q, E = np.array(pos["szenarien"][var]["quellen"]), np.array(pos["szenarien"][var]["empfaenger"])
         roh = []
         for k in range(1, len(Q) + 1):
-            f = WS / var / f"q{k:02d}" / "empfaenger.json"
-            if not f.exists():
+            rec = _ergebnis(var, k)
+            if rec is None:
                 continue
-            rec = json.loads(f.read_text())
             dt = rec.pop("_dt", 0.01)
             for name, bands in rec.items():
                 j = int(name[1:]) - 1
@@ -667,7 +718,6 @@ def einzel(a):
                 lauf.schnitte_exportieren(d, z, b)
                 (z / "empfaenger.json").write_text(json.dumps(rec))
             (d / "fertig").write_text("ok")
-            import shutil
             for sub in ("Surface receiver", "Punctual receivers", "Intensity animation"):
                 shutil.rmtree(d / sub, ignore_errors=True)
         return d, ok, time.time() - t0
@@ -704,12 +754,13 @@ def main():
     p.add_argument("--parallel", type=int, default=os.cpu_count())
     p.add_argument("--muster", default="[!_]*/q*")
     sp.add_parser("auswerten")
+    sp.add_parser("sichern")
     p = sp.add_parser("einzel")
     p.add_argument("--teilchen", type=int, default=1000000)
     p.add_argument("--parallel", type=int, default=os.cpu_count())
     a = ap.parse_args()
     {"einzel": einzel, "modell": modell, "positionen": positionen, "vorbereiten": vorbereiten, "rechnen": rechnen,
-     "auswerten": auswerten}[a.cmd](a)
+     "auswerten": auswerten, "sichern": sichern}[a.cmd](a)
 
 
 if __name__ == "__main__":
