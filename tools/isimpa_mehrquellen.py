@@ -40,7 +40,9 @@ ROOT = Path(__file__).resolve().parent.parent
 ROOM = ROOT / "rooms" / "paerchen_gastraum.json"
 MODELL = ROOT / "isimpa" / "paerchen"
 OUT = MODELL / "mehrquellen"
-WS = Path.home() / "Documents" / "isimpa-mcp-runs"
+# Arbeitsordner der Läufe; ohne lokale Läufe: ISIMPA_WS auf das Ziel von
+# "tools/isimpa_rohdaten.py entpacken" setzen.
+WS = Path(os.environ.get("ISIMPA_WS", Path.home() / "Documents" / "isimpa-mcp-runs"))
 ARBEIT = WS / "mehrquellen"
 SPPS = Path(r"C:\Program Files\I-SIMPA\spps.exe")
 
