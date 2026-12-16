@@ -14,7 +14,21 @@ import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-BIN = Path(os.environ.get("ISIMPA_BIN", Path.home() / ".cache" / "isimpa-linux" / "build"))
+WINDOWS = os.name == "nt"
+# Linux: selbst gebaute Programme (bauen.sh); Windows: spps.exe/tetgen.exe der I-Simpa-Installation,
+# meshconv/gabe2json als simpa_win.py mit dem Python von I-Simpa (libsimpa).
+BIN = Path(os.environ.get("ISIMPA_BIN", r"C:\Program Files\I-SIMPA" if WINDOWS
+                          else Path.home() / ".cache" / "isimpa-linux" / "build"))
+
+
+def _prog(name):
+    if not WINDOWS:
+        return [str(BIN / name)]
+    if name in ("spps", "tetgen"):
+        return [str(BIN / f"{name}.exe")]
+    if name in ("meshconv", "gabe2json"):
+        return [str(BIN / "python.exe"), str(Path(__file__).with_name("simpa_win.py")), name]
+    raise NotImplementedError(f"{name} gibt es unter Windows nicht (nur Linux-Build)")
 VORLAGE = Path(__file__).with_name("config_vorlage.xml")
 OKTAVEN = [125, 250, 500, 1000, 2000, 4000]
 
@@ -43,10 +57,10 @@ def vernetzen(dreiecke, ordner, qualitaet=2.0, max_volumen=None):
     poly += ["0", "0"]
     (ordner / "scene_mesh.poly").write_text("\n".join(poly) + "\n")
     arg = f"-pq{qualitaet}AnQ" + (f"a{max_volumen}" if max_volumen else "")
-    r = subprocess.run([str(BIN / "tetgen"), arg, "scene_mesh.poly"], cwd=ordner, capture_output=True, text=True)
+    r = subprocess.run([*_prog("tetgen"), arg, "scene_mesh.poly"], cwd=ordner, capture_output=True, text=True)
     if r.returncode != 0 or not (ordner / "scene_mesh.1.ele").exists():
         raise RuntimeError("tetgen: " + r.stdout[-2000:] + r.stderr[-2000:])
-    r = subprocess.run([str(BIN / "meshconv"), "modell.txt", "scene_mesh.1", "."], cwd=ordner,
+    r = subprocess.run([*_prog("meshconv"), "modell.txt", "scene_mesh.1", "."], cwd=ordner,
                        capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError("meshconv: " + r.stdout + r.stderr)
@@ -76,10 +90,10 @@ def vernetzen_plc(punkte, facetten, loecher, ordner, qualitaet=None, max_volumen
     (ordner / "scene_mesh.poly").write_text("\n".join(poly) + "\n")
     (ordner / "material.txt").write_text("\n".join([str(len(facetten))] + [str(m) for _, m in facetten]) + "\n")
     arg = "-p" + (f"q{qualitaet}" if qualitaet else "") + "nQ" + (f"a{max_volumen}" if max_volumen else "")
-    r = subprocess.run([str(BIN / "tetgen"), arg, "scene_mesh.poly"], cwd=ordner, capture_output=True, text=True)
+    r = subprocess.run([*_prog("tetgen"), arg, "scene_mesh.poly"], cwd=ordner, capture_output=True, text=True)
     if r.returncode != 0 or not (ordner / "scene_mesh.1.ele").exists():
         raise RuntimeError("tetgen: " + r.stdout[-3000:] + r.stderr[-2000:])
-    r = subprocess.run([str(BIN / "meshconv"), "--facetten", "material.txt", "scene_mesh.1", "."], cwd=ordner,
+    r = subprocess.run([*_prog("meshconv"), "--facetten", "material.txt", "scene_mesh.1", "."], cwd=ordner,
                        capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError("meshconv: " + r.stdout + r.stderr)
@@ -99,11 +113,14 @@ def config_schreiben(ordner, materialien, quelle, empfaenger, seed=1, teilchen=2
     ordner = Path(ordner)
     tree = ET.parse(VORLAGE)
     r = tree.getroot()
-    r.set("workingdirectory", str(ordner.resolve()) + "/")
     sim = r.find("simulation")
-    for k in ("recepteurss_directory", "particules_directory"):
-        sim.set(k, sim.get(k).replace("\\", "/"))
-    sim.set("directivities_directory", str(ordner.resolve()) + "/")
+    if WINDOWS:  # Pfade wie in den GUI-Läufen, Richtcharakteristiken aus der I-Simpa-Installation
+        r.set("workingdirectory", str(ordner.resolve()) + "\\")
+    else:
+        r.set("workingdirectory", str(ordner.resolve()) + "/")
+        for k in ("recepteurss_directory", "particules_directory"):
+            sim.set(k, sim.get(k).replace("\\", "/"))
+        sim.set("directivities_directory", str(ordner.resolve()) + "/")
     sim.set("nbparticules", str(teilchen))
     sim.set("random_seed", str(seed))
     sim.set("duree_simulation", str(dauer))
@@ -151,7 +168,7 @@ def config_schreiben(ordner, materialien, quelle, empfaenger, seed=1, teilchen=2
 def rechnen(ordner):
     ordner = Path(ordner)
     with open(ordner / "solver.log", "wb") as log:
-        subprocess.run([str(BIN / "spps"), str((ordner / "config.xml").resolve())], cwd=ordner,
+        subprocess.run([*_prog("spps"), str((ordner / "config.xml").resolve())], cwd=ordner,
                        stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
     return fertig(ordner)
 
@@ -169,7 +186,7 @@ def empfaenger_lesen(ordner):
         f = d / "Sound level.recp"
         if not f.exists():
             continue
-        r = subprocess.run([str(BIN / "gabe2json"), str(f)], capture_output=True, text=True, check=True)
+        r = subprocess.run([*_prog("gabe2json"), str(f)], capture_output=True, text=True, check=True)
         cols = json.loads(r.stdout)[0]
         out[d.name] = {k: v for k, v in cols.items() if k.endswith(" Hz")}
     return out
@@ -180,4 +197,4 @@ def schnitte_exportieren(ordner, ziel, band="1000 Hz"):
     ziel = Path(ziel)
     ziel.mkdir(parents=True, exist_ok=True)
     f = Path(ordner) / "Surface receiver" / band / "rs_cut.csbin"
-    subprocess.run([str(BIN / "rscut2f32"), str(f), str(ziel)], check=True, capture_output=True)
+    subprocess.run([*_prog("rscut2f32"), str(f), str(ziel)], check=True, capture_output=True)
