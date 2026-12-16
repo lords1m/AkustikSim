@@ -15,6 +15,10 @@
   "absorber_5cm":       {"absorption": [0.20, 0.65, 0.90, 0.95, 0.95, 0.90], "scattering": [0.10, 0.15, 0.20, 0.25, 0.30, 0.35]},
   "holz_lackiert":      {"absorption": [0.05, 0.04, 0.04, 0.04, 0.04, 0.05], "scattering": [0.10, 0.10, 0.15, 0.20, 0.25, 0.30]},
   "sitzbank_gepolstert":{"absorption": [0.10, 0.20, 0.30, 0.40, 0.45, 0.45], "scattering": [0.20, 0.30, 0.40, 0.50, 0.60, 0.60]},
+  "person_stehend":     {"_info": "Oberfläche eines einzelnen Personen-Quaders (0,45 x 0,28 x 1,70 m, ca. 2,7 m² Oberfläche) für tools/isimpa_geometrie.py --personen. alpha = A_Person / 2,7 m² mit der äquivalenten Absorptionsfläche einer stehenden, bekleideten Person A = 0,15/0,30/0,50/0,70/0,80/0,80 m² (Richtwerte aus Tabellen).",
+                         "absorption": [0.06, 0.11, 0.19, 0.26, 0.30, 0.30], "scattering": [0.30, 0.50, 0.70, 0.70, 0.70, 0.70]},
+  "filzvorhang_vor_glas": {"_info": "Zugezogener Filzvorhang (ca. 3–5 mm, leicht gerafft) mit 10–15 cm Luftabstand vor Fensterglas, als eine Fläche: Vorhang-Richtwerte α_V = 0,08/0,22/0,45/0,65/0,72/0,72 kombiniert mit dem Glas dahinter (1 − (1 − α_V)(1 − α_Glas)). Richtwerte – durch Herstellerdaten ersetzen.",
+                         "absorption": [0.40, 0.42, 0.55, 0.69, 0.74, 0.73], "scattering": [0.10, 0.15, 0.20, 0.30, 0.40, 0.50]},
   "publikum_stehend":   {"_info": "Grobe Näherung: stehende Gäste (~1 Person/m²) als absorbierende Bodenfläche",
                          "absorption": [0.20, 0.35, 0.55, 0.70, 0.75, 0.75], "scattering": [0.60, 0.70, 0.80, 0.80, 0.80, 0.80]}
 }

@@ -300,6 +300,17 @@
     "tolerance": 0.1
    }
   ],
+  "wall_panels": [
+   {
+    "_info": "Filzvorhang zugezogen vor der großen Fensterfront rechts vom Windfang (x ≈ 6,3–10,9 m laut Planmodell), hängt bis ca. 80 cm über dem Boden. Nur mit tools/isimpa_geometrie.py --variante vorhang.",
+    "variante": "vorhang",
+    "name": "vorhang",
+    "material": "filzvorhang_vor_glas",
+    "line": [[6.3, 0.0], [10.95, 0.0]],
+    "z": [0.8, 3.5],
+    "tolerance": 0.1
+   }
+  ],
   "obstacles": [
    {
     "name": "theke",

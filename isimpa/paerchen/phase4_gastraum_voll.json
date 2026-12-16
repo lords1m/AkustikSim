@@ -1,0 +1,198 @@
+{
+ "log": [
+  "importscene -> True",
+  "28 Gruppen mit Material",
+  "Quelle angelegt",
+  "Empfaenger: [('bar_hocker', 'Receiver 1'), ('bank_links', 'Receiver 2'), ('fluegel_hinten', 'Receiver 3'), ('raummitte_fenster', 'Receiver 4')]",
+  "SPPS-Erstlauf: 20000 Partikel, 2 s",
+  "Projekt gespeichert: gastraum_voll.proj"
+ ],
+ "gruppen": [
+  {
+   "label": "BANK_LINKS",
+   "klasse": "sitzbank",
+   "aire_m2": null,
+   "idmat": 19
+  },
+  {
+   "label": "BANK_LINKS",
+   "klasse": "sitzbank",
+   "aire_m2": null,
+   "idmat": 19
+  },
+  {
+   "label": "BANK_RECHT",
+   "klasse": "sitzbank",
+   "aire_m2": null,
+   "idmat": 19
+  },
+  {
+   "label": "BANK_RECHT",
+   "klasse": "sitzbank",
+   "aire_m2": null,
+   "idmat": 19
+  },
+  {
+   "label": "BODEN",
+   "klasse": "boden",
+   "aire_m2": null,
+   "idmat": 22
+  },
+  {
+   "label": "BODEN",
+   "klasse": "boden",
+   "aire_m2": null,
+   "idmat": 22
+  },
+  {
+   "label": "BUEHNE",
+   "klasse": "buehne",
+   "aire_m2": null,
+   "idmat": 23
+  },
+  {
+   "label": "BUEHNE",
+   "klasse": "buehne",
+   "aire_m2": null,
+   "idmat": 23
+  },
+  {
+   "label": "DECKE",
+   "klasse": "putz",
+   "aire_m2": null,
+   "idmat": 25
+  },
+  {
+   "label": "DECKE",
+   "klasse": "putz",
+   "aire_m2": null,
+   "idmat": 25
+  },
+  {
+   "label": "FASSADE",
+   "klasse": "glas",
+   "aire_m2": null,
+   "idmat": 21
+  },
+  {
+   "label": "FASSADE",
+   "klasse": "glas",
+   "aire_m2": null,
+   "idmat": 21
+  },
+  {
+   "label": "PERSONEN",
+   "klasse": "person",
+   "aire_m2": null,
+   "idmat": 24
+  },
+  {
+   "label": "PERSONEN",
+   "klasse": "person",
+   "aire_m2": null,
+   "idmat": 24
+  },
+  {
+   "label": "RUECKBUFFE",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 20
+  },
+  {
+   "label": "RUECKBUFFE",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 20
+  },
+  {
+   "label": "SCHRANK_BU",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 20
+  },
+  {
+   "label": "SCHRANK_BU",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 20
+  },
+  {
+   "label": "SCHRANK_FA",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 20
+  },
+  {
+   "label": "SCHRANK_FA",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 20
+  },
+  {
+   "label": "STEHTRESEN",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 20
+  },
+  {
+   "label": "STEHTRESEN",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 20
+  },
+  {
+   "label": "THEKE",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 20
+  },
+  {
+   "label": "THEKE",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 20
+  },
+  {
+   "label": "WAENDE",
+   "klasse": "putz",
+   "aire_m2": null,
+   "idmat": 25
+  },
+  {
+   "label": "WAENDE",
+   "klasse": "putz",
+   "aire_m2": null,
+   "idmat": 25
+  },
+  {
+   "label": "WANDTRESEN",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 20
+  },
+  {
+   "label": "WANDTRESEN",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 20
+  }
+ ],
+ "empfaenger": [
+  {
+   "name": "bar_hocker",
+   "label": "Receiver 1"
+  },
+  {
+   "name": "bank_links",
+   "label": "Receiver 2"
+  },
+  {
+   "name": "fluegel_hinten",
+   "label": "Receiver 3"
+  },
+  {
+   "name": "raummitte_fenster",
+   "label": "Receiver 4"
+  }
+ ]
+}

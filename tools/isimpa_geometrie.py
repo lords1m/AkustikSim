@@ -8,6 +8,12 @@ berührenden oder überlappenden Flächen, und TetGen (I-Simpas Vernetzer) kann
 das Volumen ohne Reparatur vernetzen. Der Spalt (Standard 2 cm) ist akustisch
 vernachlässigbar.
 
+Mit --personen DICHTE werden stehende Gäste als einzelne Körper (Quader
+0,45 x 0,28 x 1,70 m, Material "person_stehend") zufällig auf der freien
+Bodenfläche verteilt, mit Abstand zu Wänden, Einbauten, Quelle und Empfängern.
+Das bildet Abschattung und Absorption durch Menschen deutlich besser ab als ein
+absorbierender Bodenbelag.
+
 Jede Flächengruppe der 3DS-Datei ist eine Materialgruppe; die Zuordnung
 Gruppe -> Material aus materials.json steht in <out>.groups.json.
 
@@ -80,9 +86,47 @@ def rings(poly):
         yield from zip(c[:-1], c[1:])
 
 
-def build(room, gap):
+def _on_segment(pt, line, tol):
+    """Parameter (m) der Projektion von pt auf line, falls pt innerhalb tol auf der Strecke liegt."""
+    (x0, y0), (x1, y1) = line
+    dx, dy = x1 - x0, y1 - y0
+    n = (dx * dx + dy * dy) ** 0.5
+    t = ((pt[0] - x0) * dx + (pt[1] - y0) * dy) / n
+    d = abs((pt[0] - x0) * dy - (pt[1] - y0) * dx) / n
+    return t if d <= tol and -tol <= t <= n + tol else None
+
+
+def _insert_panel_vertices(coords, panels):
+    """Teilt Grundriss-Kanten an den Enden der Wandfelder, damit Boden, Decke und Wand an
+    derselben Stelle einen Punkt haben (sonst T-Stöße, die TetGen nicht vernetzt)."""
+    pts = [tuple(c) for c in coords]
+    for pan in panels:
+        for e in pan["line"]:
+            n = len(pts)
+            for i in range(n):
+                a, b = pts[i], pts[(i + 1) % n]
+                t = _on_segment(e, (a, b), pan.get("tolerance", 0.1))
+                L = ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5
+                if t is not None and 0.05 < t < L - 0.05:
+                    x, y = a[0] + (b[0] - a[0]) * t / L, a[1] + (b[1] - a[1]) * t / L
+                    # 2 mm in den Raum versetzen: ein exakt kollinearer Punkt wird von der
+                    # Boden-/Deckentriangulierung übergangen und hinterlässt offene Kanten.
+                    nx, ny = -(b[1] - a[1]) / L * 0.002, (b[0] - a[0]) / L * 0.002
+                    poly = Polygon(pts)
+                    if not poly.contains(shapely.geometry.Point(x + nx, y + ny)):
+                        nx, ny = -nx, -ny
+                    pts.insert(i + 1, (x + nx, y + ny))
+                    break
+    return pts
+
+
+def build(room, gap, panels=()):
+    """panels: Wandfelder [{name, material, line: [[x,y],[x,y]], z: [z0, z1]}], z. B. ein Vorhang
+    vor einem Teil der Fassade. Kanten, die ganz im Feld liegen, werden zwischen z0 und z1 mit
+    dem Feldmaterial belegt, darunter/darüber bleibt das Wandmaterial."""
     H = float(room["height"])
-    fp = orient(Polygon(room["footprint"]), 1.0)
+    coords = _insert_panel_vertices(room["footprint"], panels) if panels else room["footprint"]
+    fp = orient(Polygon(coords), 1.0)
     if not fp.is_valid:
         sys.exit("Grundriss ungültig")
     mats = room["materials"]
@@ -96,6 +140,7 @@ def build(room, gap):
         return name
 
     # Raumhülle: Normalen zeigen in den Raum
+    levels = sorted({0.0, H} | {min(H, max(0.0, float(z))) for pn in panels for z in pn["z"]})
     m.cap(grp("BODEN", mats["boden"]), fp, 0.0, up=True)
     m.cap(grp("DECKE", mats["decke"]), fp, H, up=False)
     for p, q in rings(fp):
@@ -104,11 +149,20 @@ def build(room, gap):
             if near_line(p, q, rule["near_line"], rule.get("tolerance", 0.1)):
                 g = grp(rule["name"], rule["material"])
                 break
-        m.wall(g, p, q, 0.0, H, normal_left=True)
+        pan = next((pn for pn in panels
+                    if _on_segment(p, pn["line"], pn.get("tolerance", 0.1)) is not None
+                    and _on_segment(q, pn["line"], pn.get("tolerance", 0.1)) is not None), None)
+        # Alle Wände an denselben Höhen teilen, sonst T-Stöße an den senkrechten Nähten
+        for za, zb in zip(levels[:-1], levels[1:]):
+            gg = g
+            if pan is not None and pan["z"][0] - 1e-6 <= za and zb <= pan["z"][1] + 1e-6:
+                gg = grp(pan["name"], pan["material"])
+            m.wall(gg, p, q, za, zb, normal_left=True)
 
     # Einbauten: schrumpfen, gegen Hülle und bereits gesetzte Einbauten freistellen
     inner = fp.buffer(-gap, join_style="mitre")
     placed = []
+    seats = []  # (Polygon, Sitzhöhe) der Bänke für sitzende Gäste
     report = []
     for ob in room.get("obstacles", []):
         poly = Polygon(ob["footprint"]).buffer(0)
@@ -127,8 +181,73 @@ def build(room, gap):
             for p, q in rings(part):
                 m.wall(g, p, q, gap, h, normal_left=False)
             placed.append(part)
+            if ob["material"] == "sitzbank_gepolstert":
+                seats.append((part, h))
         report.append((ob["name"], round(sum(p.area for p in parts), 2), len(parts)))
-    return m, groups, report
+    return m, groups, report, placed, seats
+
+
+def _scatter(region, n_target, size, gap, rng, others):
+    """Bis zu n_target gedrehte Rechtecke (size = Breite, Tiefe) überlappungsfrei in region."""
+    from shapely.geometry import box
+    from shapely import affinity
+    w, d = size
+    minx, miny, maxx, maxy = region.bounds
+    out, tries = [], 0
+    while len(out) < n_target and tries < 300000:
+        tries += 1
+        c = (rng.uniform(minx, maxx), rng.uniform(miny, maxy))
+        body = affinity.rotate(box(c[0] - w / 2, c[1] - d / 2, c[0] + w / 2, c[1] + d / 2),
+                               rng.uniform(0, 180), origin=c)
+        if region.contains(body) and all(body.distance(o) >= gap for o in out + others):
+            out.append(body)
+    return out
+
+
+def place_people(m, groups, room, placed, seats, density, seated, seed, gap,
+                 stand=(0.45, 0.28, 1.70), sit=(0.42, 0.30, 0.85),
+                 wall_clear=0.08, furn_clear=0.05, keep_clear=0.45):
+    """Gäste als einzelne Körper, Material "person_stehend".
+
+    Stehend: Quader 0,45 x 0,28 x 1,70 m auf der freien Bodenfläche (Grundriss minus
+    Wand-/Möbelabstand minus keep_clear um Quelle und Empfänger), density P/m².
+    Sitzend: Oberkörper-Quader 0,42 x 0,30 x 0,85 m auf den Sitzbänken; seated ist
+    der Belegungsgrad (1 = ein Gast je 0,6 m Banklänge, etwa 3 P/m² Sitzfläche).
+    """
+    import random
+    from shapely.geometry import Point
+    from shapely.ops import unary_union
+
+    rng = random.Random(seed)
+    fp = orient(Polygon(room["room"]["footprint"]), 1.0)
+    free = fp.buffer(-wall_clear, join_style="mitre")
+    if placed:
+        free = free.difference(unary_union(placed).buffer(furn_clear))
+    for x, y, _ in [room["source"]["position"]] + [r["position"] for r in room.get("receivers", [])]:
+        free = free.difference(Point(x, y).buffer(keep_clear))
+    n_stand = int(round(density * free.area))
+    standing = _scatter(free, n_stand, stand[:2], gap, rng, [])
+
+    sitting = []  # (Polygon, z0)
+    n_sit_target = 0
+    if seated > 0:
+        for poly, h in seats:
+            top = poly.buffer(-0.01)
+            n = int(round(seated * top.area * 3.3))
+            n_sit_target += n
+            sitting += [(b, h) for b in _scatter(top, n, sit[:2], gap, rng, [])]
+
+    g = "PERSONEN"
+    groups[g] = "person_stehend"
+    for body, z0, z1 in ([(b, gap, stand[2]) for b in standing]
+                         + [(b, h + gap, h + sit[2]) for b, h in sitting]):
+        body = orient(body, 1.0)
+        m.cap(g, body, z0, up=False)
+        m.cap(g, body, z1, up=True)
+        for p, q in rings(body):
+            m.wall(g, p, q, z0, z1, normal_left=False)
+    return {"stehend": len(standing), "stehend_ziel": n_stand, "freie_flaeche_m2": round(free.area, 1),
+            "sitzend": len(sitting), "sitzend_ziel": n_sit_target}
 
 
 def write_3ds(m, groups, path):
@@ -194,12 +313,31 @@ def main():
     ap.add_argument("room_json")
     ap.add_argument("out_3ds")
     ap.add_argument("--gap", type=float, default=0.02, help="Luftspalt der Einbauten [m]")
+    ap.add_argument("--personen", type=float, default=0.0, metavar="DICHTE",
+                    help="stehende Gäste je m² freier Bodenfläche (0 = leer)")
+    ap.add_argument("--sitzend", type=float, default=0.0, metavar="BELEGUNG",
+                    help="Belegung der Sitzbänke, 0..1 (1 = ein Gast je 0,6 m Bank)")
+    ap.add_argument("--seed", type=int, default=1, help="Zufallsstart für die Verteilung der Gäste")
+    ap.add_argument("--variante", action="append", default=[], metavar="NAME",
+                    help="Wandfelder aus room.wall_panels mit dieser Variante einbauen (z. B. vorhang)")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    room = json.loads(Path(a.room_json).read_text(encoding="utf-8"))["room"]
-    m, groups, report = build(room, a.gap)
+    full = json.loads(Path(a.room_json).read_text(encoding="utf-8"))
+    room = full["room"]
+    panels = [pn for pn in room.get("wall_panels", []) if pn.get("variante") in a.variante]
+    if a.variante and not panels:
+        sys.exit("Keine wall_panels für Variante %s" % a.variante)
+    m, groups, report, placed, seats = build(room, a.gap, panels)
+    for pn in panels:
+        print(f"  Wandfeld {pn['name']}: {pn['material']} auf {pn['line']} z = {pn['z']}")
     for name, area, n in report:
         print(f"  Einbau {name:20s} {area:6.2f} m² Grundfläche, {n} Teil(e)")
+    if a.personen > 0 or a.sitzend > 0:
+        r = place_people(m, groups, full, placed, seats, a.personen, a.sitzend, a.seed, a.gap)
+        print(f"  Gäste stehend: {r['stehend']} von {r['stehend_ziel']} auf {r['freie_flaeche_m2']} m² "
+              f"freier Fläche, sitzend: {r['sitzend']} von {r['sitzend_ziel']}")
+        if r["stehend"] < r["stehend_ziel"] or r["sitzend"] < r["sitzend_ziel"]:
+            print("  WARNUNG: nicht alle Gäste passten")
     write_3ds(m, groups, a.out_3ds)
     Path(a.out_3ds).with_suffix(".groups.json").write_text(
         json.dumps(groups, indent=1, ensure_ascii=False), encoding="utf-8")

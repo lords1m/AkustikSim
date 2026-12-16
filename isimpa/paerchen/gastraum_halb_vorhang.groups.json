@@ -1,0 +1,17 @@
+{
+ "BODEN": "holz_parkett",
+ "DECKE": "putz",
+ "WAENDE": "putz",
+ "FASSADE": "fenster_glas",
+ "VORHANG": "filzvorhang_vor_glas",
+ "THEKE": "holz_lackiert",
+ "RUECKBUFFE": "holz_lackiert",
+ "STEHTRESEN": "holz_lackiert",
+ "WANDTRESEN": "holz_lackiert",
+ "SCHRANK_BU": "holz_lackiert",
+ "SCHRANK_FA": "holz_lackiert",
+ "BUEHNE": "holz_parkett",
+ "BANK_LINKS": "sitzbank_gepolstert",
+ "BANK_RECHT": "sitzbank_gepolstert",
+ "PERSONEN": "person_stehend"
+}

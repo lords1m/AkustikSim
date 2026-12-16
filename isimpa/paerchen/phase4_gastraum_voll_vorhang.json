@@ -1,0 +1,269 @@
+{
+ "log": [
+  "importscene -> True",
+  "User-Materialien (Lambert): {'putz': 105, 'boden': 100, 'glas': 102, 'holz_lackiert': 103, 'sitzbank': 106, 'buehne': 101, 'person': 104, 'vorhang': 107}",
+  "30 Gruppen mit Material",
+  "Quelle angelegt",
+  "Empfaenger: [('bar_hocker', 'Receiver 1'), ('bank_links', 'Receiver 2'), ('fluegel_hinten', 'Receiver 3'), ('raummitte_fenster', 'Receiver 4')]",
+  "SPPS-Erstlauf: 20000 Partikel, 2 s",
+  "Projekt gespeichert: gastraum_voll_vorhang.proj"
+ ],
+ "materialien": [
+  {
+   "klasse": "boden",
+   "element": 3049,
+   "baender": 27,
+   "xmlid": "3049",
+   "idmat": 100
+  },
+  {
+   "klasse": "buehne",
+   "element": 3221,
+   "baender": 27,
+   "xmlid": "3221",
+   "idmat": 101
+  },
+  {
+   "klasse": "glas",
+   "element": 3393,
+   "baender": 27,
+   "xmlid": "3393",
+   "idmat": 102
+  },
+  {
+   "klasse": "holz_lackiert",
+   "element": 3565,
+   "baender": 27,
+   "xmlid": "3565",
+   "idmat": 103
+  },
+  {
+   "klasse": "person",
+   "element": 3737,
+   "baender": 27,
+   "xmlid": "3737",
+   "idmat": 104
+  },
+  {
+   "klasse": "putz",
+   "element": 3909,
+   "baender": 27,
+   "xmlid": "3909",
+   "idmat": 105
+  },
+  {
+   "klasse": "sitzbank",
+   "element": 4081,
+   "baender": 27,
+   "xmlid": "4081",
+   "idmat": 106
+  },
+  {
+   "klasse": "vorhang",
+   "element": 4253,
+   "baender": 27,
+   "xmlid": "4253",
+   "idmat": 107
+  }
+ ],
+ "gruppen": [
+  {
+   "label": "BANK_LINKS",
+   "klasse": "sitzbank",
+   "aire_m2": null,
+   "idmat": 106
+  },
+  {
+   "label": "BANK_LINKS",
+   "klasse": "sitzbank",
+   "aire_m2": null,
+   "idmat": 106
+  },
+  {
+   "label": "BANK_RECHT",
+   "klasse": "sitzbank",
+   "aire_m2": null,
+   "idmat": 106
+  },
+  {
+   "label": "BANK_RECHT",
+   "klasse": "sitzbank",
+   "aire_m2": null,
+   "idmat": 106
+  },
+  {
+   "label": "BODEN",
+   "klasse": "boden",
+   "aire_m2": null,
+   "idmat": 100
+  },
+  {
+   "label": "BODEN",
+   "klasse": "boden",
+   "aire_m2": null,
+   "idmat": 100
+  },
+  {
+   "label": "BUEHNE",
+   "klasse": "buehne",
+   "aire_m2": null,
+   "idmat": 101
+  },
+  {
+   "label": "BUEHNE",
+   "klasse": "buehne",
+   "aire_m2": null,
+   "idmat": 101
+  },
+  {
+   "label": "DECKE",
+   "klasse": "putz",
+   "aire_m2": null,
+   "idmat": 105
+  },
+  {
+   "label": "DECKE",
+   "klasse": "putz",
+   "aire_m2": null,
+   "idmat": 105
+  },
+  {
+   "label": "FASSADE",
+   "klasse": "glas",
+   "aire_m2": null,
+   "idmat": 102
+  },
+  {
+   "label": "FASSADE",
+   "klasse": "glas",
+   "aire_m2": null,
+   "idmat": 102
+  },
+  {
+   "label": "PERSONEN",
+   "klasse": "person",
+   "aire_m2": null,
+   "idmat": 104
+  },
+  {
+   "label": "PERSONEN",
+   "klasse": "person",
+   "aire_m2": null,
+   "idmat": 104
+  },
+  {
+   "label": "RUECKBUFFE",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 103
+  },
+  {
+   "label": "RUECKBUFFE",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 103
+  },
+  {
+   "label": "SCHRANK_BU",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 103
+  },
+  {
+   "label": "SCHRANK_BU",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 103
+  },
+  {
+   "label": "SCHRANK_FA",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 103
+  },
+  {
+   "label": "SCHRANK_FA",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 103
+  },
+  {
+   "label": "STEHTRESEN",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 103
+  },
+  {
+   "label": "STEHTRESEN",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 103
+  },
+  {
+   "label": "THEKE",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 103
+  },
+  {
+   "label": "THEKE",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 103
+  },
+  {
+   "label": "VORHANG",
+   "klasse": "vorhang",
+   "aire_m2": null,
+   "idmat": 107
+  },
+  {
+   "label": "VORHANG",
+   "klasse": "vorhang",
+   "aire_m2": null,
+   "idmat": 107
+  },
+  {
+   "label": "WAENDE",
+   "klasse": "putz",
+   "aire_m2": null,
+   "idmat": 105
+  },
+  {
+   "label": "WAENDE",
+   "klasse": "putz",
+   "aire_m2": null,
+   "idmat": 105
+  },
+  {
+   "label": "WANDTRESEN",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 103
+  },
+  {
+   "label": "WANDTRESEN",
+   "klasse": "holz_lackiert",
+   "aire_m2": null,
+   "idmat": 103
+  }
+ ],
+ "empfaenger": [
+  {
+   "name": "bar_hocker",
+   "label": "Receiver 1"
+  },
+  {
+   "name": "bank_links",
+   "label": "Receiver 2"
+  },
+  {
+   "name": "fluegel_hinten",
+   "label": "Receiver 3"
+  },
+  {
+   "name": "raummitte_fenster",
+   "label": "Receiver 4"
+  }
+ ]
+}
