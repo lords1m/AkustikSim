@@ -93,6 +93,8 @@ BANKPLAETZE = {"Eingang": 8, "Buehne": 9, "Buddies": 7}
 VARIANTEN = {
     "A0": {}, "A1": {"vorhang": True}, "A2": {"decke": 30.0}, "A2p": {"decke": 45.0},
     "A3": {"decke": 30.0, "vorhang": True}, "A0g": {"glas": "fenster_isolierglas"},
+    # Empfindlichkeit Streugrad: Putz s = 0,10–0,30 wie v1 statt Tabellenwert 0,05
+    "A0s": {"streuung_v1": True}, "A2s": {"decke": 30.0, "streuung_v1": True},
     **{f"B{n}": {"personen": n} for n in (10, 20, 30, 40, 50)},
     **{f"BM{n}": {"decke": 30.0, "vorhang": True, "personen": n} for n in (20, 40)},
 }
@@ -353,8 +355,11 @@ def material_ids():
     return {n: 100 + i for i, n in enumerate(namen)}
 
 
-def material_spektren():
-    return {i: (MATERIALS[n]["absorption"], MATERIALS[n]["scattering"]) for n, i in material_ids().items()}
+def material_spektren(var=None):
+    """{id: (α, s)}; Varianten mit "streuung_v1" nehmen für Putz den angehobenen Streugrad aus v1."""
+    v1s = VARIANTEN.get(var, {}).get("streuung_v1")
+    return {i: (MATERIALS[n]["absorption"], v1.STREUUNG[n] if v1s and n in v1.STREUUNG else MATERIALS[n]["scattering"])
+            for n, i in material_ids().items()}
 
 
 def variante_modell(var, V=None, G=None, frei_um=()):
@@ -520,7 +525,8 @@ ANNAHMEN = [
     "Barhocker: wie Stühle (Holz, Sitz Kunstlederpolster) bis zur Prüfung vor Ort (ANNAHME).",
     "Personen: Quadermodell (stehend 0,45 × 0,28 × 1,70 m, sitzend 0,42 × 0,30 × 0,85 m); erst Sitzplätze in "
     "zufälliger Reihenfolge, dann stehend. Personenzahlen sind Rechenannahmen.",
-    "Streugrade: Tabellenwerte (keine Anhebung für Putz, da Möbel jetzt im Modell).",
+    "Streugrade: Tabellenwerte (keine Anhebung für Putz, da Möbel jetzt im Modell); Empfindlichkeit mit der "
+    "Anhebung aus v1 (Putz s = 0,10–0,30) in A0s und A2s.",
 ]
 
 
@@ -711,7 +717,7 @@ def _anlegen(d, var, k, pos, mats, zeitschritt, teilchen):
             os.link(_netz(var) / f, d / f)
         except OSError:
             shutil.copyfile(_netz(var) / f, d / f)
-    lauf.config_schreiben(d, mats, pv["quellen"][k - 1], emp, seed=k, teilchen=teilchen, dauer=DAUER,
+    lauf.config_schreiben(d, material_spektren(var), pv["quellen"][k - 1], emp, seed=k, teilchen=teilchen, dauer=DAUER,
                           zeitschritt=zeitschritt)
     (d / "parameter.json").write_text(json.dumps({"zeitschritt": zeitschritt, "teilchen": teilchen, "dauer": DAUER}))
 

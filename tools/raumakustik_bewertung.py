@@ -426,7 +426,8 @@ def luft_m(f: float, T_c: float = 20.0, rh: float = 50.0, p_kpa: float = 101.325
 
 
 V2_MASSNAHMEN = {"A0": "ohne Maßnahme", "A1": "Vorhang 4 × 2 m", "A2": "Decke 30 m²", "A2p": "Decke 45 m²",
-                 "A3": "Decke 30 m² + Vorhang", "A0g": "Glasvariante (Isolierglas)"}
+                 "A3": "Decke 30 m² + Vorhang", "A0g": "Glasvariante (Isolierglas)",
+                 "A0s": "wie A0, Streugrad Putz wie v1", "A2s": "wie A2, Streugrad Putz wie v1"}
 
 
 def lade_v2(ergebnis_dir: str, materialien_pfad: str) -> dict:
@@ -488,6 +489,7 @@ def bewertung_v2(ergebnis_dir: str, materialien_pfad: str, h: float = 3.20, zeic
             o[f"AV_{na}"] = {f: {"A/V": r["A/V"], "Defizit_A": r["Defizit A"], "erfuellt": r["erfuellt"]}
                              for f, r in av_check(A[name], v["V_brutto"], h, na).items()}
         o["AV_min"] = min(A[name][f] / v["V_brutto"] for f in BANDS_B)
+        o["AV_nominell"] = {f: o["sum_S_alpha"][f] / v["V_brutto"] for f in BANDS_B}  # Vordimensionierung ΣS·α
         o["kapazitaet"] = rindel_capacity(v["V_luft"], o["T_m"], p)
         o["grundpegel"] = {N: rindel_level(N, v["V_luft"], o["T_m"], p) for N in (10, 20, 30, 40, 50, 60)}
     out["ziel_AV"] = {na: din18041_av_target(h, na) for na in ("B3", "B4")}
@@ -506,7 +508,7 @@ def _zeichne_v2(ergebnis_dir, out, var, p):
     fig, ax = plt.subplots(figsize=(8, 5))
     N = np.arange(1, 61)
     for name, label in V2_MASSNAHMEN.items():
-        if name not in var or name == "A0g":
+        if name not in var or name in ("A0g", "A0s", "A2s"):
             continue
         o = out["varianten"][name]
         ax.plot(N, [rindel_level(n, o["V_luft"], o["T_m"], p) for n in N],
@@ -552,7 +554,8 @@ def repo_bericht_v2(ergebnis_dir: str, materialien_pfad: str, h: float = 3.20) -
         print(f"  {'':<10} Anteil  " + "  ".join(f"{o['anteil'][f]:6.2f}" for f in BANDS))
     print("\n2) A/V nach DIN 18041 (V brutto), akustische Kapazität und Grundpegel nach Rindel"
           f" (A_p = {out['A_p_rindel']:.2f} m²)")
-    print("  Variante                          T_m    A/V 250/500/1k/2k          B3   B4   N_max  L(20)  L(40)")
+    print("  Variante                          T_m    A/V 250/500/1k/2k (T30)    B3   B4   N_max  L(20)  L(40)"
+          "   A/V nominell ΣS·α")
     for name, label in V2_MASSNAHMEN.items():
         if name not in V:
             continue
@@ -561,7 +564,8 @@ def repo_bericht_v2(ergebnis_dir: str, materialien_pfad: str, h: float = 3.20) -
         b3 = "ja" if all(o["AV_B3"][f]["erfuellt"] for f in BANDS_B) else "nein"
         b4 = "ja" if all(o["AV_B4"][f]["erfuellt"] for f in BANDS_B) else "nein"
         print(f"  {name:<4} {label:<28} {o['T_m']:.2f}  {av}  {b3:<4} {b4:<4} {o['kapazitaet']:5.1f}"
-              f"  {o['grundpegel'][20]:5.1f}  {o['grundpegel'][40]:5.1f}")
+              f"  {o['grundpegel'][20]:5.1f}  {o['grundpegel'][40]:5.1f}   "
+              + "/".join(f"{o['AV_nominell'][f]:.3f}" for f in BANDS_B))
     print("\n3) Wirksame Absorption je Person ΔA/N (m²), B gegen A0, BM gegen A3")
     print("  Variante   N   " + "  ".join(f"{f:>6}" for f in BANDS))
     for name, o in V.items():
