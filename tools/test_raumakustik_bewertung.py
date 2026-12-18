@@ -88,6 +88,53 @@ def test_repo_daten_dwg():
     assert leer["V_brutto"] == 201.6
 
 
+def test_luftdaempfung_iso9613():
+    # ISO 9613-1, Tabelle 1 (20 °C, 50 %): 1 kHz 4,66 dB/km, 2 kHz 9,86 dB/km (±1 %)
+    assert approx(rb.luft_m(1000) * 4343, 4.66, 0.05)
+    assert approx(rb.luft_m(2000) * 4343, 9.86, 0.1)
+
+
+def test_modell_v2_flaechen():
+    """Modell v2: Kissenfläche der Bänke höchstens ca. 7 m², verdeckte Flächen getrennt, Volumen DIN 18041."""
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    f = root / "isimpa" / "paerchen_dwg_v2" / "modell.json"
+    if not f.exists():
+        return
+    m = json.loads(f.read_text(encoding="utf-8"))
+    a0 = m["A0"]
+    kissen = sum(S for k, S in a0["flaechen_m2"].items() if k.startswith(("BANK oben", "HOCHBANK oben"))
+                 and "polster_kunstleder" in k)
+    assert 4.0 <= kissen <= 7.1
+    assert not any("sitzbank_gepolstert" in k for k in a0["flaechen_m2"])
+    assert a0["V_brutto_m3"] == 201.6 and a0["V_luft_m3"] < a0["V_brutto_m3"]
+    assert a0["moebel"] == {"tische": 10, "stuehle": 12, "hocker": 17}
+    vh = sum(S for k, S in m["A1"]["flaechen_m2"].items() if "filz_1cm_vor_glas" in k)
+    assert approx(vh, 8.0, 0.05)  # Vorhang 4 × 2 m
+    assert approx(m["A2"]["decke_absorber"]["flaeche_m2"], 30.0, 0.3)
+    assert m["A2p"]["decke_absorber"]["flaeche_m2"] <= 45.0 + 0.3
+    for n in (10, 20, 30, 40, 50):
+        assert m[f"B{n}"]["personen"] == m[f"B{n}"]["sitzend"] + m[f"B{n}"]["stehend"] == n
+
+
+def test_repo_daten_v2():
+    """Auswertung v2: Flächenbilanz und A aus T30 stimmen innerhalb ca. 20 % überein (sonst erklären)."""
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    erg = root / "isimpa" / "paerchen_dwg_v2"
+    if not (erg / "spektrum.csv").exists():
+        return
+    out = rb.bewertung_v2(str(erg), str(root / "materials.json"), zeichnen=False)
+    a0 = out["varianten"]["A0"]
+    for f in rb.BANDS_B:
+        assert 0.8 <= a0["anteil"][f] <= 1.2
+    # Maßnahmen senken T_m und erhöhen die Kapazität
+    if "A3" in out["varianten"]:
+        assert out["varianten"]["A3"]["T_m"] < out["varianten"]["A1"]["T_m"] < a0["T_m"]
+        assert out["varianten"]["A3"]["kapazitaet"] > a0["kapazitaet"]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

@@ -409,6 +409,168 @@ def repo_bericht(ergebnis_dir: str, materialien_pfad: str, h: float = 3.20) -> N
                   f"{(A_sim[name][1000] - A_sim[basis][1000]) / v['N']:.2f} m²/Person")
 
 
+# ---------------------------------------------------------------------------
+# Modell v2 (isimpa/paerchen_dwg_v2): Varianten A0-A3, A2p, A0g, B-Reihe, BM
+# ---------------------------------------------------------------------------
+
+def luft_m(f: float, T_c: float = 20.0, rh: float = 50.0, p_kpa: float = 101.325) -> float:
+    """Energie-Dämpfungskoeffizient m der Luft in 1/m nach ISO 9613-1 (wie in SPPS: 20 °C, 50 %)."""
+    T, T0, T01, pr = T_c + 273.15, 293.15, 273.16, p_kpa / 101.325
+    C_ = -6.8346 * (T01 / T) ** 1.261 + 4.6151
+    h = rh * 10 ** C_ / pr
+    frO = pr * (24 + 4.04e4 * h * (0.02 + h) / (0.391 + h))
+    frN = pr * (T / T0) ** -0.5 * (9 + 280 * h * math.exp(-4.170 * ((T / T0) ** (-1 / 3) - 1)))
+    a = 8.686 * f ** 2 * (1.84e-11 / pr * (T / T0) ** 0.5 + (T / T0) ** -2.5 * (
+        0.01275 * math.exp(-2239.1 / T) / (frO + f ** 2 / frO) + 0.1068 * math.exp(-3352.0 / T) / (frN + f ** 2 / frN)))
+    return a / (10 * math.log10(math.e))  # dB/m -> 1/m (Energie)
+
+
+V2_MASSNAHMEN = {"A0": "ohne Maßnahme", "A1": "Vorhang 4 × 2 m", "A2": "Decke 30 m²", "A2p": "Decke 45 m²",
+                 "A3": "Decke 30 m² + Vorhang", "A0g": "Glasvariante (Isolierglas)"}
+
+
+def lade_v2(ergebnis_dir: str, materialien_pfad: str) -> dict:
+    """Wie lade_repo, dazu Personenzahl und verdeckte Flächen je Variante."""
+    import json
+    import os
+    d = lade_repo(ergebnis_dir, materialien_pfad)
+    with open(os.path.join(ergebnis_dir, "modell.json"), encoding="utf-8") as fh:
+        modell = json.load(fh)
+    for name, v in d["varianten"].items():
+        v["N"] = modell[name].get("personen", v["N"])
+        v["verdeckt"] = modell[name].get("flaechen_verdeckt_m2", {})
+        v["konfiguration"] = modell[name].get("konfiguration", {})
+    return d
+
+
+def bewertung_v2(ergebnis_dir: str, materialien_pfad: str, h: float = 3.20, zeichnen: bool = True) -> dict:
+    """Kennzahlen des Modells v2; schreibt bewertung.json (und Diagramme) in ergebnis_dir."""
+    import json
+    import os
+    import re
+    d = lade_v2(ergebnis_dir, materialien_pfad)
+    var, alpha = d["varianten"], d["alpha"]
+    out = {"_info": {
+        "A_T30": "A = 0,163 V_luft / T30 (Sabine), V_luft = simuliertes Luftvolumen",
+        "A_wand": "A_T30 − 4 m V_luft: Anteil der Flächen ohne Luftabsorption (m nach ISO 9613-1, 20 °C, 50 %)",
+        "A/V": "DIN 18041: A_T30 / V_brutto (201,6 m³), Bänder 250–2000 Hz, ohne Personen",
+        "Rindel": "T_m = Mittel T30 500/1000 Hz, V = V_luft, g = 3,5, A_p aus der B-Reihe (Mittel 500/1000 Hz)"},
+        "varianten": {}}
+    A = {}
+    for name, v in var.items():
+        sa = flaechenbilanz([(k, S, m) for k, (S, m) in v["flaechen"].items()], alpha)
+        A[name] = {f: sabine_A(v["V_luft"], v["T30"][f]) for f in BANDS}
+        A_wand = {f: A[name][f] - 4 * luft_m(f) * v["V_luft"] for f in BANDS}
+        out["varianten"][name] = {
+            "N": v["N"], "V_luft": v["V_luft"], "V_brutto": v["V_brutto"], "T30": v["T30"],
+            "T_m": (v["T30"][500] + v["T30"][1000]) / 2,
+            "sum_S_alpha": sa, "A_T30": A[name], "A_wand": A_wand,
+            "anteil": {f: A_wand[f] / sa[f] for f in BANDS},
+            "verdeckt_m2": round(sum(v["verdeckt"].values()), 1)}
+    # Absorption je Person: B gegen A0, BM gegen A3 (je Variante eigenes V_luft)
+    ap = {}
+    for name, v in var.items():
+        m = re.fullmatch(r"(BM|B)(\d+)", name)
+        basis = {"B": "A0", "BM": "A3"}.get(m.group(1)) if m else None
+        if basis in A and v["N"] > 0:
+            ap[name] = {f: (A[name][f] - A[basis][f]) / v["N"] for f in BANDS}
+            out["varianten"][name]["A_je_person"] = ap[name]
+    b_reihe = [n for n in ap if n.startswith("B") and not n.startswith("BM")]
+    A_p = float(np.mean([(ap[n][500] + ap[n][1000]) / 2 for n in b_reihe])) if b_reihe else 0.35
+    out["A_p_rindel"] = A_p
+    p = RindelParameter(A_p=A_p)
+    # A/V, Kapazität, Grundpegel je Maßnahme
+    for name in V2_MASSNAHMEN:
+        if name not in var:
+            continue
+        v, o = var[name], out["varianten"][name]
+        for na in ("B3", "B4"):
+            o[f"AV_{na}"] = {f: {"A/V": r["A/V"], "Defizit_A": r["Defizit A"], "erfuellt": r["erfuellt"]}
+                             for f, r in av_check(A[name], v["V_brutto"], h, na).items()}
+        o["AV_min"] = min(A[name][f] / v["V_brutto"] for f in BANDS_B)
+        o["kapazitaet"] = rindel_capacity(v["V_luft"], o["T_m"], p)
+        o["grundpegel"] = {N: rindel_level(N, v["V_luft"], o["T_m"], p) for N in (10, 20, 30, 40, 50, 60)}
+    out["ziel_AV"] = {na: din18041_av_target(h, na) for na in ("B3", "B4")}
+    with open(os.path.join(ergebnis_dir, "bewertung.json"), "w", encoding="utf-8") as fh:
+        json.dump(out, fh, indent=1, ensure_ascii=False, default=float)
+    if zeichnen:
+        _zeichne_v2(ergebnis_dir, out, var, p)
+    return out
+
+
+def _zeichne_v2(ergebnis_dir, out, var, p):
+    import os
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(8, 5))
+    N = np.arange(1, 61)
+    for name, label in V2_MASSNAHMEN.items():
+        if name not in var or name == "A0g":
+            continue
+        o = out["varianten"][name]
+        ax.plot(N, [rindel_level(n, o["V_luft"], o["T_m"], p) for n in N],
+                label=f"{name} {label} (T_m {o['T_m']:.2f} s)".replace(".", ","))
+    ax.axhline(p.L_grenz, color="k", ls="--", lw=1)
+    ax.text(2, p.L_grenz + 0.4, "71 dB(A): Grenze ausreichender Verständigung (Rindel)", fontsize=8)
+    ax.set_xlabel("Personen N (Rechenannahme)")
+    ax.set_ylabel("Grundpegel L_N,A in dB(A)")
+    ax.set_title(f"Grundpegel nach Rindel, g = 3,5, A_p = {p.A_p:.2f} m² (aus B-Reihe)".replace(".", ","), fontsize=10)
+    ax.grid(alpha=.3)
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(os.path.join(ergebnis_dir, "grundpegel.png"), dpi=150)
+    plt.close(fig)
+    # T30 über der Personenzahl (500/1000 Hz)
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    for reihe, basis, farbe in (("B", "A0", "#1f77b4"), ("BM", "A3", "#d62728")):
+        pts = sorted([(0, basis)] + [(var[n]["N"], n) for n in var
+                                     if n.startswith(reihe) and n[len(reihe):].isdigit()])
+        pts = [(n, k) for n, k in pts if k in var]
+        for f, ls in ((500, "-"), (1000, "--")):
+            ax.plot([n for n, _ in pts], [var[k]["T30"][f] for _, k in pts], ls, marker="o", color=farbe,
+                    label=f"{'ohne Maßnahme' if reihe == 'B' else 'Decke 30 m² + Vorhang'}, {f} Hz")
+    ax.set_xlabel("Personen N (Rechenannahme)")
+    ax.set_ylabel("T30 in s (Raummittel)")
+    ax.grid(alpha=.3)
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(os.path.join(ergebnis_dir, "t30_personen.png"), dpi=150)
+    plt.close(fig)
+
+
+def repo_bericht_v2(ergebnis_dir: str, materialien_pfad: str, h: float = 3.20) -> None:
+    out = bewertung_v2(ergebnis_dir, materialien_pfad, h)
+    V = out["varianten"]
+    print(f"Modell v2 ({ergebnis_dir}); Ziel A/V B3 {out['ziel_AV']['B3']:.3f}, B4 {out['ziel_AV']['B4']:.3f} 1/m")
+    print("\n1) Flächenbilanz Σ S·α (sichtbare Flächen) gegen A aus T30, ohne Luftanteil 4mV")
+    print("  Variante   N         " + "  ".join(f"{f:>6}" for f in BANDS))
+    for name, o in V.items():
+        print(f"  {name:<6} {o['N']:>3}  ΣS·α   " + "  ".join(f"{o['sum_S_alpha'][f]:6.1f}" for f in BANDS))
+        print(f"  {'':<10} A(T30)  " + "  ".join(f"{o['A_T30'][f]:6.1f}" for f in BANDS))
+        print(f"  {'':<10} A−4mV   " + "  ".join(f"{o['A_wand'][f]:6.1f}" for f in BANDS))
+        print(f"  {'':<10} Anteil  " + "  ".join(f"{o['anteil'][f]:6.2f}" for f in BANDS))
+    print("\n2) A/V nach DIN 18041 (V brutto), akustische Kapazität und Grundpegel nach Rindel"
+          f" (A_p = {out['A_p_rindel']:.2f} m²)")
+    print("  Variante                          T_m    A/V 250/500/1k/2k          B3   B4   N_max  L(20)  L(40)")
+    for name, label in V2_MASSNAHMEN.items():
+        if name not in V:
+            continue
+        o = V[name]
+        av = "/".join(f"{o['AV_B3'][f]['A/V']:.3f}" for f in BANDS_B)
+        b3 = "ja" if all(o["AV_B3"][f]["erfuellt"] for f in BANDS_B) else "nein"
+        b4 = "ja" if all(o["AV_B4"][f]["erfuellt"] for f in BANDS_B) else "nein"
+        print(f"  {name:<4} {label:<28} {o['T_m']:.2f}  {av}  {b3:<4} {b4:<4} {o['kapazitaet']:5.1f}"
+              f"  {o['grundpegel'][20]:5.1f}  {o['grundpegel'][40]:5.1f}")
+    print("\n3) Wirksame Absorption je Person ΔA/N (m²), B gegen A0, BM gegen A3")
+    print("  Variante   N   " + "  ".join(f"{f:>6}" for f in BANDS))
+    for name, o in V.items():
+        if "A_je_person" in o:
+            print(f"  {name:<6} {o['N']:>4}   " + "  ".join(f"{o['A_je_person'][f]:6.2f}" for f in BANDS))
+    print("  Vergleich DIN 18041: G.2 Z. 5 (Mindestwert) 0,05/0,10/0,20/0,35/0,50/0,65; "
+          "Tab. A.1 Z. 1 (Höchstwert) 0,12/0,45/0,80/1,20/1,30/1,40")
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     if args and args[0] in ("-h", "--help"):
@@ -418,6 +580,10 @@ if __name__ == "__main__":
     elif args and args[0] == "--repo":
         ziel = args[1]
         mat_pfad = args[args.index("--materialien") + 1] if "--materialien" in args else "materials.json"
-        repo_bericht(ziel, mat_pfad)
+        import json
+        import os
+        with open(os.path.join(ziel, "modell.json"), encoding="utf-8") as fh:
+            v2 = "A0" in json.load(fh)
+        (repo_bericht_v2 if v2 else repo_bericht)(ziel, mat_pfad)
     else:
         beispiel()

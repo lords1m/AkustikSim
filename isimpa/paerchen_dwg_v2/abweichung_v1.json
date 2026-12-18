@@ -1,0 +1,63 @@
+{
+ "_info": "v1 (isimpa/paerchen_dwg, leer): ΣS·α aller Flächen = sichtbar + verdeckt (an Wand, Boden oder Nachbarkörper, nur durch den 1-cm-Spalt erreichbar). A_wand = 0,163 V/T30 − 4mV.",
+ "baender_hz": [
+  125,
+  250,
+  500,
+  1000,
+  2000,
+  4000
+ ],
+ "sum_S_alpha_alle": [
+  25.83,
+  30.1,
+  40.29,
+  47.41,
+  51.96,
+  53.14
+ ],
+ "sum_S_alpha_sichtbar": [
+  20.34,
+  21.22,
+  26.95,
+  30.58,
+  33.16,
+  33.98
+ ],
+ "sum_S_alpha_verdeckt": [
+  5.49,
+  8.87,
+  13.35,
+  16.82,
+  18.8,
+  19.16
+ ],
+ "A_wand_aus_T30": [
+  20.62,
+  19.89,
+  23.59,
+  25.1,
+  26.43,
+  27.1
+ ],
+ "anteil_alle": [
+  0.8,
+  0.66,
+  0.59,
+  0.53,
+  0.51,
+  0.51
+ ],
+ "anteil_sichtbar": [
+  1.01,
+  0.94,
+  0.88,
+  0.82,
+  0.8,
+  0.8
+ ],
+ "sitzbank_gepolstert_m2": {
+  "sichtbar": 36.6,
+  "verdeckt": 34.9
+ }
+}

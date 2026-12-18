@@ -28,6 +28,7 @@ isimpa/paerchen_dwg/ bleiben unverändert. Änderungen gegenüber v1:
     python tools/isimpa_dwg_v2.py sichern
     python tools/isimpa_dwg_v2.py stichprobe             # Auswertung der Stichprobe
     python tools/isimpa_dwg_v2.py auswerten
+    python tools/isimpa_dwg_v2.py abweichung_v1         # Erklärung ΣS·α gegen A(T30) im Modell v1
 """
 import argparse
 import gzip
@@ -925,6 +926,62 @@ def auswerten(_a):
                         spalten=np.array(["q", "e", "r", "band", "EDT", "T30", "C50", "C80", "D50", "L"]))
 
 
+def abweichung_v1(_a):
+    """Erklärung der Abweichung ΣS·α gegen A(T30) in v1: v1-Geometrie und -Materialien (Szenario leer) mit der
+    Flächenbuchhaltung von v2 in sichtbare und verdeckte Flächen geteilt."""
+    V, G = lies_obj()
+    fp, waende = v1.huelle(V, G, False)
+    gesetzt = einbauten_platzieren(fp, bauteile(V, G))
+    buch, wandbuch = Buch(), []
+    ids = defaultdict(lambda: 0)
+    plc = v1.PLC()
+    alle = [(q, z0, z1) for _, q, z0, z1 in gesetzt]
+    for i, (g, q, z0, z1) in enumerate(gesetzt):
+        m = v1.EINBAUTEN[g][1]
+        nachbarn = [n for j, n in enumerate(alle) if j != i]
+        koerper_bauen(plc, ids, buch, wandbuch, g, q, z0, z1, m, m, fp, nachbarn, [(n[0], n[2]) for n in nachbarn])
+    am_boden = unary_union([q for _, q, z0, _ in gesetzt if z0 <= GAP + 0.004])
+    buch.add("Boden", "holz_parkett", fp.area - am_boden.area)
+    buch.add("Boden", "holz_parkett", am_boden.area, verdeckt=True)
+    buch.add("Decke", "putz", fp.area)
+    for (p, q, za, zb), m in waende:
+        s = math.dist(p, q) * (zb - za)
+        seg = LineString([p, q])
+        v = min(s, sum(laenge * max(0.0, min(zb, z1) - max(za, z0)) for (a, b), z0, z1, laenge in wandbuch
+                       if seg.distance(LineString([a, b])) < TOL + 0.002))
+        buch.add("Wand", m, s - v)
+        buch.add("Wand", m, v, verdeckt=True)
+
+    def summe(fl):
+        tot = [0.0] * 6
+        for k, S in fl.items():
+            a = MATERIALS[k.rsplit(" (", 1)[1].rstrip(")")]["absorption"]
+            tot = [t + S * x for t, x in zip(tot, a)]
+        return tot
+    info = json.loads((v1.OUT / "modell.json").read_text(encoding="utf-8"))["leer"]
+    t30 = {}
+    for zeile in (v1.OUT / "spektrum.csv").read_text(encoding="utf-8").splitlines()[1:]:
+        w = zeile.split(";")
+        if w[0] == "leer" and w[2] == "T30":
+            t30[int(w[1])] = float(w[3])
+    import raumakustik_bewertung as rb
+    A = [rb.sabine_A(info["V_luft_m3"], t30[f]) - 4 * rb.luft_m(f) * info["V_luft_m3"] for f in rb.BANDS]
+    sicht, verd = summe(buch.sichtbar), summe(buch.verdeckt)
+    polster_v = sum(S for k, S in buch.verdeckt.items() if "sitzbank_gepolstert" in k)
+    polster_s = sum(S for k, S in buch.sichtbar.items() if "sitzbank_gepolstert" in k)
+    res = {"_info": "v1 (isimpa/paerchen_dwg, leer): ΣS·α aller Flächen = sichtbar + verdeckt (an Wand, Boden oder "
+                    "Nachbarkörper, nur durch den 1-cm-Spalt erreichbar). A_wand = 0,163 V/T30 − 4mV.",
+           "baender_hz": list(rb.BANDS), "sum_S_alpha_alle": [round(a + b, 2) for a, b in zip(sicht, verd)],
+           "sum_S_alpha_sichtbar": [round(x, 2) for x in sicht], "sum_S_alpha_verdeckt": [round(x, 2) for x in verd],
+           "A_wand_aus_T30": [round(x, 2) for x in A],
+           "anteil_alle": [round(a / (s + v), 2) for a, s, v in zip(A, sicht, verd)],
+           "anteil_sichtbar": [round(a / s, 2) for a, s in zip(A, sicht)],
+           "sitzbank_gepolstert_m2": {"sichtbar": round(polster_s, 1), "verdeckt": round(polster_v, 1)}}
+    (OUT / "abweichung_v1.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    for k, v in res.items():
+        print(k, v)
+
+
 def main():
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -942,9 +999,10 @@ def main():
     sp.add_parser("sichern")
     sp.add_parser("stichprobe")
     sp.add_parser("auswerten")
+    sp.add_parser("abweichung_v1")
     a = ap.parse_args()
     {"modell": modell, "positionen": positionen, "vorbereiten": vorbereiten, "rechnen": rechnen, "sichern": sichern,
-     "stichprobe": stichprobe, "auswerten": auswerten}[a.cmd](a)
+     "stichprobe": stichprobe, "auswerten": auswerten, "abweichung_v1": abweichung_v1}[a.cmd](a)
 
 
 if __name__ == "__main__":
