@@ -20,5 +20,18 @@
   "filzvorhang_vor_glas": {"_info": "Zugezogener Filzvorhang (ca. 3–5 mm, leicht gerafft) mit 10–15 cm Luftabstand vor Fensterglas, als eine Fläche: Vorhang-Richtwerte α_V = 0,08/0,22/0,45/0,65/0,72/0,72 kombiniert mit dem Glas dahinter (1 − (1 − α_V)(1 − α_Glas)). Richtwerte – durch Herstellerdaten ersetzen.",
                          "absorption": [0.40, 0.42, 0.55, 0.69, 0.74, 0.73], "scattering": [0.10, 0.15, 0.20, 0.30, 0.40, 0.50]},
   "publikum_stehend":   {"_info": "Grobe Näherung: stehende Gäste (~1 Person/m²) als absorbierende Bodenfläche",
-                         "absorption": [0.20, 0.35, 0.55, 0.70, 0.75, 0.75], "scattering": [0.60, 0.70, 0.80, 0.80, 0.80, 0.80]}
+                         "absorption": [0.20, 0.35, 0.55, 0.70, 0.75, 0.75], "scattering": [0.60, 0.70, 0.80, 0.80, 0.80, 0.80]},
+
+  "holz_moebel":        {"_info": "Tische, Stühle, Bankkorpus und -lehne aus Holz. DIN 18041:2016-03 Tab. G.1 Z. 20 (furnierte Holzplatte dicht vor festem Untergrund). Streugrad wie holz_lackiert.",
+                         "absorption": [0.04, 0.04, 0.05, 0.06, 0.06, 0.06], "scattering": [0.10, 0.10, 0.15, 0.20, 0.25, 0.30]},
+  "polster_kunstleder": {"_info": "Sitzfläche mit Kunstlederkissen (Bänke, Stuhlsitze). Aus DIN 18041:2016-03 Tab. G.2 Z. 3 (einfacher Polsterstuhl mit Kunstlederbezug, A = 0,05/0,15/0,20/0,10/0,03/0,03 m² je Stück) geteilt durch 0,27 m² Kissenfläche je Platz (0,6 x 0,45 m). Eher Obergrenze, weil der Stuhlwert auch Rahmen und Lehne enthält; Gegenprobe mit holz_moebel rechnen.",
+                         "absorption": [0.19, 0.56, 0.74, 0.37, 0.11, 0.11], "scattering": [0.20, 0.30, 0.40, 0.50, 0.60, 0.60]},
+  "fenster_isolierglas": {"_info": "Variante für die Glasfront. DIN 18041:2016-03 Tab. G.1 Z. 10 (Fenster, Isolierverglasung).",
+                         "absorption": [0.28, 0.20, 0.11, 0.06, 0.03, 0.02], "scattering": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05]},
+  "filz_1cm_vor_glas":  {"_info": "Filzvorhang 1 cm, glatt hängend, 10 cm vor fenster_glas. Rechenwert: Miki-Modell, Strömungswiderstand 30 kPa s/m² (Bandbreite 20-50), statistischer Einfall (tools/raumakustik_bewertung.py, filz_alpha_oktaven), kombiniert mit dem Glas: 1 - (1 - a_Filz)(1 - a_Glas). Liegt nahe an filzvorhang_vor_glas. Herstellerdaten und tatsächlicher Abstand haben Vorrang.",
+                         "absorption": [0.40, 0.43, 0.62, 0.77, 0.62, 0.70], "scattering": [0.10, 0.15, 0.20, 0.30, 0.40, 0.50]},
+  "deckenabsorber_glaswolle_200": {"_info": "Beispiel Deckenabsorber für die Vordimensionierung: 15 mm Recycle-Glaswollplatte, Vliesbeschichtung, 200 mm zur Rohdecke. DIN 18041:2016-03 Tab. G.1 Z. 37. Für die Planung durch Produktdaten ersetzen.",
+                         "absorption": [0.40, 0.85, 1.00, 0.90, 1.00, 1.00], "scattering": [0.10, 0.15, 0.20, 0.25, 0.30, 0.35]},
+  "deckenabsorber_mineral_200": {"_info": "Beispiel Deckenabsorber: 15 mm Mineralplatte mit Vlieskaschierung, 200 mm zur Rohdecke. DIN 18041:2016-03 Tab. G.1 Z. 32. Für die Planung durch Produktdaten ersetzen.",
+                         "absorption": [0.50, 0.65, 0.70, 0.85, 1.00, 1.00], "scattering": [0.10, 0.15, 0.20, 0.25, 0.30, 0.35]}
 }
