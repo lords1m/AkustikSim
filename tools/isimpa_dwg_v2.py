@@ -948,6 +948,16 @@ def auswerten(_a):
               f"T30 {k['T30']['mittel']:.2f} s EDT {k['EDT']['mittel']:.2f} C50 {k['C50']['median']:.1f} dB "
               f"D50 {k['D50']['median']:.0f} %", flush=True)
     (OUT / "mittelwerte.json").write_text(json.dumps(ergebnis, indent=1, ensure_ascii=False), encoding="utf-8")
+    # Vorhersage für die Kontrollmessung: A0 an den Messpaaren (Quellen × Mikrofone aus positionen.json)
+    if "A0" in paare_roh and "messung" in pos:
+        mq = [int(k[1:]) for k in pos["messung"]["quellen"]]
+        me = [int(k[1:]) for k in pos["messung"]["empfaenger"]]
+        z = ["band_hz;kennwert;mittel;min;max;n_paare"]
+        for b in BANDS:
+            for kw in ("T30", "EDT"):
+                w = [x[kw] for x in paare_roh["A0"] if x["band"] == b and x["q"] in mq and x["e"] in me]
+                z.append(f"{b.split()[0]};{kw};{np.mean(w):.3f};{np.min(w):.3f};{np.max(w):.3f};{len(w)}")
+        (OUT / "messung_vorhersage_A0.csv").write_text("\n".join(z) + "\n", encoding="utf-8")
     (OUT / "spektrum.csv").write_text("\n".join(zeilen) + "\n", encoding="utf-8")
     np.savez_compressed(OUT / "paare.npz", **{v: np.array([[x["q"], x["e"], x["r"], BANDS.index(x["band"]),
                                                              x["EDT"], x["T30"], x["C50"], x["C80"], x["D50"], x["L"]]

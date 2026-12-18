@@ -493,6 +493,27 @@ def bewertung_v2(ergebnis_dir: str, materialien_pfad: str, h: float = 3.20, zeic
         o["kapazitaet"] = rindel_capacity(v["V_luft"], o["T_m"], p)
         o["grundpegel"] = {N: rindel_level(N, v["V_luft"], o["T_m"], p) for N in (10, 20, 30, 40, 50, 60)}
     out["ziel_AV"] = {na: din18041_av_target(h, na) for na in ("B3", "B4")}
+    # Wirkung der Maßnahmen in Vielfachen der Unterschiedsschwelle (ISO 3382-1 Anh. A), Raummittel 500/1000 Hz
+    mw_pfad = os.path.join(ergebnis_dir, "mittelwerte.json")
+    if os.path.exists(mw_pfad):
+        with open(mw_pfad, encoding="utf-8") as fh:
+            mw = json.load(fh)
+
+        def mitte(v, kw, stat="mittel"):
+            return (mw[v]["kennwerte"]["500 Hz"][kw][stat] + mw[v]["kennwerte"]["1000 Hz"][kw][stat]) / 2
+        out["schwellen"] = {"_info": "Δ gegen A0 (Mittel 500/1000 Hz) in Vielfachen der Unterschiedsschwelle: "
+                                     "EDT 5 % relativ, C80 1 dB, D50 5 Prozentpunkte (Werte im Normtext prüfen)"}
+        if "A0" in mw:
+            for name in V2_MASSNAHMEN:
+                if name == "A0" or name not in mw:
+                    continue
+                dE = mitte(name, "EDT") - mitte("A0", "EDT")
+                dC = mitte(name, "C80") - mitte("A0", "C80")
+                dD = (mitte(name, "D50") - mitte("A0", "D50")) / 100
+                out["schwellen"][name] = {
+                    "dEDT_s": dE, "dC80_dB": dC, "dD50_pp": dD * 100,
+                    "EDT_x": ueber_schwelle("EDT_rel", dE, mitte("A0", "EDT")),
+                    "C80_x": ueber_schwelle("C80", dC), "D50_x": ueber_schwelle("D50", dD)}
     with open(os.path.join(ergebnis_dir, "bewertung.json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1, ensure_ascii=False, default=float)
     if zeichnen:
@@ -566,6 +587,12 @@ def repo_bericht_v2(ergebnis_dir: str, materialien_pfad: str, h: float = 3.20) -
         print(f"  {name:<4} {label:<28} {o['T_m']:.2f}  {av}  {b3:<4} {b4:<4} {o['kapazitaet']:5.1f}"
               f"  {o['grundpegel'][20]:5.1f}  {o['grundpegel'][40]:5.1f}   "
               + "/".join(f"{o['AV_nominell'][f]:.3f}" for f in BANDS_B))
+    if "schwellen" in out:
+        print("\n   Wirkung gegen A0 (500/1000 Hz) in Vielfachen der Unterschiedsschwelle ISO 3382-1:")
+        for name, x in out["schwellen"].items():
+            if not name.startswith("_"):
+                print(f"   {name:<4} ΔEDT {x['dEDT_s']:+.2f} s ({x['EDT_x']:.1f}×), ΔC80 {x['dC80_dB']:+.1f} dB "
+                      f"({x['C80_x']:.1f}×), ΔD50 {x['dD50_pp']:+.0f} Pp. ({x['D50_x']:.1f}×)")
     print("\n3) Wirksame Absorption je Person ΔA/N (m²), B gegen A0, BM gegen A3")
     print("  Variante   N   " + "  ".join(f"{f:>6}" for f in BANDS))
     for name, o in V.items():

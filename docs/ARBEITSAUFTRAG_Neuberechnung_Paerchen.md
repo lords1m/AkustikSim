@@ -92,9 +92,9 @@ Am 18.12.2026 ist alles erledigt, was ohne den Rechner mit dem I-Simpa-Projekt m
 | Materialdaten mit Quellen (DIN 18041, Anhang G) | erledigt, siehe „Materialdaten“ |
 | Auswertemodul `raumakustik_bewertung.py` mit Tests: A/V, Rindel, Absorption je Person, Flächenbilanz, Absorberbedarf, Filz mit Luftspalt | erledigt, liegt in `tools/` |
 | Vordimensionierung der Deckenabsorber | erledigt, siehe eigener Abschnitt |
-| Geometrie, Materialien im Modell, Stichproben, Rechenläufe A0 bis BM | wartet auf den Rechner mit dem I-Simpa-Projekt |
-| Kontrollmessungen | vor Ort |
-| Restliche Klärungen: Abstand des Vorhangs zum Glas, Deckeneinbauten | beim Betreiber |
+| Geometrie, Materialien im Modell, Stichproben, Rechenläufe A0 bis BM | erledigt am 18.12.2026 unter Linux, siehe `docs/NEUBERECHNUNG_v2.md` |
+| Kontrollmessungen | vor Ort; Messpositionen und A0-Vorhersage vorbereitet |
+| Restliche Klärungen: Abstand des Vorhangs zum Glas, Deckeneinbauten | erledigt (Nutzer, 18.12.2026): 10 cm, glatt; höchstens 45 m² Decke frei |
 
 ### Vorab klären
 
