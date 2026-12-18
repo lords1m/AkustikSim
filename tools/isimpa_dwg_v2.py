@@ -724,8 +724,6 @@ def vorbereiten(a):
         for var in STICHPROBE["varianten"]:
             for name, (dt, teil) in STICHPROBE["einstellungen"].items():
                 for k in range(1, STICHPROBE["quellen"] + 1):
-                    if name == "dt10_n250k" and dt == a.zeitschritt and teil == a.teilchen:
-                        continue  # identisch mit den Hauptläufen qNN
                     d = _lauf_ordner(var, k, name)
                     if (d / "config.xml").exists():
                         continue
@@ -738,13 +736,6 @@ def vorbereiten(a):
                 continue
             _anlegen(d, var, k, pos, mats, a.zeitschritt, a.teilchen)
             n += 1
-    if a.stichprobe:  # Hauptläufe q01–q06 von A0/B30 gehören zur Stichprobe (Einstellung dt10_n250k)
-        for var in STICHPROBE["varianten"]:
-            for k in range(1, STICHPROBE["quellen"] + 1):
-                d = _lauf_ordner(var, k)
-                if not (d / "config.xml").exists() and not _archiv(var, k).exists():
-                    _anlegen(d, var, k, pos, mats, a.zeitschritt, a.teilchen)
-                    n += 1
     print("vorbereitet:", n, "neu", flush=True)
 
 
@@ -774,6 +765,42 @@ def rechnen(a):
             print(f"{i}/{len(offen)} {d.parent.name}/{d.name} {s:.0f} s ok={ok}", flush=True)
 
 
+FEIN_S, GROB_S = 0.3, 0.01   # Archiv: erste 0,3 s im Rechenzeitschritt, danach auf 10 ms zusammengefasst
+
+
+def kompakt(rec):
+    """empfaenger.json -> Archivform: je Band die ersten FEIN_S im Zeitschritt dt, den Rest als Summen über GROB_S.
+    C50/C80/D50 (Fenster bis 80 ms ab Beginn < 0,1 s) bleiben exakt; T30/EDT ändern sich nur im Rahmen von 10 ms."""
+    dt = rec["_dt"]
+    nf, k = int(round(FEIN_S / dt)), max(1, int(round(GROB_S / dt)))
+    out = {"_dt": dt, "_fein_s": FEIN_S, "_grob_s": GROB_S, "_parameter": rec.get("_parameter")}
+    for name, bands in rec.items():
+        if name.startswith("_"):
+            continue
+        out[name] = {}
+        for b, e in bands.items():
+            e = np.asarray(e, float)
+            rest = e[nf:]
+            rest = np.pad(rest, (0, (-len(rest)) % k)).reshape(-1, k).sum(1)
+            out[name][b] = {"fein": [float(f"{x:.5g}") for x in e[:nf]], "grob": [float(f"{x:.5g}") for x in rest]}
+    return out
+
+
+def expandieren(rec):
+    """Archivform -> Energie je Zeitschritt dt (Summen der groben Abschnitte gleich verteilt)."""
+    if "_fein_s" not in rec:
+        return rec
+    dt = rec["_dt"]
+    k = max(1, int(round(rec["_grob_s"] / dt)))
+    out = {"_dt": dt, "_parameter": rec.get("_parameter")}
+    for name, bands in rec.items():
+        if name.startswith("_"):
+            continue
+        out[name] = {b: list(np.concatenate([np.asarray(v["fein"], float), np.repeat(np.asarray(v["grob"], float) / k, k)]))
+                     for b, v in bands.items()}
+    return out
+
+
 def sichern(_a):
     n = 0
     for f in sorted(WS.glob("*/q*/empfaenger.json")) + sorted(WS.glob("stichprobe/*/q*/empfaenger.json")):
@@ -786,7 +813,7 @@ def sichern(_a):
             continue
         g.parent.mkdir(parents=True, exist_ok=True)
         with open(g, "wb") as roh, gzip.GzipFile(fileobj=roh, mode="wb", compresslevel=9, mtime=0) as gz:
-            gz.write(f.read_bytes())
+            gz.write(json.dumps(kompakt(json.loads(f.read_text()))).encode())
         n += 1
     for var in VARIANTEN:
         netz = WS / "_netze" / var
@@ -805,7 +832,7 @@ def _ergebnis(var, k, einstellung=None):
     g = (ARCHIV / "stichprobe" / f"{var}_{einstellung}" / f"q{k:02d}.json.gz") if einstellung else _archiv(var, k)
     if g.exists():
         with gzip.open(g, "rt") as fh:
-            return json.load(fh)
+            return expandieren(json.load(fh))
     return None
 
 
@@ -852,10 +879,7 @@ def stichprobe(_a):
     ks = range(1, STICHPROBE["quellen"] + 1)
     for var in STICHPROBE["varianten"]:
         V = info[var]["V_netz_m3"]
-        sets = {"dt10_n250k": _paare(var, ks, pos)}
-        for name in STICHPROBE["einstellungen"]:
-            if name != "dt10_n250k":
-                sets[name] = _paare(var, ks, pos, name)
+        sets = {name: _paare(var, ks, pos, name) for name in STICHPROBE["einstellungen"]}
         basis = sets["dt10_n250k"]
         t_est = np.nanmedian([x["T30"] for x in basis if x["band"] == "1000 Hz"])
         dmin = 2 * math.sqrt(V / (C * t_est))
