@@ -107,9 +107,11 @@ def _baender(werte):
     return lambda f: werte[min(range(6), key=lambda k: abs(math.log(f / OKTAVEN[k])))]
 
 
-def config_schreiben(ordner, materialien, quelle, empfaenger, seed=1, teilchen=250000, dauer=3.0, schnitte=()):
+def config_schreiben(ordner, materialien, quelle, empfaenger, seed=1, teilchen=250000, dauer=3.0, schnitte=(),
+                     zeitschritt=0.01):
     """materialien: {idMat: (alpha[6], s[6])}; quelle: (x, y, z); empfaenger: [(name, (x, y, z)), ...];
-    schnitte: Schnitt-Flächenempfänger [(name, a, b, c, aufloesung)] mit Eckpunkten a, b, c wie in I-Simpa."""
+    schnitte: Schnitt-Flächenempfänger [(name, a, b, c, aufloesung)] mit Eckpunkten a, b, c wie in I-Simpa;
+    zeitschritt: pasdetemps in s (Auflösung der Energie-Zeitreihen, Vorlage 10 ms)."""
     ordner = Path(ordner)
     tree = ET.parse(VORLAGE)
     r = tree.getroot()
@@ -124,6 +126,7 @@ def config_schreiben(ordner, materialien, quelle, empfaenger, seed=1, teilchen=2
     sim.set("nbparticules", str(teilchen))
     sim.set("random_seed", str(seed))
     sim.set("duree_simulation", str(dauer))
+    sim.set("pasdetemps", str(zeitschritt))
     sa = r.find("surface_absorption_enum")
     vorlage = sa.find("type_surface")
     for el in list(sa):

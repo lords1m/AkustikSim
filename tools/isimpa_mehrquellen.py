@@ -269,10 +269,16 @@ def rechnen(a):
 
 
 # --- Auswertung ------------------------------------------------------------------------------
-def kennwerte(e, dt):
-    """EDT, T30, C50, C80, D50 aus einer Energie-Zeitreihe; Fenster ab Direktschall."""
+def kennwerte(e, dt, beginn_db=None):
+    """EDT, T30, C50, C80, D50 aus einer Energie-Zeitreihe; Fenster ab Direktschall.
+
+    beginn_db=None: Beginn = erster Zeitschritt mit Energie (bisherige Auswertung).
+    beginn_db=20: Beginn = erster Zeitschritt, dessen Energie höchstens 20 dB unter dem Maximum der
+    Reihe liegt (DIN EN ISO 3382-1, A.3.4: Beginn mindestens 20 dB unter dem Maximum, vor dem
+    wesentlichen Teil der Antwort). Gilt mit und ohne Sichtverbindung gleich: ohne Sicht ist das die
+    erste kräftige Reflexion. Die Fenster 50/80 ms beginnen am Anfang dieses Zeitschritts."""
     e = np.asarray(e, float)
-    nz = np.flatnonzero(e > 0)
+    nz = np.flatnonzero(e > 0) if beginn_db is None else np.flatnonzero(e >= e.max() * 10 ** (-beginn_db / 10))
     if len(nz) == 0:
         return None
     e = e[nz[0]:]

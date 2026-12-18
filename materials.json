@@ -33,5 +33,7 @@
   "deckenabsorber_glaswolle_200": {"_info": "Beispiel Deckenabsorber für die Vordimensionierung: 15 mm Recycle-Glaswollplatte, Vliesbeschichtung, 200 mm zur Rohdecke. DIN 18041:2016-03 Tab. G.1 Z. 37. Für die Planung durch Produktdaten ersetzen.",
                          "absorption": [0.40, 0.85, 1.00, 0.90, 1.00, 1.00], "scattering": [0.10, 0.15, 0.20, 0.25, 0.30, 0.35]},
   "deckenabsorber_mineral_200": {"_info": "Beispiel Deckenabsorber: 15 mm Mineralplatte mit Vlieskaschierung, 200 mm zur Rohdecke. DIN 18041:2016-03 Tab. G.1 Z. 32. Für die Planung durch Produktdaten ersetzen.",
-                         "absorption": [0.50, 0.65, 0.70, 0.85, 1.00, 1.00], "scattering": [0.10, 0.15, 0.20, 0.25, 0.30, 0.35]}
+                         "absorption": [0.50, 0.65, 0.70, 0.85, 1.00, 1.00], "scattering": [0.10, 0.15, 0.20, 0.25, 0.30, 0.35]},
+  "parkett_aufgeklebt": {"_info": "Parkett, auf Estrich aufgeklebt (Boden und Podest im Modell v2). DIN 18041:2016-03 Tab. G.1 Z. 11. Streugrad wie holz_parkett.",
+                         "absorption": [0.04, 0.04, 0.05, 0.06, 0.06, 0.06], "scattering": [0.05, 0.05, 0.10, 0.10, 0.15, 0.20]}
 }
